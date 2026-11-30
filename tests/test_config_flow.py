@@ -28,12 +28,15 @@ from custom_components.victron_mqtt._vendor.victron_mqtt.pairing import (
 from custom_components.victron_mqtt.config_flow import DEFAULT_SSL_PORT
 from custom_components.victron_mqtt.const import (
     CONF_EXCLUDED_DEVICES,
+    CONF_FAST_ENTITIES,
+    CONF_FAST_UPDATE_FREQUENCY_SECONDS,
     CONF_INSTALLATION_ID,
     CONF_OPERATION_MODE,
     CONF_ROOT_TOPIC_PREFIX,
     CONF_SIMPLE_NAMING,
     CONF_UPDATE_FREQUENCY_MODE,
     CONF_UPDATE_FREQUENCY_SECONDS,
+    DEFAULT_FAST_UPDATE_FREQUENCY_SECONDS,
     DEFAULT_PORT,
     DEFAULT_SIMPLE_NAMING,
     DEFAULT_UPDATE_FREQUENCY_SECONDS,
@@ -421,6 +424,8 @@ async def test_options_flow_success(hass: HomeAssistant) -> None:
             CONF_UPDATE_FREQUENCY_SECONDS: 45,
             CONF_OPERATION_MODE: OperationMode.FULL.value,
             CONF_EXCLUDED_DEVICES: [],
+            CONF_FAST_ENTITIES: [],
+            CONF_FAST_UPDATE_FREQUENCY_SECONDS: DEFAULT_FAST_UPDATE_FREQUENCY_SECONDS,
         }
         assert len(mock_reload.mock_calls) == 1
 

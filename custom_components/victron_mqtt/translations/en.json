@@ -3535,6 +3535,8 @@
         "data": {
           "elevated_tracing": "Elevate tracing for topic",
           "excluded_devices": "Excluded devices",
+          "fast_entities": "Fast lane entities",
+          "fast_update_frequency": "Fast lane update frequency (seconds)",
           "host": "Victron venus host name or IP",
           "operation_mode": "Operation mode",
           "password": "Password",
@@ -3549,6 +3551,8 @@
         "data_description": {
           "elevated_tracing": "For debugging purpose only: If substring is in topic those topics will have full traces",
           "excluded_devices": "List of devices to exclude from being monitored.",
+          "fast_entities": "Optional: entities of this integration that are updated at the fast lane frequency instead of the regular one, e.g. a few power values.",
+          "fast_update_frequency": "Minimum seconds between updates for the fast lane entities. Has no effect while no fast lane entity is selected.",
           "host": "Hostname or IP address of Victron Device, usually mDNS name like 'venus.local'",
           "operation_mode": "Operation mode controls which Home Assistant entity types are created. 'read_only' exposes only sensors and binary_sensors (no writable entities), 'full' exposes all entity types (sensors, binary_sensors, numbers, selects, switches), 'experimental' is reserved for future use (behaves like 'full' today).",
           "password": "Password for the Victron Device, default is empty. This is not your VRM password.",

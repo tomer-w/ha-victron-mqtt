@@ -25,6 +25,8 @@ from homeassistant.const import (
 )
 from homeassistant.helpers.redact import async_redact_data
 from homeassistant.helpers.selector import (
+    EntitySelector,
+    EntitySelectorConfig,
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
@@ -47,12 +49,15 @@ from ._vendor.victron_mqtt import (
 from .const import (
     CONF_ELEVATED_TRACING,
     CONF_EXCLUDED_DEVICES,
+    CONF_FAST_ENTITIES,
+    CONF_FAST_UPDATE_FREQUENCY_SECONDS,
     CONF_INSTALLATION_ID,
     CONF_OPERATION_MODE,
     CONF_ROOT_TOPIC_PREFIX,
     CONF_SIMPLE_NAMING,
     CONF_UPDATE_FREQUENCY_MODE,
     CONF_UPDATE_FREQUENCY_SECONDS,
+    DEFAULT_FAST_UPDATE_FREQUENCY_SECONDS,
     DEFAULT_HOST,
     DEFAULT_PORT,
     DEFAULT_SIMPLE_NAMING,
@@ -154,6 +159,19 @@ STEP_USER_DATA_SCHEMA = vol.Schema(
             )
         ),
         vol.Optional(CONF_ELEVATED_TRACING): str,
+    }
+)
+
+# The fast lane only makes sense once entities exist, so it is offered in the options flow only.
+STEP_OPTIONS_DATA_SCHEMA = STEP_USER_DATA_SCHEMA.extend(
+    {
+        vol.Optional(CONF_FAST_ENTITIES, default=[]): EntitySelector(
+            EntitySelectorConfig(integration=DOMAIN, multiple=True)
+        ),
+        vol.Optional(
+            CONF_FAST_UPDATE_FREQUENCY_SECONDS,
+            default=DEFAULT_FAST_UPDATE_FREQUENCY_SECONDS,
+        ): vol.All(int, vol.Range(min=0)),
     }
 )
 
@@ -591,5 +609,5 @@ class VictronMQTTOptionsFlow(OptionsFlow):
     def _get_options_schema(self) -> vol.Schema:
         """Get the options schema with current values as defaults."""
         return self.add_suggested_values_to_schema(
-            STEP_USER_DATA_SCHEMA, self.config_entry.data
+            STEP_OPTIONS_DATA_SCHEMA, self.config_entry.data
         )

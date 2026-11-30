@@ -17,6 +17,11 @@ from ._vendor.victron_mqtt import (
 from ._vendor.victron_mqtt import (
     MetricType,
 )
+from .const import (
+    CONF_FAST_ENTITIES,
+    CONF_FAST_UPDATE_FREQUENCY_SECONDS,
+    DEFAULT_FAST_UPDATE_FREQUENCY_SECONDS,
+)
 
 # Entities that should be marked as diagnostic
 ENTITIES_CATEGORY_DIAGNOSTIC = [
@@ -175,7 +180,27 @@ class VictronBaseEntity(Entity):
     async def async_added_to_hass(self) -> None:
         """Run when entity about to be added to hass."""
         await super().async_added_to_hass()
+        self._apply_fast_lane()
         self._metric.on_update = self._on_update
+
+    def _apply_fast_lane(self) -> None:
+        """Give this entity the fast update interval if it was selected in the options.
+
+        The fast lane only ever shortens the interval: unthrottled metrics (None) and metrics
+        that already update faster keep their own interval.
+        """
+        entry = self.platform.config_entry if self.platform else None
+        if entry is None or self.entity_id not in entry.data.get(
+            CONF_FAST_ENTITIES, []
+        ):
+            return
+        fast: int = entry.data.get(
+            CONF_FAST_UPDATE_FREQUENCY_SECONDS, DEFAULT_FAST_UPDATE_FREQUENCY_SECONDS
+        )
+        current = self._metric.update_interval_seconds
+        if current is None or current <= fast:
+            return
+        self._metric.update_interval_seconds = fast
 
     async def async_will_remove_from_hass(self) -> None:
         """Run when entity will be removed from hass."""

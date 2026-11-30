@@ -13,6 +13,8 @@ CONF_OPERATION_MODE = "operation_mode"
 CONF_EXCLUDED_DEVICES = "excluded_devices"
 CONF_SIMPLE_NAMING = "simple_naming"
 CONF_ELEVATED_TRACING = "elevated_tracing"
+CONF_FAST_ENTITIES = "fast_entities"
+CONF_FAST_UPDATE_FREQUENCY_SECONDS = "fast_update_frequency"
 
 DEVICE_MESSAGE = "device"
 SENSOR_MESSAGE = "sensor"
@@ -20,6 +22,7 @@ SENSOR_MESSAGE = "sensor"
 DEFAULT_HOST = "venus.local."
 DEFAULT_PORT = 1883
 DEFAULT_UPDATE_FREQUENCY_SECONDS = 30
+DEFAULT_FAST_UPDATE_FREQUENCY_SECONDS = 1
 
 # Update frequency mode: either the library-driven "auto" profile or a fixed
 # manual interval (in seconds).

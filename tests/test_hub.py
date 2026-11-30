@@ -51,6 +51,8 @@ from custom_components.victron_mqtt._vendor.victron_mqtt.testing import (
 )
 from custom_components.victron_mqtt.const import (
     CONF_EXCLUDED_DEVICES,
+    CONF_FAST_ENTITIES,
+    CONF_FAST_UPDATE_FREQUENCY_SECONDS,
     CONF_INSTALLATION_ID,
     CONF_ROOT_TOPIC_PREFIX,
     CONF_SIMPLE_NAMING,
@@ -520,6 +522,56 @@ async def test_sensor(
     assert state.attributes["friendly_name"] == "Battery DC bus current"
     assert state.attributes["state_class"] == SensorStateClass.MEASUREMENT
     assert state.attributes["unit_of_measurement"] == "A"
+
+
+async def test_fast_lane_applies_only_to_selected_entities(
+    hass: HomeAssistant,
+    init_integration,
+) -> None:
+    """Selected entities get the fast lane interval, all others keep the regular one."""
+    victron_hub, mock_config_entry = init_integration
+
+    await inject_message(victron_hub, "N/123/battery/0/Dc/0/Current", '{"value": 10.5}')
+    await inject_message(victron_hub, "N/123/battery/0/Dc/0/Voltage", '{"value": 52.1}')
+    await finalize_injection(victron_hub)
+    await hass.async_block_till_done()
+
+    entities = {e.translation_key: e for e in _metric_entities(hass, mock_config_entry)}
+    fast_id = entities["battery_current"].entity_id
+    slow_id = entities["battery_voltage"].entity_id
+    component = hass.data["entity_components"]["sensor"]
+    fast_entity = component.get_entity(fast_id)
+    slow_entity = component.get_entity(slow_id)
+
+    # Regular interval as the hub would resolve it from a manual 30 s setting.
+    fast_entity._metric.update_interval_seconds = 30
+    slow_entity._metric.update_interval_seconds = 30
+
+    # Without a fast lane selection nothing changes.
+    fast_entity._apply_fast_lane()
+    assert fast_entity._metric.update_interval_seconds == 30
+
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        data={
+            **mock_config_entry.data,
+            CONF_FAST_ENTITIES: [fast_id],
+            CONF_FAST_UPDATE_FREQUENCY_SECONDS: 2,
+        },
+    )
+    fast_entity._apply_fast_lane()
+    slow_entity._apply_fast_lane()
+
+    assert fast_entity._metric.update_interval_seconds == 2
+    assert slow_entity._metric.update_interval_seconds == 30
+
+    # The fast lane never slows a metric down.
+    fast_entity._metric.update_interval_seconds = 1
+    fast_entity._apply_fast_lane()
+    assert fast_entity._metric.update_interval_seconds == 1
+    fast_entity._metric.update_interval_seconds = None
+    fast_entity._apply_fast_lane()
+    assert fast_entity._metric.update_interval_seconds is None
 
 
 async def test_sensor_without_unit_does_not_crash(

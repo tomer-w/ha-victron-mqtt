@@ -1098,6 +1098,8 @@
       "init": {
         "data": {
           "excluded_devices": "Ignorierte Geräte",
+          "fast_entities": "Schnelle Entitäten",
+          "fast_update_frequency": "Schneller Aktualisierungstakt (Sekunden)",
           "host": "Victron-Venus-Hostname oder IP",
           "operation_mode": "Betriebsmodus",
           "password": "Passwort",
@@ -1109,6 +1111,8 @@
         },
         "data_description": {
           "excluded_devices": "Liste von Geräten, die nicht überwacht werden sollen.",
+          "fast_entities": "Optional: Entitäten dieser Integration, die im schnellen statt im normalen Takt aktualisiert werden, z. B. einige Leistungswerte.",
+          "fast_update_frequency": "Mindestabstand in Sekunden zwischen zwei Aktualisierungen der schnellen Entitäten. Ohne ausgewählte Entität ohne Wirkung.",
           "host": "Hostname oder IP-Adresse des Victron-Geräts, meist mDNS-Name wie 'venus.local'",
           "operation_mode": "Der Betriebsmodus steuert, welche Home-Assistant-Entitätstypen erstellt werden. 'read_only' zeigt nur Sensoren und Binärsensoren (keine schreibbaren Entitäten), 'full' zeigt alle Entitätstypen (Sensoren, Binärsensoren, Zahlen, Auswahlfelder, Schalter), 'experimental' ist für zukünftige Nutzung reserviert (verhält sich heute wie 'full').",
           "password": "Passwort für das Victron-Gerät, standardmäßig leer lassen. Dies ist NICHT Ihr VRM-Passwort.",
