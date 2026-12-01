@@ -2921,11 +2921,9 @@
       "vebus_inverter_active_input": {
         "name": "Active AC input",
         "state": {
-          "generator": "Generator",
-          "grid": "Grid",
-          "not_connected": "Not connected",
-          "shore_power": "Shore power",
-          "unknown": "Unknown"
+          "ac_input_1": "AC input 1",
+          "ac_input_2": "AC input 2",
+          "disconnected": "Disconnected"
         }
       },
       "vebus_inverter_alarm_grid_lost": {
