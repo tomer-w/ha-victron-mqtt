@@ -14671,7 +14671,7 @@
       "metric_nature": "MetricNature.NONE",
       "value_type": "ValueType.ENUM",
       "precision": null,
-      "enum": "ACActiveInputSource",
+      "enum": "ActiveInputEnum",
       "min_max_range": "RangeType.STATIC",
       "min": null,
       "max": null,

@@ -4757,7 +4757,7 @@ topics: list[TopicDescriptor] = [
         name="Active AC input",
         description="Current active AC input for the VE.Bus inverter/charger.",
         value_type=ValueType.ENUM,
-        enum=ACActiveInputSource,
+        enum=ActiveInputEnum,
     ),
     TopicDescriptor(
         topic="N/{installation_id}/vebus/{device_id}/Ac/ActiveIn/CurrentLimit",
