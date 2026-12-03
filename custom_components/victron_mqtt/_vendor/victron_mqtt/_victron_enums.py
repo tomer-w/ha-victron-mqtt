@@ -708,6 +708,14 @@ class State(VictronEnum):
         "Battery Safe",
         "Charge current is limited to prevent excessive battery voltage rise.",
     )
+    LOAD_DETECT = (
+        249,
+        "load_detect",
+        "Load detect",
+        "The inverter is in search mode and periodically checks whether an AC load is connected.",
+    )
+    BLOCKED = (250, "blocked", "Blocked", "The device is blocked and will not charge or invert.")
+    TEST = (251, "test", "Test", "The device is running a self-test.")
     EXTERNAL_CONTROL = (
         252,
         "external_control",
@@ -732,6 +740,12 @@ class State(VictronEnum):
         "scheduled_recharging",
         "Scheduled recharging",
         "The system is charging during an active scheduled-charge window.",
+    )
+    DYNAMIC_ESS = (
+        260,
+        "dynamic_ess",
+        "Dynamic ESS",
+        "The system is following a Dynamic ESS schedule.",
     )
 
 
@@ -1484,6 +1498,13 @@ class DigitalInputState(VictronEnum):
 class ESSState(VictronEnum):
     """ESS State Enum"""
 
+    # 0 is written by the GUI when ESS mode "External control" is selected (Hub4Mode = 3)
+    DISABLED = (
+        0,
+        "disabled",
+        "Disabled",
+        "BatteryLife is disabled; set by the GUI together with Hub4Mode 3 for external control.",
+    )
     # Optimized mode with BatteryLife:
     # 1 is Value set by the GUI when BatteryLife is enabled. Hub4Control uses it to find the right BatteryLife state (values 2-7) based on system state
     WITH_BATTERY_LIFE = (
@@ -1855,3 +1876,133 @@ class SwitchableOutputType(VictronEnum):
         "RGBW color wheel",
         "The switchable output uses this control interface: RGBW color wheel.",
     )
+
+
+class PvInverterPosition(VictronEnum):
+    """PV inverter position Enum"""
+
+    AC_INPUT_1 = (0, "ac_input_1", "AC input 1", "The PV inverter is connected to AC input 1 of the inverter/charger.")
+    AC_OUTPUT = (1, "ac_output", "AC output", "The PV inverter is connected to the AC output of the inverter/charger.")
+    AC_INPUT_2 = (2, "ac_input_2", "AC input 2", "The PV inverter is connected to AC input 2 of the inverter/charger.")
+
+
+class ESSGridMetering(VictronEnum):
+    """ESS grid metering Enum (Settings/CGwacs/RunWithoutGridMeter)"""
+
+    EXTERNAL_METER = (0, "external_meter", "External meter", "ESS uses an external grid meter.")
+    INVERTER_CHARGER = (
+        1,
+        "inverter_charger",
+        "Inverter/charger",
+        "ESS runs without grid meter and uses the inverter/charger as meter.",
+    )
+
+
+class VebusChargeState(VictronEnum):
+    """VE.Bus Charge State Enum"""
+
+    INITIALISING = (0, "initialising", "Initialising", "The charger is initialising.")
+    BULK = (1, "bulk", "Bulk", "The charger is delivering maximum current during bulk charging.")
+    ABSORPTION = (2, "absorption", "Absorption", "The charger holds the absorption voltage while the current tapers.")
+    FLOAT = (3, "float", "Float", "The charger holds the battery at float voltage.")
+    STORAGE = (4, "storage", "Storage", "The charger holds a reduced storage voltage to limit gassing.")
+    REPEATED_ABSORPTION = (
+        5,
+        "repeated_absorption",
+        "Repeated absorption",
+        "The charger repeats a periodic absorption phase.",
+    )
+    FORCED_ABSORPTION = (
+        6,
+        "forced_absorption",
+        "Forced absorption",
+        "An absorption phase was started manually or by an assistant.",
+    )
+    EQUALISE = (7, "equalise", "Equalise", "The charger is running an equalisation charge.")
+    BULK_STOPPED = (
+        8,
+        "bulk_stopped",
+        "Bulk stopped",
+        "Bulk charging was stopped, for example by a BMS or charge limit.",
+    )
+    UNKNOWN = (9, "unknown", "Unknown", "The charger reports an unknown charge state.")
+
+
+class VebusError(VictronEnum):
+    """VE.Bus Error Enum"""
+
+    NO_ERROR = (0, "no_error", "No error", "The VE.Bus system reports no error.")
+    PHASE_OFF = (
+        1,
+        "phase_off",
+        "Device switched off by other phase",
+        "A device was switched off because another phase in the system was switched off.",
+    )
+    MIXED_MK2_TYPES = (
+        2,
+        "mixed_mk2_types",
+        "Mixed MK2 types",
+        "Devices with different MK2 protocol versions are mixed in the system.",
+    )
+    DEVICE_COUNT_MISMATCH = (
+        3,
+        "device_count_mismatch",
+        "Device count mismatch",
+        "More or fewer devices than expected were detected in the VE.Bus system.",
+    )
+    NO_OTHER_DEVICE = (4, "no_other_device", "No other device", "No other device was detected on the VE.Bus.")
+    AC_OUT_OVERVOLTAGE = (5, "ac_out_overvoltage", "AC-out overvoltage", "Overvoltage was detected on AC-out.")
+    DDC_PROGRAM_ERROR = (6, "ddc_program_error", "DDC program error", "An error occurred in the DDC program.")
+    BMS_WITHOUT_ASSISTANT = (
+        7,
+        "bms_without_assistant",
+        "BMS without assistant",
+        "A VE.Bus BMS is connected but the required assistant is missing.",
+    )
+    GROUND_RELAY_TEST_FAILED = (
+        8,
+        "ground_relay_test_failed",
+        "Ground relay test failed",
+        "The ground relay test failed.",
+    )
+    TIME_SYNC_PROBLEM = (
+        10,
+        "time_sync_problem",
+        "Time sync problem",
+        "The system time synchronisation between devices failed.",
+    )
+    RELAY_TEST_FAULT = (11, "relay_test_fault", "Relay test fault", "The relay test failed during startup.")
+    CONFIG_MISMATCH_SECOND_MCU = (
+        12,
+        "config_mismatch_second_mcu",
+        "Configuration mismatch",
+        "The configuration does not match the second microcontroller.",
+    )
+    CANNOT_TRANSMIT = (14, "cannot_transmit", "Cannot transmit", "A device cannot transmit data on the VE.Bus.")
+    DONGLE_MISSING = (16, "dongle_missing", "Dongle missing", "The configuration dongle is missing.")
+    MASTER_FAILED = (
+        17,
+        "master_failed",
+        "Master failed",
+        "One device took over the master role because the original master failed.",
+    )
+    SLAVE_AC_OVERVOLTAGE = (
+        18,
+        "slave_ac_overvoltage",
+        "AC overvoltage on slave",
+        "AC overvoltage was detected on the output of a slave device that was already switched off.",
+    )
+    CANNOT_BE_SLAVE = (22, "cannot_be_slave", "Cannot function as slave", "A device cannot function as a slave.")
+    SWITCH_OVER_PROTECTION = (
+        24,
+        "switch_over_protection",
+        "Switch-over protection",
+        "The switch-over system protection was initiated.",
+    )
+    FIRMWARE_INCOMPATIBLE = (
+        25,
+        "firmware_incompatible",
+        "Firmware incompatible",
+        "The firmware of the devices in the system is incompatible.",
+    )
+    INTERNAL_ERROR = (26, "internal_error", "Internal error", "An internal error occurred in the VE.Bus device.")
