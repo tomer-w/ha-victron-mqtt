@@ -7,6 +7,20 @@
       "unknown": "Unbekannter Fehler"
     },
     "step": {
+      "ssdp_auth": {
+        "data": {
+          "password": "GX-Passwort",
+          "ssl": "SSL verwenden"
+        },
+        "description": "Geben Sie das **GX-Passwort** für das GX-Gerät unter {host} ein."
+      },
+      "ssdp_confirm": {
+        "description": "Möchten Sie {name} einrichten?"
+      },
+      "ssdp_token_pairing": {
+        "description": "Aktivieren Sie den Pairing-Modus auf dem GX-Gerät, bevor Sie auf Absenden klicken:\n\n- Über die GX-Benutzeroberfläche: **Einstellungen** > **Integrationen** > **MQTT-Geräte** > **Pairing-Modus**\n- Bei GX-Geräten ohne eingebauten Bildschirm: Drücken Sie schnell zweimal die eingebaute Taste\n\nDer Pairing-Modus ist 120 Sekunden lang aktiv.",
+        "title": "Mit GX-Gerät koppeln"
+      },
       "user": {
         "data": {
           "excluded_devices": "Ignorierte Geräte",
@@ -30,117 +44,561 @@
           "update_frequency": "Aktualisierungsintervall in Sekunden. Standard ist 30 Sekunden. 0 = immer aktualisieren.",
           "username": "Benutzername für das Victron-Gerät, standardmäßig leer lassen. Dies ist NICHT Ihr VRM-Benutzername."
         }
-      },
-      "ssdp_confirm": {
-        "description": "Möchten Sie {name} einrichten?"
-      },
-      "ssdp_auth": {
-        "data": {
-          "password": "GX-Passwort",
-          "ssl": "SSL verwenden"
-        },
-        "description": "Geben Sie das **GX-Passwort** für das GX-Gerät unter {host} ein."
-      },
-      "ssdp_token_pairing": {
-        "title": "Mit GX-Gerät koppeln",
-        "description": "Aktivieren Sie den Pairing-Modus auf dem GX-Gerät, bevor Sie auf Absenden klicken:\n\n- Über die GX-Benutzeroberfläche: **Einstellungen** > **Integrationen** > **MQTT-Geräte** > **Pairing-Modus**\n- Bei GX-Geräten ohne eingebauten Bildschirm: Drücken Sie schnell zweimal die eingebaute Taste\n\nDer Pairing-Modus ist 120 Sekunden lang aktiv."
       }
     }
   },
   "entity": {
     "binary_sensor": {
+      "acload_is_generic_energy_meter": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "acsystem_pv_disable": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "alternator_mode": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "battery_allow_to_charge": {
+        "name": "Laden zulassen",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "battery_allow_to_discharge": {
+        "name": "Entladen zulassen",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "battery_relay_relay": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "charger_mode": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "dcdc_mode": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "dcgenset_enable_remote_start_mode": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "dcgenset_remote_start_mode_enabled": {
+        "name": "Fernstart-Modus",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "dcgenset_start": {
+        "name": "Generator starten",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
       "digitalinput_settings_invert_translation": {
-        "name": "Digitaleingangs-Einstellungen – Invertierung"
+        "name": "Invertiert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "ev_at_site": {
+        "name": "Vor Ort",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "evcharger_auto_start": {
+        "name": "Autostart",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "evcharger_charge": {
-        "name": "EV-Lader lädt"
+        "name": "Start/Stopp",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "evcharger_connected": {
-        "name": "EV-Lader verbunden"
+        "name": "Verbunden",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_autorun": {
-        "name": "Generator Auto-Start aktiviert"
+        "name": "Autostart-Funktionalität",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_gen_id_quiet_hours_enabled": {
-        "name": "Generator Ruhezeiten aktiviert"
+        "name": "Generator Ruhezeiten aktiviert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_gen_id_start_on_soc_enabled": {
-        "name": "Generator Start bei SoC aktiviert"
+        "name": "Generator Start bei SoC aktiviert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_gen_id_start_on_temp_enabled": {
-        "name": "Generator Start bei hoher Temperatur aktiviert"
+        "name": "Generator Start bei hoher Temperatur aktiviert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_gen_id_start_on_voltage_enabled": {
-        "name": "Generator Start bei Spannung aktiviert"
+        "name": "Generator Start bei Spannung aktiviert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_manual_start": {
-        "name": "Generator manueller Start"
+        "name": "Manueller Start",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "gps_connected": {
-        "name": "GPS verbunden"
+        "name": "Verbunden",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
-      "gps_fix": {
-        "name": "GPS-Fix"
+      "hub4_force_charge": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "hub4_pv_disable": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "hub4_pv_power_limiter_active": {
+        "name": "Einspeisebegrenzung aktiv",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "inverter_alarm_high_temperature": {
-        "name": "Wechselrichter-Alarm: Hohe Temperatur"
+        "name": "Alarm bei hoher Temperatur",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "inverter_alarm_high_voltage": {
-        "name": "Wechselrichter-Alarm: Hohe Spannung"
+        "name": "Alarm Batteriespannung hoch",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "inverter_alarm_high_voltage_ac_out": {
-        "name": "Wechselrichter-Alarm: Hohe Spannung AC-Ausgang"
+        "name": "Wechselrichter-Alarm: Hohe Spannung AC-Ausgang",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "inverter_alarm_low_temperature": {
-        "name": "Wechselrichter-Alarm: Niedrige Temperatur"
+        "name": "Wechselrichter-Alarm: Niedrige Temperatur",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "inverter_alarm_low_voltage": {
-        "name": "Wechselrichter-Alarm: Niedrige Spannung"
+        "name": "Alarm Batteriespannung niedrig",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "inverter_alarm_low_voltage_ac_out": {
-        "name": "Wechselrichter-Alarm: Niedrige Spannung AC-Ausgang"
+        "name": "Wechselrichter-Alarm: Niedrige Spannung AC-Ausgang",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "inverter_alarm_overload": {
-        "name": "Wechselrichter-Alarm: Überlast"
+        "name": "Wechselrichter-Alarm: Überlast",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "inverter_alarm_ripple": {
-        "name": "Wechselrichter-Alarm: Restwelligkeit"
+        "name": "Wechselrichter-Alarm: Restwelligkeit",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "multi_disable_charge": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "multi_disable_feed_in": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "multi_relay0_state": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "platform_firmware_large_image_support": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "platform_network_ethernet_gateway_enabled": {
+        "name": "Verwendung von Ethernet für den Internetzugang zulassen",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "platform_network_wifi_gateway_enabled": {
+        "name": "Verwendung von WLAN für den Internetzugang zulassen",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "platform_services_access_point_enabled": {
+        "name": "Access Point erstellen",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "solarcharger_load_state": {
-        "name": "Solar-Laderegler Lastzustand"
+        "name": "Solar-Laderegler Lastzustand",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "solarcharger_mode": {
-        "name": "Solar-Laderegler Modus"
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "solarcharger_relay_state": {
-        "name": "Solar-Laderegler Relaiszustand"
+        "name": "Relais-Status",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
-      "switch_output_state": {
-        "name": "Zustand"
+      "switchable_output_output_state": {
+        "name": "Zustand",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_dvcc": {
+        "name": "DVCC",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "system_dynamicess_active": {
-        "name": "Dynamisches ESS aktiv"
+        "name": "Dynamisches ESS aktiv",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "system_dynamicess_allow_gridfeedin": {
-        "name": "Dynamisches ESS: Netzeinspeisung erlauben"
+        "name": "Dynamisches ESS: Netzeinspeisung erlauben",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "system_dynamicess_available": {
-        "name": "Dynamisches ESS verfügbar"
+        "name": "Dynamisches ESS verfügbar",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_ess_always_peak_shave": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_ess_battery_use": {
+        "name": "Eigenverbrauch aus Batterie",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_ess_schedule_charge_slot_enabled": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_pv_disable": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "system_relay_relay": {
-        "name": "Relais {relay} Zustand"
+        "name": "Relais {relay} Zustand",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "system_settings_overvoltage_feedin": {
-        "name": "PV-DC-Überspannung Einspeisung"
+        "name": "DC-gekoppelte PV - Überschusseinspeisung",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_settings_prevent_ac_feedin": {
+        "name": "AC-gekoppelte PV - Überschusseinspeisung",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_device_device_number_power_assist_enabled": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_device_device_number_relay_test_ok": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_hub4_disable_charge": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_hub4_disable_feed_in": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_hub4_do_not_feed_in_overvoltage": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_hub4_fix_solar_offset_100mv": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_hub4_target_power_is_max_feed_in": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_bms_allow_to_charge": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_bms_allow_to_discharge": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_bms_error": {
+        "name": "Fehler BMS",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_bms_expected": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "vebus_inverter_connected": {
-        "name": "Wechselrichter verbunden"
+        "name": "Verbunden",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_hub4_sustain": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_ignoreacin1_onoff_control": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_power_assist_enabled": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_prefer_renewable_energy": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_remote_generator_select": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_remote_generator_selected": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "vebus_inverter_setting_alarm_grid_lost": {
-        "name": "Einstellung Netzausfall-Alarm"
+        "name": "Einstellung Netzausfall-Alarm",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_ups_function": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_microgrid_allow_black_start": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_microgrid_operation_reset_pending": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_pvinverter_disable": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      }
+    },
+    "button": {
+      "platform_network_wifi_scan": {
+        "name": "Scan"
+      },
+      "vebus_redetect_system": {
+        "name": "VE.Bus-System neu erkennen"
+      }
+    },
+    "dynamic": {
+      "switch_output_state": {
+        "name": "Zustand",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       }
     },
     "number": {
+      "acload_phase_setting": {
+        "name": "Phaseneinstellung"
+      },
+      "alternator_charge_current_limit": {
+        "name": "Ladestrombegrenzung"
+      },
+      "dcgenset_nr_of_phases": {
+        "name": "Anzahl der Phasen"
+      },
+      "evcharger_max_set_current": {
+        "name": "Maximaler Strom"
+      },
+      "evcharger_min_set_current": {
+        "name": "Minimaler Strom"
+      },
       "evcharger_set_current": {
         "name": "EV-Lader Sollstrom"
       },
@@ -163,7 +621,7 @@
         "name": "Generator Serviceintervall"
       },
       "generator_gen_id_shut_down_timer": {
-        "name": "Generator Abschalt-Timer"
+        "name": "Generator-Stoppzeit"
       },
       "generator_gen_id_start_on_soc": {
         "name": "Generator Start bei SoC"
@@ -198,13 +656,29 @@
       "generator_gen_id_warm_up_timer": {
         "name": "Generator Aufwärm-Timer"
       },
+      "hub4_ac_grid_setpoint": {
+        "name": "Sollwert Netz"
+      },
+      "hub4_max_charge_power": {
+        "name": "Maximale Ladeleistung"
+      },
+      "multi_ess_min_soc_limit": {
+        "name": "SoC Mindestwert Entladung (außer bei Netzausfall)"
+      },
+      "multi_shore_current_limit": {
+        "name": "Landstrombegrenzung"
+      },
       "multiplus_assist_current_boost_factor": {
-        "name": "Assist-Strom-Boost-Faktor",
-        "unit_of_measurement": "factor"
+        "name": "Assist-Strom-Boost-Faktor"
+      },
+      "pvinverter_power_limit": {
+        "name": "Leistungsbegrenzung"
+      },
+      "solarcharger_charge_current_limit": {
+        "name": "Ladestrombegrenzung"
       },
       "switch_output_dimming": {
-        "name": "Dimmung",
-        "unit_of_measurement": "%"
+        "name": "Dimmung"
       },
       "system_ac_export_limit": {
         "name": "AC-Exportlimit"
@@ -213,55 +687,202 @@
         "name": "AC-Einspeiselimit"
       },
       "system_ac_power_set_point": {
-        "name": "AC-Leistungs-Sollwert"
+        "name": "Sollwert Netz"
       },
       "system_ess_max_charge_current": {
-        "name": "ESS max. Ladestrom"
+        "name": "Maximaler Ladestrom"
+      },
+      "system_ess_max_charge_power": {
+        "name": "Maximale Ladeleistung"
       },
       "system_ess_max_charge_voltage": {
-        "name": "ESS max. Ladespannung"
+        "name": "Maximale Ladespannung"
       },
       "system_ess_max_feed_in_power": {
-        "name": "ESS max. Einspeiseleistung"
+        "name": "Maximale Einspeisung"
       },
       "system_ess_max_inverter_power_limit": {
-        "name": "ESS max. Wechselrichterleistung"
+        "name": "Maximale Wechselrichter-Leistung"
       },
       "system_ess_min_soc_limit": {
-        "name": "ESS Mindest-SoC-Grenze"
+        "name": "SoC Mindestwert Entladung (außer bei Netzausfall)"
       },
       "temperature_offset": {
-        "name": "Temperatur-Offset"
+        "name": "Offset"
       },
       "temperature_scale": {
-        "name": "Temperatur-Skalierungsfaktor",
-        "unit_of_measurement": "factor"
+        "name": "Skala"
       },
       "transfer_switch_generator_current_limit": {
-        "name": "Generator AC-Stromlimit"
+        "name": "Generatorstrombegrenzung"
+      },
+      "vebus_ac_power_setpoint_phase": {
+        "name": "Sollwert AC-in {phase}"
       },
       "vebus_inverter_current_limit": {
-        "name": "Wechselrichter Stromlimit"
+        "name": "Eingangsstrombegrenzung"
       }
     },
     "select": {
+      "acload_position": {
+        "name": "Position",
+        "state": {
+          "ac_input": "AC-Eingang",
+          "ac_output": "AC-Ausgang"
+        }
+      },
+      "acsystem_mode": {
+        "state": {
+          "charger_only": "Nur Ladegerät",
+          "inverter_only": "Nur Wechselrichter",
+          "off": "Aus",
+          "on": "Ein",
+          "passthrough": "PassThrough"
+        }
+      },
+      "battery_bms_mode": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein",
+          "standby": "Standby"
+        }
+      },
       "evcharger_mode": {
-        "name": "EV-Lader Modus"
+        "name": "Lademodus",
+        "state": {
+          "auto": "Auto",
+          "manual": "Manuell"
+        }
       },
       "inverter_mode": {
-        "name": "Wechselrichtermodus"
+        "state": {
+          "eco": "Eco",
+          "inverter": "Wechselrichter",
+          "off": "Aus"
+        }
+      },
+      "system_ac_input_1_type": {
+        "name": "AC Eingang 1",
+        "state": {
+          "generator": "Generator",
+          "grid": "Netz",
+          "not_used": "Nicht verwendet",
+          "shore": "Land"
+        }
+      },
+      "system_ac_input_2_type": {
+        "name": "AC Eingang 2",
+        "state": {
+          "generator": "Generator",
+          "grid": "Netz",
+          "not_used": "Nicht verwendet",
+          "shore": "Land"
+        }
       },
       "system_ess_batterylife_state": {
-        "name": "ESS BatteryLife-Zustand"
+        "name": "ESS-Modus",
+        "state": {
+          "external_control": "Externe Steuerung",
+          "keep_batteries_charged": "Batterien im gelad. Zustand halten",
+          "optimized_battery_life": "Optimiert mit BatteryLife",
+          "optimized_no_battery_life": "Optimiert ohne BatteryLife"
+        }
+      },
+      "system_ess_grid_metering": {
+        "name": "Netz-Messung",
+        "state": {
+          "external_meter": "Externer Zähler",
+          "inverter_charger": "Wechselrichter/Ladegerät"
+        }
       },
       "system_ess_mode": {
-        "name": "ESS-Modus (Hub4)"
+        "name": "Mehrphasige Regulierung",
+        "state": {
+          "external_control": "Externe Steuerung",
+          "phase_compensation_disabled": "Einzelne Phase",
+          "phase_compensation_enabled": "Summe aller Phasen"
+        }
+      },
+      "system_ess_schedule_charge_slot_days": {
+        "state": {
+          "every_day": "Jeden Tag",
+          "friday": "Freitag",
+          "monday": "Montag",
+          "saturday": "Samstag",
+          "sunday": "Sonntag",
+          "thursday": "Donnerstag",
+          "tuesday": "Dienstag",
+          "wednesday": "Mittwoch",
+          "weekdays": "Wochentage",
+          "weekends": "Wochenenden"
+        }
+      },
+      "system_settings_dess_mode": {
+        "state": {
+          "node_red": "Node-RED",
+          "off": "Aus"
+        }
+      },
+      "system_vrm_portal_mode": {
+        "name": "VRM Portal Zugriffslevel",
+        "state": {
+          "full": "Vollständig",
+          "off": "Aus",
+          "read_only": "Schreibgeschützt"
+        }
       },
       "vebus_inverter_mode": {
-        "name": "Wechselrichtermodus"
+        "state": {
+          "charger_only": "Nur Ladegerät",
+          "inverter_only": "Nur Wechselrichter",
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_weak_ac_input": {
+        "state": {
+          "weak": "Schwach"
+        }
       }
     },
     "sensor": {
+      "acload_energy_forward": {
+        "name": "Verbrauch"
+      },
+      "acload_error_code": {
+        "name": "Fehlercode"
+      },
+      "acload_frequency": {
+        "name": "Frequenz"
+      },
+      "acload_phase_setting": {
+        "name": "Phaseneinstellung"
+      },
+      "acload_position": {
+        "name": "Position",
+        "state": {
+          "ac_input": "AC-Eingang",
+          "ac_output": "AC-Ausgang"
+        }
+      },
+      "acload_power": {
+        "name": "Leistung"
+      },
+      "acload_voltage": {
+        "name": "Spannung"
+      },
+      "acsystem_mode": {
+        "state": {
+          "charger_only": "Nur Ladegerät",
+          "inverter_only": "Nur Wechselrichter",
+          "off": "Aus",
+          "on": "Ein",
+          "passthrough": "PassThrough"
+        }
+      },
+      "alternator_charge_current_limit": {
+        "name": "Ladestrombegrenzung"
+      },
       "alternator_dc_current": {
         "name": "DC-Ausgangsstrom"
       },
@@ -280,22 +901,77 @@
       "alternator_input_voltage": {
         "name": "Eingangsspannung"
       },
+      "alternator_state": {
+        "name": "Zustand",
+        "state": {
+          "absorption": "Absorptionsladung",
+          "auto_equalize": "Automatisch ausgleichen",
+          "battery_safe": "BatterySafe",
+          "blocked": "Blockiert",
+          "bulk": "Bulkladung",
+          "discharging": "Entladen",
+          "dynamic_ess": "Dynamic ESS",
+          "equalize": "Ausgleichsladung",
+          "external_control": "Externe Steuerung",
+          "fault": "Störungszustand",
+          "float": "Erhaltungsladung",
+          "inverting": "Inverting",
+          "load_detect": "Last erkennen",
+          "low_power": "AES-Modus",
+          "off": "Aus",
+          "passthrough": "Durchleitung",
+          "power_assist": "Unterstützen",
+          "power_supply": "Stromversorgungsmodus",
+          "recharging": "Aufladen",
+          "repeated_absorption": "Wiederholte Absorption",
+          "scheduled_recharging": "Zeitgeplant",
+          "starting_up": "Aufwachen",
+          "storage": "Lagerungsmodus",
+          "sustain": "Erhaltung",
+          "sustain_alt": "Erhaltung",
+          "test": "Test"
+        }
+      },
       "auxiliary_battery_voltage": {
-        "name": "Hilfsbatteriespannung"
+        "name": "Starterspannung"
+      },
+      "battery_alarm": {
+        "name": "Alarm",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "battery_automatic_syncs": {
         "name": "Automatische Synchronisierungen",
         "unit_of_measurement": "syncs"
       },
+      "battery_bms_cable": {
+        "name": "Batteriekommunikation verloren",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_bms_mode": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein",
+          "standby": "Standby"
+        }
+      },
       "battery_capacity": {
-        "name": "Batteriekapazität",
-        "unit_of_measurement": "Ah"
+        "name": "Kapazität"
       },
       "battery_cell_cell_id_voltage": {
         "name": "Batteriezelle {cell_id} Spannung"
       },
       "battery_cell_imbalance": {
-        "name": "Batteriezellen-Ungleichgewicht"
+        "name": "Zellenungleichgewicht",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "battery_cell_voltage_deviation": {
         "name": "Abweichung der Zellspannung"
@@ -304,63 +980,209 @@
         "name": "Geladene Energie"
       },
       "battery_consumed_amphours": {
-        "name": "Verbrauchte Amperestunden",
-        "unit_of_measurement": "Ah"
+        "name": "Verbrauchte Amperestunden"
+      },
+      "battery_contactor": {
+        "name": "Fehlerhaftes Schütz",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_cumulative_ah_drawn": {
+        "name": "Gesamte bezogene Ah"
       },
       "battery_current": {
-        "name": "DC-Busstrom"
+        "name": "Strom"
+      },
+      "battery_deepest_discharge": {
+        "name": "Tiefste Entladung"
       },
       "battery_discharged_energy": {
         "name": "Entladene Energie"
       },
+      "battery_full_discharges": {
+        "name": "Anzahl der vollständigen Entladungen"
+      },
+      "battery_fuse_blown": {
+        "name": "Sicherung durchgebrannt",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_high_cell_voltage": {
+        "name": "Hohe Zellspannung",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
       "battery_high_charge_current": {
-        "name": "Batterie: Hoher Ladestrom"
+        "name": "Hoher Ladestrom",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "battery_high_charge_temperature": {
-        "name": "Batterie: Hohe Ladetemperatur"
+        "name": "Hohe Ladetemperatur",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_high_current": {
+        "name": "Hoher Strom",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "battery_high_discharge_current": {
-        "name": "Batterie: Hoher Entladestrom"
+        "name": "Hoher Entladestrom",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_high_internal_temperature": {
+        "name": "Innentemperatur hoch",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_high_starter_voltage": {
+        "name": "Starterspannung hoch",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_high_temperature": {
+        "name": "Temperatur hoch",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_high_voltage": {
+        "name": "Batteriespannung hoch",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_high_voltage_alarms": {
+        "name": "Spannung hoch Alarme"
       },
       "battery_installed_capacity": {
-        "name": "Installierte Batteriekapazität",
-        "unit_of_measurement": "Ah"
+        "name": "Installierte Batteriekapazität"
       },
       "battery_internal_failure": {
-        "name": "Batterie: Interner Fehler"
+        "name": "Interner Fehler",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_last_discharge": {
+        "name": "Letzte Entladung"
       },
       "battery_low_cell_voltage": {
-        "name": "Batterie: Niedrige Zellspannung"
+        "name": "Niedrige Zellenspannung",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "battery_low_charge_temperature": {
-        "name": "Batterie: Niedrige Ladetemperatur"
+        "name": "Niedrige Ladetemperatur",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_low_soc": {
+        "name": "Niedriger SOC",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_low_starter_voltage": {
+        "name": "Starterspannung niedrig",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_low_temperature": {
+        "name": "Temperatur niedrig",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_low_voltage": {
+        "name": "Batteriespannung niedrig",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_low_voltage_alarms": {
+        "name": "Spannung niedrig Alarm"
+      },
+      "battery_low_voltage_limit": {
+        "name": "Niederspannungstrennung (immer ignoriert)"
       },
       "battery_max_cell_temperature": {
-        "name": "Maximale Zelltemperatur"
+        "name": "Maximale Zellentemperatur"
       },
       "battery_max_cell_voltage": {
-        "name": "Maximale Zellspannung"
+        "name": "Höchstzellenspannung"
       },
       "battery_max_charge_current": {
-        "name": "Maximal zulässiger Ladestrom"
+        "name": "Ladestrom Grenzwert (CCL)"
       },
       "battery_max_charge_voltage": {
-        "name": "Maximal zulässige Ladespannung"
+        "name": "Ladespannung Grenzwert (CVL)"
       },
       "battery_max_discharge_current": {
-        "name": "Maximal zulässiger Entladestrom"
+        "name": "Entladestrom Grenzwert (DCL)"
       },
       "battery_max_voltage_cell_id": {
         "name": "Zell-ID mit maximaler Spannung"
       },
+      "battery_maximum_voltage": {
+        "name": "Höchstspannung"
+      },
+      "battery_mid_voltage": {
+        "name": "Mittelpunktspannung"
+      },
+      "battery_mid_voltage_alarm": {
+        "name": "Mittelpunktspannung",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "battery_mid_voltage_deviation": {
+        "name": "Mittelpunktsabweichung"
+      },
       "battery_min_cell_temperature": {
-        "name": "Minimale Zelltemperatur"
+        "name": "Minimale Zellentemperatur"
       },
       "battery_min_cell_voltage": {
-        "name": "Minimale Zellspannung"
+        "name": "Mindestzellenspannung"
       },
       "battery_min_voltage_cell_id": {
         "name": "Zell-ID mit minimaler Spannung"
+      },
+      "battery_minimum_voltage": {
+        "name": "Mindestspannung"
       },
       "battery_nr_modules_blocking_charge": {
         "name": "Anzahl Module, die Laden blockieren",
@@ -379,71 +1201,360 @@
         "unit_of_measurement": "modules"
       },
       "battery_power": {
-        "name": "Batterieleistung"
+        "name": "Leistung"
       },
       "battery_soc": {
-        "name": "Batterieladung"
+        "name": "Ladezustand"
       },
       "battery_soh": {
-        "name": "Batteriezustand (SoH)",
-        "unit_of_measurement": "%"
+        "name": "Alterungszustand"
+      },
+      "battery_state_of_health_alarm": {
+        "name": "Alterungszustand",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "battery_temperature": {
-        "name": "Batterietemperatur"
+        "name": "Temperatur"
+      },
+      "battery_time_since_last_full_charge": {
+        "name": "Zeit seit der letzten vollständigen Aufladung"
       },
       "battery_time_to_go": {
-        "name": "Restlaufzeit der Batterie"
+        "name": "Restlaufzeit"
+      },
+      "battery_total_charge_cycles": {
+        "name": "Ladezyklen insgesamt"
       },
       "battery_voltage": {
-        "name": "DC-Busspannung"
+        "name": "Spannung"
       },
       "charge_mode": {
-        "name": "Batterie-Lademodus"
+        "name": "Lademodus"
+      },
+      "charger_error_code": {
+        "name": "Fehlercode",
+        "state": {
+          "bms_connection_lost": "Verbindung zum BMS unterbrochen",
+          "network_misconfigured": "Netzwerk falsch konfiguriert",
+          "no_error": "Kein Fehler"
+        }
+      },
+      "charger_state": {
+        "name": "Zustand",
+        "state": {
+          "absorption": "Absorptionsladung",
+          "auto_equalize": "Automatisch ausgleichen",
+          "battery_safe": "BatterySafe",
+          "blocked": "Blockiert",
+          "bulk": "Bulkladung",
+          "discharging": "Entladen",
+          "dynamic_ess": "Dynamic ESS",
+          "equalize": "Ausgleichsladung",
+          "external_control": "Externe Steuerung",
+          "fault": "Störungszustand",
+          "float": "Erhaltungsladung",
+          "inverting": "Inverting",
+          "load_detect": "Last erkennen",
+          "low_power": "AES-Modus",
+          "off": "Aus",
+          "passthrough": "Durchleitung",
+          "power_assist": "Unterstützen",
+          "power_supply": "Stromversorgungsmodus",
+          "recharging": "Aufladen",
+          "repeated_absorption": "Wiederholte Absorption",
+          "scheduled_recharging": "Zeitgeplant",
+          "starting_up": "Aufwachen",
+          "storage": "Lagerungsmodus",
+          "sustain": "Erhaltung",
+          "sustain_alt": "Erhaltung",
+          "test": "Test"
+        }
+      },
+      "dcdc_state": {
+        "name": "Zustand",
+        "state": {
+          "absorption": "Absorptionsladung",
+          "auto_equalize": "Automatisch ausgleichen",
+          "battery_safe": "BatterySafe",
+          "blocked": "Blockiert",
+          "bulk": "Bulkladung",
+          "discharging": "Entladen",
+          "dynamic_ess": "Dynamic ESS",
+          "equalize": "Ausgleichsladung",
+          "external_control": "Externe Steuerung",
+          "fault": "Störungszustand",
+          "float": "Erhaltungsladung",
+          "inverting": "Inverting",
+          "load_detect": "Last erkennen",
+          "low_power": "AES-Modus",
+          "off": "Aus",
+          "passthrough": "Durchleitung",
+          "power_assist": "Unterstützen",
+          "power_supply": "Stromversorgungsmodus",
+          "recharging": "Aufladen",
+          "repeated_absorption": "Wiederholte Absorption",
+          "scheduled_recharging": "Zeitgeplant",
+          "starting_up": "Aufwachen",
+          "storage": "Lagerungsmodus",
+          "sustain": "Erhaltung",
+          "sustain_alt": "Erhaltung",
+          "test": "Test"
+        }
+      },
+      "dcgenset_energy_forward": {
+        "name": "Verbrauch"
+      },
+      "dcgenset_engine_coolant_temperature": {
+        "name": "Kühlmitteltemperatur"
+      },
+      "dcgenset_engine_exaust_temperature": {
+        "name": "Abgastemperatur"
+      },
+      "dcgenset_engine_load": {
+        "name": "Last"
+      },
+      "dcgenset_engine_oil_pressure": {
+        "name": "Öldruck"
+      },
+      "dcgenset_engine_oil_temperature": {
+        "name": "Öltemperatur"
+      },
+      "dcgenset_engine_speed": {
+        "name": "Motordrehzahl"
+      },
+      "dcgenset_engine_starts": {
+        "name": "Anzahl der Starts"
+      },
+      "dcgenset_engine_winding_temperature": {
+        "name": "Wicklungstemperatur"
+      },
+      "dcgenset_error_code": {
+        "name": "Fehlercode",
+        "state": {
+          "bms_connection_lost": "Verbindung zum BMS unterbrochen",
+          "network_misconfigured": "Netzwerk falsch konfiguriert",
+          "no_error": "Kein Fehler"
+        }
+      },
+      "dcgenset_frequency": {
+        "name": "Frequenz"
+      },
+      "dcgenset_heatsink_temperature": {
+        "name": "Kühlkörpertemperatur"
+      },
+      "dcgenset_history_energy_out": {
+        "name": "Produzierte Energie"
+      },
+      "dcgenset_nr_of_phases": {
+        "name": "Anzahl der Phasen"
+      },
+      "dcgenset_power": {
+        "name": "Leistung"
+      },
+      "dcgenset_starter_voltage": {
+        "name": "Starterbatteriespannung"
+      },
+      "dcgenset_status_code": {
+        "name": "Aggregatstatus",
+        "state": {
+          "error": "Fehler",
+          "running": "In Betrieb",
+          "standby": "Standby",
+          "stopping": "Es wird gestoppt"
+        }
       },
       "dcload_current": {
-        "name": "DC-Laststrom"
+        "name": "Strom"
       },
       "dcload_power": {
-        "name": "DC-Lastleistung"
+        "name": "Leistung"
       },
       "dcload_voltage": {
-        "name": "DC-Lastspannung"
+        "name": "Spannung"
+      },
+      "dcsource_current": {
+        "name": "Strom"
+      },
+      "dcsource_power": {
+        "name": "Leistung"
+      },
+      "dcsource_temperature": {
+        "name": "Temperatur"
+      },
+      "dcsource_voltage": {
+        "name": "Spannung"
       },
       "dcsystem_aux_voltage": {
-        "name": "DC-System Hilfsspannung"
+        "name": "Spannung Zusatzeingang"
       },
       "dcsystem_current": {
-        "name": "DC-Systemstrom"
+        "name": "Strom"
       },
       "dcsystem_power": {
-        "name": "DC-Systemleistung"
+        "name": "Leistung"
       },
       "dcsystem_voltage": {
-        "name": "DC-Systemspannung"
+        "name": "Spannung"
       },
       "digitalinput_alarm": {
-        "name": "Digitaleingang Alarm"
+        "name": "Alarm",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "digitalinput_input_state_raw": {
         "name": "Digitaleingang Rohzustand"
       },
       "digitalinput_state": {
-        "name": "Digitaleingang Zustand"
+        "name": "Zustand",
+        "state": {
+          "alarm": "Alarm",
+          "closed": "Geschlossen",
+          "high": "Hoch",
+          "low": "Niedrig",
+          "no": "Nein",
+          "off": "Aus",
+          "ok": "Ok",
+          "on": "Ein",
+          "open": "Offen",
+          "running": "In Betrieb",
+          "stopped": "Angehalten",
+          "yes": "Ja"
+        }
       },
       "digitalinput_type": {
-        "name": "Digitaleingang Typ"
+        "name": "Typ",
+        "state": {
+          "bilge_alarm": "Bilgenalarm",
+          "bilge_pump": "Bilgepumpe",
+          "burglar_alarm": "Einbruchalarm",
+          "co2_alarm": "CO2-Alarm",
+          "disabled": "Deaktiviert",
+          "door_alarm": "Türalarm",
+          "fire_alarm": "Feueralarm",
+          "generator": "Generator",
+          "pulse_meter": "Impulsmesser",
+          "smoke_alarm": "Rauchalarm",
+          "touch_input_control": "Touch-Eingabe-Steuerung"
+        }
+      },
+      "ev_ac_current": {
+        "name": "Wechselstrom"
+      },
+      "ev_ac_nr_of_phases": {
+        "name": "Anzahl der Phasen"
+      },
+      "ev_ac_power": {
+        "name": "Leistung"
+      },
+      "ev_alarm_starter_battery_low": {
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "ev_battery_capacity": {
+        "name": "Batteriekapazität"
+      },
+      "ev_battery_temperature": {
+        "name": "Batterietemperatur"
+      },
+      "ev_charging_state": {
+        "name": "Ladezustand",
+        "state": {
+          "blocked": "Blockiert",
+          "charging": "Aufladen",
+          "discharging": "Entladen",
+          "low_power_mode": "Energiesparmodus",
+          "not_charging": "Lädt nicht",
+          "scheduled_charging": "Planmäßiges Laden",
+          "sustain": "Erhaltung",
+          "wake_up": "Aufwachen"
+        }
+      },
+      "ev_dc_current": {
+        "name": "DC-Strom"
+      },
+      "ev_dc_voltage": {
+        "name": "DC-Spannung"
+      },
+      "ev_odometer": {
+        "name": "Kilometerzähler"
+      },
+      "ev_range_to_go": {
+        "name": "Bereich"
+      },
+      "ev_soc": {
+        "name": "Ladezustand"
+      },
+      "ev_target_soc": {
+        "name": "Ziel-Ladezustand"
+      },
+      "ev_vin": {
+        "name": "Fahrgestellnummer"
       },
       "evcharger_current": {
-        "name": "EV-Lader Strom"
+        "name": "Strom"
+      },
+      "evcharger_max_set_current": {
+        "name": "Maximaler Strom"
+      },
+      "evcharger_min_set_current": {
+        "name": "Minimaler Strom"
       },
       "evcharger_mode": {
-        "name": "EV-Lader Modus"
+        "name": "Lademodus",
+        "state": {
+          "auto": "Auto",
+          "manual": "Manuell"
+        }
+      },
+      "evcharger_position": {
+        "name": "Position",
+        "state": {
+          "ac_input": "AC-Eingang",
+          "ac_out": "AC-Ausgang"
+        }
+      },
+      "evcharger_power": {
+        "name": "Leistung"
       },
       "evcharger_power_phase": {
         "name": "EV-Lader Leistung {phase}"
       },
       "evcharger_set_current": {
         "name": "EV-Lader Sollstrom"
+      },
+      "evcharger_status": {
+        "name": "Status",
+        "state": {
+          "charged": "Geladen",
+          "charging": "Aufladen",
+          "charging_limit": "Ladelimit",
+          "connected": "Verbunden",
+          "cp_input_test_error": "CP-Eingang Testfehler",
+          "disconnected": "Getrennt",
+          "ground_test_error": "Fehler beim Erdungstest",
+          "low_soc": "Niedriger SOC",
+          "overheating_detected": "Überhitzung erkannt",
+          "overvoltage_detected": "Überspannung erkannt",
+          "reserved15": "Reserviert",
+          "reserved16": "Reserviert",
+          "reserved17": "Reserviert",
+          "reserved18": "Reserviert",
+          "reserved19": "Reserviert",
+          "residual_current_detected": "Fehlerstrom erkannt",
+          "start_charging": "Ladevorgang starten",
+          "switching_to_1_phase": "Umschalten auf 1 Phase",
+          "switching_to_3_phase": "Umschaltung auf 3 Phasen",
+          "undervoltage_detected": "Unterspannung erkannt",
+          "waiting_for_start": "Warten auf Start",
+          "waiting_for_sun": "Warten auf Sonne"
+        }
       },
       "generator_gen_id_cool_down_timer": {
         "name": "Generator Abkühl-Timer"
@@ -464,7 +1575,7 @@
         "name": "Generator Serviceintervall"
       },
       "generator_gen_id_shut_down_timer": {
-        "name": "Generator Abschalt-Timer"
+        "name": "Generator-Stoppzeit"
       },
       "generator_gen_id_start_on_soc": {
         "name": "Generator Start bei SoC"
@@ -499,49 +1610,40 @@
       "generator_gen_id_warm_up_timer": {
         "name": "Generator Aufwärm-Timer"
       },
+      "generator_next_test_run": {
+        "name": "Zeit bis zum nächst. Testlauf"
+      },
       "generator_run_state": {
-        "name": "Generator Betriebszustand"
+        "name": "Kontrollstatus",
+        "state": {
+          "ac_load": "AC-Last",
+          "battery_current": "Batteriestrom",
+          "inv_overload": "Überlastung Wechselrichter",
+          "manual": "Manuell",
+          "stopped": "Angehalten"
+        }
       },
       "generator_service_counter": {
-        "name": "Generator Servicezähler"
+        "name": "Laufzeit bis zum Service"
       },
       "generator_today_runtime": {
         "name": "Generator Laufzeit heute"
       },
       "generator_total_runtime": {
-        "name": "Generator Gesamtlaufzeit"
-      },
-      "gps_altitude": {
-        "name": "GPS Höhe",
-        "unit_of_measurement": "m"
-      },
-      "gps_course": {
-        "name": "GPS Kurs",
-        "unit_of_measurement": "°"
-      },
-      "gps_latitude": {
-        "name": "GPS Breite",
-        "unit_of_measurement": "lat"
-      },
-      "gps_longitude": {
-        "name": "GPS Länge",
-        "unit_of_measurement": "long"
+        "name": "Laufzeit gesamt"
       },
       "gps_nrofsatellites": {
-        "name": "GPS Anzahl der Satelliten",
+        "name": "Anzahl der Satelliten",
         "unit_of_measurement": "satellites"
       },
-      "gps_speed": {
-        "name": "GPS Geschwindigkeit"
-      },
       "grid_current": {
-        "name": "Netzstrom"
+        "name": "Strom"
       },
       "grid_current_n": {
         "name": "Netzstrom am N"
       },
       "grid_current_phase": {
-        "name": "Netzstrom auf {phase}"
+        "name": "Strom {phase}"
       },
       "grid_energy_forward": {
         "name": "Netzbezug"
@@ -550,22 +1652,22 @@
         "name": "Netzbezug auf {phase}"
       },
       "grid_energy_reverse": {
-        "name": "Netzeinspeisung"
+        "name": "Einspeisung"
       },
       "grid_energy_reverse_phase": {
         "name": "Netzeinspeisung auf {phase}"
       },
       "grid_frequency": {
-        "name": "Netzfrequenz"
+        "name": "Frequenz"
       },
       "grid_power": {
-        "name": "Netzleistung"
+        "name": "Leistung"
       },
       "grid_power_phase": {
-        "name": "Netzleistung auf {phase}"
+        "name": "Leistung {phase}"
       },
       "grid_voltage": {
-        "name": "Netzspannung"
+        "name": "Spannung"
       },
       "grid_voltage_pen": {
         "name": "Netzspannung am PEN"
@@ -576,8 +1678,33 @@
       "grid_voltage_phase_next_phase": {
         "name": "Netzspannung {phase} zu {next_phase}"
       },
+      "heatpump_current": {
+        "name": "Strom"
+      },
+      "heatpump_energy_forward": {
+        "name": "Verbrauch"
+      },
+      "heatpump_frequency": {
+        "name": "Frequenz"
+      },
+      "heatpump_power": {
+        "name": "Leistung"
+      },
+      "heatpump_voltage": {
+        "name": "Spannung"
+      },
+      "hub4_ac_grid_setpoint": {
+        "name": "Sollwert Netz"
+      },
+      "hub4_max_charge_power": {
+        "name": "Maximale Ladeleistung"
+      },
       "inverter_mode": {
-        "name": "Wechselrichtermodus"
+        "state": {
+          "eco": "Eco",
+          "inverter": "Wechselrichter",
+          "off": "Aus"
+        }
       },
       "inverter_output_apparent_power_phase": {
         "name": "Wechselrichter Scheinleistung {phase}"
@@ -591,63 +1718,181 @@
       "inverter_output_voltage_phase": {
         "name": "Wechselrichter Ausgangsspannung {phase}"
       },
+      "inverter_pv_power_total": {
+        "name": "PV Leistung insgesamt"
+      },
       "inverter_state": {
-        "name": "Wechselrichterzustand"
+        "name": "Zustand",
+        "state": {
+          "absorption": "Absorptionsladung",
+          "auto_equalize": "Automatisch ausgleichen",
+          "battery_safe": "BatterySafe",
+          "blocked": "Blockiert",
+          "bulk": "Bulkladung",
+          "discharging": "Entladen",
+          "dynamic_ess": "Dynamic ESS",
+          "equalize": "Ausgleichsladung",
+          "external_control": "Externe Steuerung",
+          "fault": "Störungszustand",
+          "float": "Erhaltungsladung",
+          "inverting": "Inverting",
+          "load_detect": "Last erkennen",
+          "low_power": "AES-Modus",
+          "off": "Aus",
+          "passthrough": "Durchleitung",
+          "power_assist": "Unterstützen",
+          "power_supply": "Stromversorgungsmodus",
+          "recharging": "Aufladen",
+          "repeated_absorption": "Wiederholte Absorption",
+          "scheduled_recharging": "Zeitgeplant",
+          "starting_up": "Aufwachen",
+          "storage": "Lagerungsmodus",
+          "sustain": "Erhaltung",
+          "sustain_alt": "Erhaltung",
+          "test": "Test"
+        }
+      },
+      "inverter_total_pv_yield_system": {
+        "name": "Systemertrag"
+      },
+      "inverter_total_pv_yield_user": {
+        "name": "Gesamtertrag"
+      },
+      "meteo_alarm_low_battery": {
+        "name": "Alarm Batteriespannung niedrig",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "meteo_battery_voltage": {
+        "name": "Batteriespannung"
+      },
+      "meteo_cell_temperature": {
+        "name": "Zellentemperatur"
+      },
+      "meteo_installation_power": {
+        "name": "Geschätzte Leistung"
+      },
+      "meteo_irradiance": {
+        "name": "Bestrahlungsstärke"
+      },
+      "meteo_todays_yield": {
+        "name": "Der heutige Ertrag"
+      },
+      "multi_active_input": {
+        "name": "Aktiver AC-Eingang",
+        "state": {
+          "ac_input_1": "AC Eingang 1",
+          "ac_input_2": "AC Eingang 2",
+          "disconnected": "Getrennt"
+        }
+      },
+      "multi_ess_min_soc_limit": {
+        "name": "SoC Mindestwert Entladung (außer bei Netzausfall)"
+      },
+      "multi_ess_mode": {
+        "name": "ESS-Modus",
+        "state": {
+          "external_control": "Externe Steuerung",
+          "keep_charged": "Batterien geladen halten",
+          "self_consumption": "Eigenverbrauch"
+        }
+      },
+      "multi_mppt_mpptnumber_state": {
+        "state": {
+          "not_available": "Nicht verfügbar",
+          "off": "Aus"
+        }
+      },
+      "multi_pv_power_total": {
+        "name": "PV Leistung insgesamt"
+      },
+      "multi_shore_current_limit": {
+        "name": "Landstrombegrenzung"
+      },
+      "multi_state": {
+        "name": "Zustand",
+        "state": {
+          "absorption": "Absorptionsladung",
+          "auto_equalize": "Automatisch ausgleichen",
+          "battery_safe": "BatterySafe",
+          "blocked": "Blockiert",
+          "bulk": "Bulkladung",
+          "discharging": "Entladen",
+          "dynamic_ess": "Dynamic ESS",
+          "equalize": "Ausgleichsladung",
+          "external_control": "Externe Steuerung",
+          "fault": "Störungszustand",
+          "float": "Erhaltungsladung",
+          "inverting": "Inverting",
+          "load_detect": "Last erkennen",
+          "low_power": "AES-Modus",
+          "off": "Aus",
+          "passthrough": "Durchleitung",
+          "power_assist": "Unterstützen",
+          "power_supply": "Stromversorgungsmodus",
+          "recharging": "Aufladen",
+          "repeated_absorption": "Wiederholte Absorption",
+          "scheduled_recharging": "Zeitgeplant",
+          "starting_up": "Aufwachen",
+          "storage": "Lagerungsmodus",
+          "sustain": "Erhaltung",
+          "sustain_alt": "Erhaltung",
+          "test": "Test"
+        }
+      },
+      "multi_total_pv_yield": {
+        "name": "Gesamtertrag"
       },
       "multiplus_assist_current_boost_factor": {
-        "name": "Assist-Strom-Boost-Faktor",
-        "unit_of_measurement": "factor"
+        "name": "Assist-Strom-Boost-Faktor"
       },
-      "multirssolar_acin_current_phase": {
-        "name": "Strom {phase}"
+      "platform_device_hq_serial_number": {
+        "name": "HQ-Seriennummer"
       },
-      "multirssolar_acin_power_phase": {
-        "name": "Leistung auf {phase}"
+      "platform_device_product_id": {
+        "name": "Product-ID"
       },
-      "multirssolar_acin_voltage_phase": {
-        "name": "Spannung auf {phase}"
+      "platform_device_unique_id": {
+        "name": "VRM Portal ID"
       },
-      "multirssolar_acout_output_current_phase": {
-        "name": "AC-Ausgang {output} Strom auf {phase}"
+      "platform_firmware_installed_build": {
+        "name": "Herstellungsdatum/-Zeit"
       },
-      "multirssolar_acout_output_power_phase": {
-        "name": "AC-Ausgang {output} Leistung auf {phase}"
+      "platform_firmware_installed_image_type": {
+        "name": "Image-Typ"
       },
-      "multirssolar_acout_output_voltage_phase": {
-        "name": "AC-Ausgang {output} Spannung auf {phase}"
+      "platform_firmware_online_available_build": {
+        "name": "Update Erstellungsdatum/-zeit"
       },
-      "multirssolar_ess_ac_power_set_point": {
-        "name": "ESS AC-Leistungs-Sollwert"
+      "platform_network_ethernet_link_local_ip_address": {
+        "name": "Lokale IP-Adresse verknüpfen"
       },
-      "multirssolar_ess_mode": {
-        "name": "ESS-Modus"
+      "platform_network_wifi_signal_strength": {
+        "name": "Signalstärke"
       },
-      "multirssolar_inverter_power_setpoint": {
-        "name": "Wechselrichter Leistungs-Sollwert"
-      },
-      "multirssolar_mppt_mpptnumber_power": {
-        "name": "MPPT {mpptnumber} Leistung"
-      },
-      "multirssolar_mppt_mpptnumber_state": {
-        "name": "MPPT {mpptnumber} Zustand"
-      },
-      "multirssolar_mppt_mpptnumber_voltage": {
-        "name": "MPPT {mpptnumber} PV-Spannung"
-      },
-      "multirssolar_phases": {
-        "name": "Phasen"
-      },
-      "multirssolar_pv_power_total": {
-        "name": "PV-Leistung gesamt"
-      },
-      "multirssolar_state": {
-        "name": "Zustand"
-      },
-      "multirssolar_total_pv_yield": {
-        "name": "PV-Ertrag gesamt"
+      "platform_venus_firmware_state": {
+        "state": {
+          "idle": "Idle"
+        }
       },
       "pvinverter_current_phase": {
         "name": "Strom {phase}"
+      },
+      "pvinverter_max_power": {
+        "name": "Maximale Leistung"
+      },
+      "pvinverter_position": {
+        "name": "Position",
+        "state": {
+          "ac_input_1": "AC Eingang 1",
+          "ac_input_2": "AC Eingang 2",
+          "ac_output": "AC-Ausgang"
+        }
+      },
+      "pvinverter_power_limit": {
+        "name": "Leistungsbegrenzung"
       },
       "pvinverter_power_phase": {
         "name": "Leistung {phase}"
@@ -664,17 +1909,30 @@
       "pvinverter_yield_total": {
         "name": "Gesamtertrag"
       },
+      "solarcharger_charge_current_limit": {
+        "name": "Ladestrombegrenzung"
+      },
       "solarcharger_current": {
         "name": "PV-Busstrom"
       },
       "solarcharger_dc_current": {
-        "name": "DC (Batterie)-Busstrom"
+        "name": "Batteriestrom"
       },
       "solarcharger_dc_voltage": {
         "name": "DC (Batterie)-Busspannung"
       },
+      "solarcharger_device_off_reason": {
+        "state": {
+          "low_temperature": "Temperatur niedrig"
+        }
+      },
       "solarcharger_error_code": {
-        "name": "Solar-Laderegler Fehlercode"
+        "name": "Fehlercode",
+        "state": {
+          "bms_connection_lost": "Verbindung zum BMS unterbrochen",
+          "network_misconfigured": "Netzwerk falsch konfiguriert",
+          "no_error": "Kein Fehler"
+        }
       },
       "solarcharger_load_current": {
         "name": "Last-Busstrom"
@@ -692,10 +1950,45 @@
         "name": "Solar-Laderegler min. Batteriespannung heute"
       },
       "solarcharger_mppt_operation_mode": {
-        "name": "Solar-Laderegler MPPT-Betriebsmodus"
+        "name": "MPPT-Betriebsart",
+        "state": {
+          "not_available": "Nicht verfügbar",
+          "off": "Aus"
+        }
       },
       "solarcharger_state": {
-        "name": "Solar-Laderegler Zustand"
+        "name": "Zustand",
+        "state": {
+          "absorption": "Absorptionsladung",
+          "auto_equalize": "Automatisch ausgleichen",
+          "battery_safe": "BatterySafe",
+          "blocked": "Blockiert",
+          "bulk": "Bulkladung",
+          "discharging": "Entladen",
+          "dynamic_ess": "Dynamic ESS",
+          "equalize": "Ausgleichsladung",
+          "external_control": "Externe Steuerung",
+          "fault": "Störungszustand",
+          "float": "Erhaltungsladung",
+          "inverting": "Inverting",
+          "load_detect": "Last erkennen",
+          "low_power": "AES-Modus",
+          "off": "Aus",
+          "passthrough": "Durchleitung",
+          "power_assist": "Unterstützen",
+          "power_supply": "Stromversorgungsmodus",
+          "recharging": "Aufladen",
+          "repeated_absorption": "Wiederholte Absorption",
+          "scheduled_recharging": "Zeitgeplant",
+          "starting_up": "Aufwachen",
+          "storage": "Lagerungsmodus",
+          "sustain": "Erhaltung",
+          "sustain_alt": "Erhaltung",
+          "test": "Test"
+        }
+      },
+      "solarcharger_temperature": {
+        "name": "Temperatur"
       },
       "solarcharger_time_in_absorption_today": {
         "name": "Solar-Laderegler Zeit in Absorption heute"
@@ -706,11 +1999,18 @@
       "solarcharger_time_in_float_today": {
         "name": "Solar-Laderegler Zeit in Float heute"
       },
+      "solarcharger_total_pv_yield_system": {
+        "name": "Systemertrag"
+      },
       "solarcharger_tracker_tracker_name": {
         "name": "PV-Tracker {tracker} Name"
       },
       "solarcharger_tracker_tracker_operation_mode": {
-        "name": "PV-Tracker {tracker} Betriebsmodus"
+        "name": "PV-Tracker {tracker} Betriebsmodus",
+        "state": {
+          "not_available": "Nicht verfügbar",
+          "off": "Aus"
+        }
       },
       "solarcharger_tracker_tracker_power": {
         "name": "PV-Tracker {tracker} Leistung"
@@ -718,11 +2018,14 @@
       "solarcharger_tracker_tracker_voltage": {
         "name": "PV-Tracker {tracker} Spannung"
       },
+      "solarcharger_tracker_tracker_yield_today": {
+        "name": "Tracker {tracker} Ertrag heute"
+      },
       "solarcharger_voltage": {
-        "name": "PV-Busspannung"
+        "name": "PV-Spannung"
       },
       "solarcharger_yield_power": {
-        "name": "PV-Ertragsleistung"
+        "name": "PV-Leistung"
       },
       "solarcharger_yield_today": {
         "name": "Ertrag heute"
@@ -733,18 +2036,39 @@
       "solarcharger_yield_yesterday": {
         "name": "Ertrag gestern"
       },
-      "switch_output_custom_name": {
-        "name": "Ausgang {output} Benutzerdefinierter Name"
-      },
       "switch_output_dimming": {
-        "name": "Dimmung",
-        "unit_of_measurement": "%"
+        "name": "Dimmung"
       },
       "system_ac_active_input_source": {
-        "name": "Aktive AC-Eingangsquelle"
+        "name": "Aktive AC-Eingangsquelle",
+        "state": {
+          "generator": "Generator",
+          "grid": "Netz",
+          "not_connected": "Nicht verbunden",
+          "shore_power": "Landstrom",
+          "unknown": "Unbekannt"
+        }
       },
       "system_ac_export_limit": {
         "name": "AC-Exportlimit"
+      },
+      "system_ac_input_1_type": {
+        "name": "AC Eingang 1",
+        "state": {
+          "generator": "Generator",
+          "grid": "Netz",
+          "not_used": "Nicht verwendet",
+          "shore": "Land"
+        }
+      },
+      "system_ac_input_2_type": {
+        "name": "AC Eingang 2",
+        "state": {
+          "generator": "Generator",
+          "grid": "Netz",
+          "not_used": "Nicht verwendet",
+          "shore": "Land"
+        }
       },
       "system_ac_input_limit": {
         "name": "AC-Einspeiselimit"
@@ -753,7 +2077,7 @@
         "name": "AC-Lasten auf {phase}"
       },
       "system_ac_power_set_point": {
-        "name": "AC-Leistungs-Sollwert"
+        "name": "Sollwert Netz"
       },
       "system_consumption_current_phase": {
         "name": "Verbrauch Strom {phase}"
@@ -769,20 +2093,31 @@
       "system_consumption_power_phase": {
         "name": "Verbrauch Leistung {phase}"
       },
+      "system_control_active_soc_limit": {
+        "name": "Aktiver SOC-Grenzwert"
+      },
       "system_critical_loads_phase": {
         "name": "Kritische Lasten auf {phase}"
       },
       "system_dc_battery_current": {
-        "name": "DC-Batteriestrom"
+        "name": "Batteriestrom"
       },
       "system_dc_battery_power": {
-        "name": "DC-Batterieleistung"
+        "name": "Batterieleistung"
       },
       "system_dc_battery_soc": {
-        "name": "DC-Batterieladung"
+        "name": "Batterie-Ladezustand"
+      },
+      "system_dc_battery_state": {
+        "name": "Batteriezustand",
+        "state": {
+          "charging": "Aufladen",
+          "discharging": "Entladen",
+          "idle": "Idle"
+        }
       },
       "system_dc_battery_voltage": {
-        "name": "DC-Batteriespannung"
+        "name": "Batteriespannung"
       },
       "system_dc_consumption": {
         "name": "DC-Verbrauch"
@@ -790,11 +2125,27 @@
       "system_dc_pv_power": {
         "name": "PV-Leistung"
       },
+      "system_dvcc_state": {
+        "state": {
+          "forced_off": "Erzwungen Aus",
+          "forced_on": "Erzwungen An",
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
       "system_dynamicess_available_overhead": {
         "name": "Dynamisches ESS: Verfügliche Reserve"
       },
       "system_dynamicess_error": {
-        "name": "Dynamisches ESS: Fehler"
+        "name": "Dynamisches ESS: Fehler",
+        "state": {
+          "battry_capacity_not_configured": "Batteriekapazität nicht eingestellt",
+          "ess_mode": "ESS-Modus nicht unterstützt",
+          "no_error": "Kein Fehler",
+          "no_ess": "Kein ESS-Gerät gefunden",
+          "no_schedule": "Kein Zeitplan für die aktuelle Zeit",
+          "soc_low": "Batterie-SoC oder Mindest-SoC nicht verfügbar"
+        }
       },
       "system_dynamicess_last_scheduled_end": {
         "name": "Dynamisches ESS: Letztes geplantes Ende"
@@ -806,7 +2157,34 @@
         "name": "Dynamisches ESS: Mindest-SoC"
       },
       "system_dynamicess_reactive_strategy": {
-        "name": "Dynamisches ESS: Reaktive Strategie"
+        "name": "Dynamisches ESS: Reaktive Strategie",
+        "state": {
+          "dess_disabled": "Dynamic ESS deaktiviert",
+          "ess_low_soc": "Batterie unter Mindest-SoC",
+          "idle_maintain_surplus": "Im Leerlauf, Überschuss wird beibehalten",
+          "idle_maintain_targetsoc": "Im Leerlauf, Ziel-SoC wird beibehalten",
+          "idle_no_opportunity": "Im Leerlauf, Ziel-SoC nicht erreichbar",
+          "idle_scheduled_feedin": "Im Leerlauf, Solarüberschuss wird ins Netz eingespeist",
+          "keep_battery_charged": "Batterie geladen halten",
+          "no_window": "Eigenverbrauch, derzeit kein Zeitplan",
+          "scheduled_charge_allow_grid": "Laden aus dem Netz auf Ziel-SoC",
+          "scheduled_charge_enhanced": "Laden über Solar auf Ziel-SoC",
+          "scheduled_charge_feedin": "Laden auf Ziel-SoC, Einspeisung des Rests",
+          "scheduled_charge_no_grid": "Laden auf Ziel-SoC ohne Netz",
+          "scheduled_charge_smooth_transition": "Laden in Richtung des nächsten Ziel-SoC",
+          "scheduled_discharge": "Entladen auf Ziel-SoC",
+          "scheduled_discharge_smooth_transition": "Entladen in Richtung des nächsten Ziel-SoC",
+          "scheduled_minimum_discharge": "Entladen mit Mindestrate",
+          "scheduled_selfconsume": "Eigenverbrauch",
+          "selfconsume_accept_charge": "Eigenverbrauch, Solarüberschuss wird gespeichert",
+          "selfconsume_accept_discharge": "Eigenverbrauch, Lasten werden versorgt",
+          "selfconsume_faulty_chargerate": "Eigenverbrauch, keine Laderate verfügbar",
+          "selfconsume_increased_discharge": "Eigenverbrauch, erhöhte Entladung",
+          "selfconsume_no_grid": "Laden nur über Solar",
+          "selfconsume_unexpected_exception": "Eigenverbrauch nach einem internen Fehler",
+          "unknown_operating_mode": "Unbekannter Betriebsmodus",
+          "unscheduled_charge_catchup_targetsoc": "Aufholen auf Ziel-SoC"
+        }
       },
       "system_dynamicess_restrictions": {
         "name": "Dynamisches ESS: Einschränkungen"
@@ -816,31 +2194,76 @@
         "unit_of_measurement": "schedules"
       },
       "system_dynamicess_strategy": {
-        "name": "Dynamisches ESS: Strategie"
+        "name": "Dynamisches ESS: Strategie",
+        "state": {
+          "targetsoc": "Ziel-SOC"
+        }
       },
       "system_dynamicess_target_soc": {
         "name": "Dynamisches ESS: Ziel-SoC (Ladestand)"
       },
       "system_ess_batterylife_state": {
-        "name": "ESS Akkulaufzeit-Zustand"
+        "name": "ESS-Modus",
+        "state": {
+          "external_control": "Externe Steuerung",
+          "keep_batteries_charged": "Batterien im gelad. Zustand halten",
+          "optimized_battery_life": "Optimiert mit BatteryLife",
+          "optimized_no_battery_life": "Optimiert ohne BatteryLife"
+        }
+      },
+      "system_ess_batterylife_state_sensor": {
+        "name": "BatteryLife-Status",
+        "state": {
+          "disabled": "Deaktiviert",
+          "self_consumption": "Eigenverbrauch"
+        }
+      },
+      "system_ess_grid_metering": {
+        "name": "Netz-Messung",
+        "state": {
+          "external_meter": "Externer Zähler",
+          "inverter_charger": "Wechselrichter/Ladegerät"
+        }
       },
       "system_ess_max_charge_current": {
-        "name": "ESS max. Ladestrom"
+        "name": "Maximaler Ladestrom"
+      },
+      "system_ess_max_charge_power": {
+        "name": "Maximale Ladeleistung"
       },
       "system_ess_max_charge_voltage": {
-        "name": "ESS max. Ladespannung"
+        "name": "Maximale Ladespannung"
       },
       "system_ess_max_feed_in_power": {
-        "name": "ESS max. Einspeiseleistung"
+        "name": "Maximale Einspeisung"
       },
       "system_ess_max_inverter_power_limit": {
-        "name": "ESS max. Wechselrichterleistung"
+        "name": "Maximale Wechselrichter-Leistung"
       },
       "system_ess_min_soc_limit": {
-        "name": "ESS Mindest-SoC-Grenze"
+        "name": "SoC Mindestwert Entladung (außer bei Netzausfall)"
       },
       "system_ess_mode": {
-        "name": "ESS-Modus (Hub4)"
+        "name": "Mehrphasige Regulierung",
+        "state": {
+          "external_control": "Externe Steuerung",
+          "phase_compensation_disabled": "Einzelne Phase",
+          "phase_compensation_enabled": "Summe aller Phasen"
+        }
+      },
+      "system_ess_schedule_charge_slot_days": {
+        "state": {
+          "every_day": "Jeden Tag",
+          "friday": "Freitag",
+          "monday": "Montag",
+          "saturday": "Samstag",
+          "sunday": "Sonntag",
+          "thursday": "Donnerstag",
+          "tuesday": "Dienstag",
+          "wednesday": "Mittwoch",
+          "weekdays": "Wochentage",
+          "weekends": "Wochenenden"
+        }
       },
       "system_generator_load_phase": {
         "name": "Generatorlast {phase}"
@@ -868,50 +2291,125 @@
       "system_relay_relay_custom_name": {
         "name": "Relais {relay} Benutzerdefinierter Name"
       },
+      "system_settings_dess_mode": {
+        "state": {
+          "node_red": "Node-RED",
+          "off": "Aus"
+        }
+      },
       "system_state": {
-        "name": "Systemzustand"
+        "name": "Systemzustand",
+        "state": {
+          "absorption": "Absorptionsladung",
+          "auto_equalize": "Automatisch ausgleichen",
+          "battery_safe": "BatterySafe",
+          "blocked": "Blockiert",
+          "bulk": "Bulkladung",
+          "discharging": "Entladen",
+          "dynamic_ess": "Dynamic ESS",
+          "equalize": "Ausgleichsladung",
+          "external_control": "Externe Steuerung",
+          "fault": "Störungszustand",
+          "float": "Erhaltungsladung",
+          "inverting": "Inverting",
+          "load_detect": "Last erkennen",
+          "low_power": "AES-Modus",
+          "off": "Aus",
+          "passthrough": "Durchleitung",
+          "power_assist": "Unterstützen",
+          "power_supply": "Stromversorgungsmodus",
+          "recharging": "Aufladen",
+          "repeated_absorption": "Wiederholte Absorption",
+          "scheduled_recharging": "Zeitgeplant",
+          "starting_up": "Aufwachen",
+          "storage": "Lagerungsmodus",
+          "sustain": "Erhaltung",
+          "sustain_alt": "Erhaltung",
+          "test": "Test"
+        }
+      },
+      "system_vrm_portal_mode": {
+        "name": "VRM Portal Zugriffslevel",
+        "state": {
+          "full": "Vollständig",
+          "off": "Aus",
+          "read_only": "Schreibgeschützt"
+        }
       },
       "tank_battery_voltage": {
-        "name": "Tank-Sensor Batteriespannung"
+        "name": "Sensor-Batteriespannung"
       },
       "tank_fluid_type": {
-        "name": "Flüssigkeitstyp"
+        "name": "Flüssigkeitstyp",
+        "state": {
+          "black_water": "Schwarzwasser",
+          "diesel": "Diesel",
+          "fresh_water": "Frischwasser",
+          "fuel": "Treibstoff",
+          "gasoline": "Benzin",
+          "hydraulic_oil": "Hydrauliköl",
+          "live_well": "Fischkasten",
+          "lng": "LNG",
+          "lpg": "LPG",
+          "oil": "Öl",
+          "raw_water": "Rohwasser",
+          "waste_water": "Abwasser"
+        }
       },
       "tank_level": {
-        "name": "Füllstand",
-        "unit_of_measurement": "%"
+        "name": "Level"
       },
       "tank_remaining": {
-        "name": "Verbleibend"
+        "name": "Noch ausstehend"
       },
       "tank_temperature": {
         "name": "Temperatur"
       },
       "temperature_battery_voltage": {
-        "name": "Temperatur-Sensor Batteriespannung"
+        "name": "Sensor-Batteriespannung"
       },
       "temperature_humidity": {
-        "name": "Luftfeuchte",
-        "unit_of_measurement": "%"
+        "name": "Luftfeuchtigkeit"
       },
       "temperature_offset": {
-        "name": "Temperatur-Offset"
+        "name": "Offset"
+      },
+      "temperature_pressure": {
+        "name": "Luftdruck"
       },
       "temperature_scale": {
-        "name": "Temperatur-Skalierungsfaktor",
-        "unit_of_measurement": "factor"
+        "name": "Skala"
       },
       "temperature_status": {
-        "name": "Temperatur-Sensorstatus"
+        "name": "Temperatur-Sensorstatus",
+        "state": {
+          "disconnected": "Getrennt",
+          "ok": "Ok",
+          "reverse_polarity": "Umgekehrte Polarität",
+          "short_circuited": "Kurzgeschlossen",
+          "unknown": "Unbekannt"
+        }
       },
       "temperature_temperature": {
         "name": "Temperatur"
       },
       "temperature_type": {
-        "name": "Temperatur-Sensortyp"
+        "name": "Sensorart",
+        "state": {
+          "battery": "Batterie",
+          "freezer": "Gefrierschrank",
+          "fridge": "Kühlschrank",
+          "generic": "Allgemein",
+          "outdoor": "Draußen",
+          "room": "Zimmer",
+          "water_heater": "Wassererhitzer"
+        }
       },
       "transfer_switch_generator_current_limit": {
-        "name": "Generator AC-Stromlimit"
+        "name": "Generatorstrombegrenzung"
+      },
+      "vebus_ac_power_setpoint_phase": {
+        "name": "Sollwert AC-in {phase}"
       },
       "vebus_device_device_number_input_power_l1": {
         "name": "VE.Bus Gerät {device_number} Eingangsleistung L1"
@@ -959,61 +2457,226 @@
         "name": "Energie vom Ausgang zum Wechselrichter"
       },
       "vebus_inverter_active_input": {
-        "name": "Wechselrichter aktiver AC-Eingang"
+        "name": "Aktiver AC-Eingang",
+        "state": {
+          "ac_input_1": "AC Eingang 1",
+          "ac_input_2": "AC Eingang 2",
+          "disconnected": "Getrennt"
+        }
+      },
+      "vebus_inverter_alarm_bms_pre_alarm": {
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "vebus_inverter_alarm_grid_lost": {
-        "name": "Netzausfall-Alarm"
+        "name": "Alarm Netzausfall",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "vebus_inverter_alarm_high_dc_current": {
-        "name": "Alarm: Hoher DC-Strom"
+        "name": "DC-Strom hoch",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "vebus_inverter_alarm_high_dc_voltage": {
-        "name": "Alarm: Hohe DC-Spannung"
+        "name": "DC-Spannung hoch",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "vebus_inverter_alarm_high_temperature": {
-        "name": "Alarm: Hohe Temperatur"
+        "name": "Alarm bei hoher Temperatur",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "vebus_inverter_alarm_high_temperature_phase": {
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "vebus_inverter_alarm_low_battery": {
-        "name": "Alarm: Niedrige Batteriespannung"
+        "name": "Alarm Batteriespannung niedrig",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "vebus_inverter_alarm_low_battery_phase": {
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "vebus_inverter_alarm_overload": {
-        "name": "Alarm: Überlast"
+        "name": "Alarm: Überlast",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "vebus_inverter_alarm_overload_phase": {
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "vebus_inverter_alarm_phase_rotation": {
-        "name": "Alarm: Phasenfolge"
+        "name": "Alarm Phasendrehung",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "vebus_inverter_alarm_ripple": {
-        "name": "Alarm: Restwelligkeit"
+        "name": "DC-Brummspannung hoch",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "vebus_inverter_alarm_ripple_phase": {
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "vebus_inverter_alarm_temperature_sensor": {
-        "name": "Alarm: Temperatursensor"
+        "name": "Alarm: Temperatursensor",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
       },
       "vebus_inverter_alarm_voltage_sensor": {
-        "name": "Alarm: Spannungssensor"
+        "name": "Alarm: Spannungssensor",
+        "state": {
+          "alarm": "Alarm",
+          "warning": "Warnung"
+        }
+      },
+      "vebus_inverter_charge_state": {
+        "state": {
+          "absorption": "Absorption",
+          "bulk": "Bulk",
+          "equalise": "Ausgleichen",
+          "float": "Float",
+          "initialising": "Initialisierung",
+          "repeated_absorption": "Wiederholte Absorption",
+          "storage": "Lagerung",
+          "unknown": "Unbekannt"
+        }
       },
       "vebus_inverter_current_limit": {
-        "name": "Wechselrichter Stromlimit"
+        "name": "Eingangsstrombegrenzung"
       },
       "vebus_inverter_dc_current": {
-        "name": "Wechselrichter DC-Strom"
+        "name": "DC-Strom"
       },
       "vebus_inverter_dc_power": {
         "name": "Wechselrichter DC-Leistung"
       },
+      "vebus_inverter_dc_voltage": {
+        "name": "DC-Spannung"
+      },
+      "vebus_inverter_error": {
+        "name": "Fehler VE.Bus",
+        "state": {
+          "ddc_program_error": "DDC-Programmfehler",
+          "ground_relay_test_failed": "Erdungsrelais-Test fehlgeschlagen",
+          "internal_error": "Interner Fehler",
+          "no_error": "Kein Fehler"
+        }
+      },
+      "vebus_inverter_ignoreacin1_state": {
+        "name": "AC-Eingang 1 ignoriert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
       "vebus_inverter_input_apparent_power_phase": {
         "name": "Wechselrichter Eingangs-Scheinleistung {phase}"
       },
+      "vebus_inverter_input_current_phase": {
+        "name": "Eingangsstrom {phase}"
+      },
       "vebus_inverter_input_frequency_phase": {
-        "name": "Wechselrichter Eingangsfrequenz {phase}"
+        "name": "Eingangsfrequenz {phase}"
       },
       "vebus_inverter_input_power_phase": {
-        "name": "Wechselrichter Eingangsleistung {phase}"
+        "name": "Eingangsleistung {phase}"
       },
       "vebus_inverter_input_voltage_phase": {
-        "name": "Wechselrichter Eingangsspannung {phase}"
+        "name": "Eingangsspannung {phase}"
+      },
+      "vebus_inverter_led_absorption": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_led_bulk": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_led_float": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_led_inverter": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_led_low_battery": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_led_mains": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_led_overload": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_led_temperature": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "vebus_inverter_mode": {
-        "name": "Wechselrichtermodus"
+        "state": {
+          "charger_only": "Nur Ladegerät",
+          "inverter_only": "Nur Wechselrichter",
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_number_of_phases": {
+        "name": "Anzahl der Phasen"
       },
       "vebus_inverter_output_apparent_power_phase": {
         "name": "Wechselrichter Ausgangs-Scheinleistung {phase}"
@@ -1025,62 +2688,357 @@
         "name": "Wechselrichter Ausgangsfrequenz {phase}"
       },
       "vebus_inverter_output_power_phase": {
-        "name": "Wechselrichter Ausgangsleistung {phase}"
+        "name": "Ausgangsleistung {phase}"
       },
       "vebus_inverter_output_voltage_phase": {
         "name": "Wechselrichter Ausgangsspannung {phase}"
       },
       "vebus_inverter_state": {
-        "name": "Wechselrichterzustand"
+        "name": "Zustand",
+        "state": {
+          "absorption": "Absorptionsladung",
+          "auto_equalize": "Automatisch ausgleichen",
+          "battery_safe": "BatterySafe",
+          "blocked": "Blockiert",
+          "bulk": "Bulkladung",
+          "discharging": "Entladen",
+          "dynamic_ess": "Dynamic ESS",
+          "equalize": "Ausgleichsladung",
+          "external_control": "Externe Steuerung",
+          "fault": "Störungszustand",
+          "float": "Erhaltungsladung",
+          "inverting": "Inverting",
+          "load_detect": "Last erkennen",
+          "low_power": "AES-Modus",
+          "off": "Aus",
+          "passthrough": "Durchleitung",
+          "power_assist": "Unterstützen",
+          "power_supply": "Stromversorgungsmodus",
+          "recharging": "Aufladen",
+          "repeated_absorption": "Wiederholte Absorption",
+          "scheduled_recharging": "Zeitgeplant",
+          "starting_up": "Aufwachen",
+          "storage": "Lagerungsmodus",
+          "sustain": "Erhaltung",
+          "sustain_alt": "Erhaltung",
+          "test": "Test"
+        }
+      },
+      "vebus_weak_ac_input": {
+        "state": {
+          "weak": "Schwach"
+        }
       }
     },
     "switch": {
+      "acsystem_pv_disable": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "alternator_mode": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "battery_relay_relay": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "charger_mode": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "dcdc_mode": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "dcgenset_enable_remote_start_mode": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "dcgenset_start": {
+        "name": "Generator starten",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
       "digitalinput_settings_invert_translation": {
-        "name": "Digitaleingangs-Einstellungen – Invertierung"
+        "name": "Invertiert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "evcharger_auto_start": {
+        "name": "Autostart",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "evcharger_charge": {
-        "name": "EV-Lader Laden"
+        "name": "Start/Stopp",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_autorun": {
-        "name": "Generator Auto-Start aktiviert"
+        "name": "Autostart-Funktionalität",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_gen_id_quiet_hours_enabled": {
-        "name": "Generator Ruhezeiten aktiviert"
+        "name": "Generator Ruhezeiten aktiviert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_gen_id_start_on_soc_enabled": {
-        "name": "Generator Start bei SoC aktiviert"
+        "name": "Generator Start bei SoC aktiviert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_gen_id_start_on_temp_enabled": {
-        "name": "Generator Start bei hoher Temperatur aktiviert"
+        "name": "Generator Start bei hoher Temperatur aktiviert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_gen_id_start_on_voltage_enabled": {
-        "name": "Generator Start bei Spannung aktiviert"
+        "name": "Generator Start bei Spannung aktiviert",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "generator_manual_start": {
-        "name": "Generator manueller Start"
+        "name": "Manueller Start",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "hub4_force_charge": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "hub4_pv_disable": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "multi_disable_charge": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "multi_disable_feed_in": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "multi_relay0_state": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "platform_network_ethernet_gateway_enabled": {
+        "name": "Verwendung von Ethernet für den Internetzugang zulassen",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "platform_network_wifi_gateway_enabled": {
+        "name": "Verwendung von WLAN für den Internetzugang zulassen",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "platform_services_access_point_enabled": {
+        "name": "Access Point erstellen",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "solarcharger_mode": {
-        "name": "Solar-Laderegler Modus"
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "solarcharger_relay_state": {
-        "name": "Solar-Laderegler Relaiszustand"
+        "name": "Relais-Status",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
-      "switch_output_state": {
-        "name": "Zustand"
+      "switchable_output_output_state": {
+        "name": "Zustand",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_dvcc": {
+        "name": "DVCC",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_ess_always_peak_shave": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_ess_battery_use": {
+        "name": "Eigenverbrauch aus Batterie",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_ess_schedule_charge_slot_enabled": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_pv_disable": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "system_relay_relay": {
-        "name": "Relais {relay} Zustand"
+        "name": "Relais {relay} Zustand",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "system_settings_overvoltage_feedin": {
-        "name": "PV-DC-Überspannung Einspeisung"
+        "name": "DC-gekoppelte PV - Überschusseinspeisung",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "system_settings_prevent_ac_feedin": {
+        "name": "AC-gekoppelte PV - Überschusseinspeisung",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_device_device_number_power_assist_enabled": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_hub4_disable_charge": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_hub4_disable_feed_in": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_hub4_do_not_feed_in_overvoltage": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_hub4_fix_solar_offset_100mv": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_hub4_target_power_is_max_feed_in": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_ignoreacin1_onoff_control": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_power_assist_enabled": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_prefer_renewable_energy": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_remote_generator_select": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       },
       "vebus_inverter_setting_alarm_grid_lost": {
-        "name": "Einstellung Netzausfall-Alarm"
-      }
-    },
-    "update": {
-      "firmware": {
-        "name": "Venus OS"
+        "name": "Einstellung Netzausfall-Alarm",
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_inverter_ups_function": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "vebus_pvinverter_disable": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        }
       }
     }
   },
