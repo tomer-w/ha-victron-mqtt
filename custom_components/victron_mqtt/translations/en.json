@@ -89,6 +89,13 @@
           "on": "On"
         }
       },
+      "battery_relay_relay": {
+        "name": "Relay {relay} state",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
       "charger_mode": {
         "state": {
           "off": "Off",
@@ -215,6 +222,13 @@
       },
       "hub4_pv_disable": {
         "name": "Disable PV inverters",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "hub4_pv_power_limiter_active": {
+        "name": "PV power limiter active",
         "state": {
           "off": "Off",
           "on": "On"
@@ -478,8 +492,43 @@
           "on": "On"
         }
       },
+      "vebus_inverter_bms_allow_to_charge": {
+        "name": "BMS allows charging",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "vebus_inverter_bms_allow_to_discharge": {
+        "name": "BMS allows discharging",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "vebus_inverter_bms_error": {
+        "name": "BMS error",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "vebus_inverter_bms_expected": {
+        "name": "BMS expected",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
       "vebus_inverter_connected": {
         "name": "Connected",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "vebus_inverter_hub4_sustain": {
+        "name": "ESS sustain active",
         "state": {
           "off": "Off",
           "on": "On"
@@ -492,8 +541,22 @@
           "on": "On"
         }
       },
+      "vebus_inverter_power_assist_enabled": {
+        "name": "PowerAssist",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
       "vebus_inverter_prefer_renewable_energy": {
         "name": "Prefer renewable energy",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "vebus_inverter_remote_generator_select": {
+        "name": "Remote generator selection",
         "state": {
           "off": "Off",
           "on": "On"
@@ -508,6 +571,13 @@
       },
       "vebus_inverter_setting_alarm_grid_lost": {
         "name": "Grid lost alarm setting",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "vebus_inverter_ups_function": {
+        "name": "UPS function",
         "state": {
           "off": "Off",
           "on": "On"
@@ -541,6 +611,12 @@
       },
       "platform_network_wifi_scan": {
         "name": "Scan"
+      },
+      "vebus_redetect_system": {
+        "name": "Redetect VE.Bus system"
+      },
+      "vebus_system_reset": {
+        "name": "Reset VE.Bus system"
       }
     },
     "device_tracker": {
@@ -696,6 +772,9 @@
       "system_ess_schedule_charge_slot_soc": {
         "name": "ESS BatteryLife schedule charge {slot} SoC"
       },
+      "system_settings_dess_battery_capacity": {
+        "name": "DESS battery capacity"
+      },
       "temperature_offset": {
         "name": "Offset"
       },
@@ -710,6 +789,9 @@
       },
       "vebus_inverter_current_limit": {
         "name": "Current limit"
+      },
+      "vebus_inverter_output_voltage_setting": {
+        "name": "Inverter output voltage"
       }
     },
     "select": {
@@ -785,6 +867,13 @@
           "keep_batteries_charged": "Keep batteries charged",
           "optimized_battery_life": "Optimized (with BatteryLife)",
           "optimized_no_battery_life": "Optimized (without BatteryLife)"
+        }
+      },
+      "system_ess_grid_metering": {
+        "name": "ESS grid metering",
+        "state": {
+          "external_meter": "External meter",
+          "inverter_charger": "Inverter/charger"
         }
       },
       "system_ess_mode": {
@@ -971,13 +1060,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -991,11 +1083,20 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "auxiliary_battery_voltage": {
         "name": "Auxiliary battery voltage"
+      },
+      "battery_alarm": {
+        "name": "Alarm",
+        "state": {
+          "alarm": "Alarm",
+          "no_alarm": "No alarm",
+          "warning": "Warning"
+        }
       },
       "battery_automatic_syncs": {
         "name": "Automatic syncs",
@@ -1062,6 +1163,9 @@
       "battery_discharged_energy": {
         "name": "Discharged energy"
       },
+      "battery_full_discharges": {
+        "name": "Full discharges"
+      },
       "battery_fuse_blown": {
         "name": "Fuse blown",
         "state": {
@@ -1126,6 +1230,9 @@
           "warning": "Warning"
         }
       },
+      "battery_high_starter_voltage_alarms": {
+        "name": "High starter voltage alarms"
+      },
       "battery_high_temperature": {
         "name": "High temperature",
         "state": {
@@ -1141,6 +1248,9 @@
           "no_alarm": "No alarm",
           "warning": "Warning"
         }
+      },
+      "battery_high_voltage_alarms": {
+        "name": "High voltage alarms"
       },
       "battery_installed_capacity": {
         "name": "Installed capacity"
@@ -1188,6 +1298,9 @@
           "warning": "Warning"
         }
       },
+      "battery_low_starter_voltage_alarms": {
+        "name": "Low starter voltage alarms"
+      },
       "battery_low_temperature": {
         "name": "Low temperature",
         "state": {
@@ -1203,6 +1316,12 @@
           "no_alarm": "No alarm",
           "warning": "Warning"
         }
+      },
+      "battery_low_voltage_alarms": {
+        "name": "Low voltage alarms"
+      },
+      "battery_low_voltage_limit": {
+        "name": "Battery low voltage limit"
       },
       "battery_max_cell_temperature": {
         "name": "Maximum cell temperature"
@@ -1225,11 +1344,22 @@
       "battery_max_voltage_cell_id": {
         "name": "Maximum voltage cell ID"
       },
+      "battery_maximum_starter_voltage": {
+        "name": "Maximum starter voltage"
+      },
       "battery_maximum_voltage": {
         "name": "Maximum voltage"
       },
       "battery_mid_voltage": {
         "name": "DC bus mid voltage"
+      },
+      "battery_mid_voltage_alarm": {
+        "name": "Mid-point voltage alarm",
+        "state": {
+          "alarm": "Alarm",
+          "no_alarm": "No alarm",
+          "warning": "Warning"
+        }
       },
       "battery_mid_voltage_deviation": {
         "name": "DC bus mid voltage deviation"
@@ -1245,6 +1375,9 @@
       },
       "battery_min_voltage_cell_id": {
         "name": "Minimum voltage cell ID"
+      },
+      "battery_minimum_starter_voltage": {
+        "name": "Minimum starter voltage"
       },
       "battery_minimum_voltage": {
         "name": "Minimum voltage"
@@ -1348,13 +1481,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -1368,7 +1504,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "dcdc_dc_current": {
@@ -1395,13 +1532,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -1415,7 +1555,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "dcgenset_current_phase": {
@@ -1968,13 +2109,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -1988,7 +2132,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "inverter_total_pv_yield_system": {
@@ -2154,13 +2299,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -2174,7 +2322,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "multi_total_pv_yield": {
@@ -2242,6 +2391,17 @@
       },
       "pvinverter_current_phase": {
         "name": "Current {phase}"
+      },
+      "pvinverter_max_power": {
+        "name": "Maximum power"
+      },
+      "pvinverter_position": {
+        "name": "Position",
+        "state": {
+          "ac_input_1": "AC input 1",
+          "ac_input_2": "AC input 2",
+          "ac_output": "AC output"
+        }
       },
       "pvinverter_power_limit": {
         "name": "Power limit"
@@ -2350,13 +2510,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -2370,7 +2533,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "solarcharger_temperature": {
@@ -2394,8 +2558,14 @@
       "solarcharger_tracker_tracker_max_power_today": {
         "name": "Tracker {tracker} max power today"
       },
+      "solarcharger_tracker_tracker_max_power_yesterday": {
+        "name": "Tracker {tracker} max power yesterday"
+      },
       "solarcharger_tracker_tracker_max_voltage_today": {
         "name": "Tracker {tracker} max voltage today"
+      },
+      "solarcharger_tracker_tracker_max_voltage_yesterday": {
+        "name": "Tracker {tracker} max voltage yesterday"
       },
       "solarcharger_tracker_tracker_name": {
         "name": "PV tracker {tracker} name"
@@ -2417,6 +2587,9 @@
       },
       "solarcharger_tracker_tracker_yield_today": {
         "name": "Tracker {tracker} yield today"
+      },
+      "solarcharger_tracker_tracker_yield_yesterday": {
+        "name": "Tracker {tracker} yield yesterday"
       },
       "solarcharger_voltage": {
         "name": "PV bus voltage"
@@ -2505,6 +2678,9 @@
       "system_dc_battery_charge_energy": {
         "name": "DC battery charge energy"
       },
+      "system_dc_battery_consumed_amphours": {
+        "name": "DC battery consumed amp-hours"
+      },
       "system_dc_battery_current": {
         "name": "DC battery current"
       },
@@ -2525,8 +2701,14 @@
           "idle": "Idle"
         }
       },
+      "system_dc_battery_time_to_go": {
+        "name": "DC battery time to go"
+      },
       "system_dc_battery_voltage": {
         "name": "DC battery voltage"
+      },
+      "system_dc_charger_power": {
+        "name": "DC charger power"
       },
       "system_dc_consumption": {
         "name": "DC consumption"
@@ -2540,6 +2722,12 @@
       "system_dc_pv_power": {
         "name": "PV power"
       },
+      "system_dc_vebus_current": {
+        "name": "DC VE.Bus current"
+      },
+      "system_dc_vebus_power": {
+        "name": "DC VE.Bus power"
+      },
       "system_dvcc_state": {
         "name": "DVCC state",
         "state": {
@@ -2551,6 +2739,9 @@
       },
       "system_dynamicess_available_overhead": {
         "name": "Dynamic ESS available overhead"
+      },
+      "system_dynamicess_charge_rate": {
+        "name": "Dynamic ESS charge rate"
       },
       "system_dynamicess_error": {
         "name": "Dynamic ESS error",
@@ -2629,6 +2820,9 @@
       "system_dynamicess_target_soc": {
         "name": "Dynamic ESS target SoC"
       },
+      "system_ess_batterylife_soc_limit": {
+        "name": "ESS BatteryLife SoC limit"
+      },
       "system_ess_batterylife_state": {
         "name": "ESS mode",
         "state": {
@@ -2641,6 +2835,7 @@
       "system_ess_batterylife_state_sensor": {
         "name": "ESS BatteryLife state",
         "state": {
+          "disabled": "Disabled",
           "keep_batteries_charged": "'Keep batteries charged' mode enabled",
           "recharge": "Recharge, SoC dropped 5% or more below minimum SoC",
           "recharge_no_battery_life": "Recharge, SoC dropped 5% or more below minimum SoC (No BatteryLife)",
@@ -2653,6 +2848,13 @@
           "soc_below_soc_limit_24_hours": "SoC has been below SoC limit for more than 24 hours. Charging battery with 5 amps",
           "sustain": "Multi/Quattro is in sustain",
           "with_battery_life": "Optimized mode with BatteryLife"
+        }
+      },
+      "system_ess_grid_metering": {
+        "name": "ESS grid metering",
+        "state": {
+          "external_meter": "External meter",
+          "inverter_charger": "Inverter/charger"
         }
       },
       "system_ess_max_charge_current": {
@@ -2728,6 +2930,9 @@
       "system_heartbeat": {
         "name": "GX system heartbeat"
       },
+      "system_pv_on_genset_power_phase": {
+        "name": "PV on genset power {phase}"
+      },
       "system_pv_on_grid_current_phase": {
         "name": "PV on grid current {phase}"
       },
@@ -2751,6 +2956,15 @@
       "system_relay_relay_custom_name": {
         "name": "Relay {relay} custom name"
       },
+      "system_settings_dess_battery_capacity": {
+        "name": "DESS battery capacity"
+      },
+      "system_settings_dess_full_charge_duration": {
+        "name": "DESS full charge duration"
+      },
+      "system_settings_dess_full_charge_interval": {
+        "name": "DESS full charge interval"
+      },
       "system_settings_dess_mode": {
         "name": "DESS mode",
         "state": {
@@ -2767,13 +2981,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -2787,7 +3004,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "system_vrm_portal_mode": {
@@ -2926,6 +3144,14 @@
           "disconnected": "Disconnected"
         }
       },
+      "vebus_inverter_alarm_bms_pre_alarm": {
+        "name": "BMS pre-alarm",
+        "state": {
+          "alarm": "Alarm",
+          "no_alarm": "No alarm",
+          "warning": "Warning"
+        }
+      },
       "vebus_inverter_alarm_grid_lost": {
         "name": "Grid lost alarm",
         "state": {
@@ -2958,6 +3184,14 @@
           "warning": "Warning"
         }
       },
+      "vebus_inverter_alarm_high_temperature_phase": {
+        "name": "High temperature alarm on {phase}",
+        "state": {
+          "alarm": "Alarm",
+          "no_alarm": "No alarm",
+          "warning": "Warning"
+        }
+      },
       "vebus_inverter_alarm_low_battery": {
         "name": "Low battery alarm",
         "state": {
@@ -2966,8 +3200,24 @@
           "warning": "Warning"
         }
       },
+      "vebus_inverter_alarm_low_battery_phase": {
+        "name": "Low battery alarm on {phase}",
+        "state": {
+          "alarm": "Alarm",
+          "no_alarm": "No alarm",
+          "warning": "Warning"
+        }
+      },
       "vebus_inverter_alarm_overload": {
         "name": "Overload alarm",
+        "state": {
+          "alarm": "Alarm",
+          "no_alarm": "No alarm",
+          "warning": "Warning"
+        }
+      },
+      "vebus_inverter_alarm_overload_phase": {
+        "name": "Overload alarm on {phase}",
         "state": {
           "alarm": "Alarm",
           "no_alarm": "No alarm",
@@ -2990,6 +3240,14 @@
           "warning": "Warning"
         }
       },
+      "vebus_inverter_alarm_ripple_phase": {
+        "name": "Ripple alarm on {phase}",
+        "state": {
+          "alarm": "Alarm",
+          "no_alarm": "No alarm",
+          "warning": "Warning"
+        }
+      },
       "vebus_inverter_alarm_temperature_sensor": {
         "name": "Temperature sensor alarm",
         "state": {
@@ -3006,6 +3264,21 @@
           "warning": "Warning"
         }
       },
+      "vebus_inverter_charge_state": {
+        "name": "Charge state",
+        "state": {
+          "absorption": "Absorption",
+          "bulk": "Bulk",
+          "bulk_stopped": "Bulk stopped",
+          "equalise": "Equalise",
+          "float": "Float",
+          "forced_absorption": "Forced absorption",
+          "initialising": "Initialising",
+          "repeated_absorption": "Repeated absorption",
+          "storage": "Storage",
+          "unknown": "Unknown"
+        }
+      },
       "vebus_inverter_current_limit": {
         "name": "Current limit"
       },
@@ -3020,6 +3293,31 @@
       },
       "vebus_inverter_dc_voltage": {
         "name": "DC voltage"
+      },
+      "vebus_inverter_error": {
+        "name": "VE.Bus error",
+        "state": {
+          "ac_out_overvoltage": "AC-out overvoltage",
+          "bms_without_assistant": "BMS without assistant",
+          "cannot_be_slave": "Cannot function as slave",
+          "cannot_transmit": "Cannot transmit",
+          "config_mismatch_second_mcu": "Configuration mismatch",
+          "ddc_program_error": "DDC program error",
+          "device_count_mismatch": "Device count mismatch",
+          "dongle_missing": "Dongle missing",
+          "firmware_incompatible": "Firmware incompatible",
+          "ground_relay_test_failed": "Ground relay test failed",
+          "internal_error": "Internal error",
+          "master_failed": "Master failed",
+          "mixed_mk2_types": "Mixed MK2 types",
+          "no_error": "No error",
+          "no_other_device": "No other device",
+          "phase_off": "Device switched off by other phase",
+          "relay_test_fault": "Relay test fault",
+          "slave_ac_overvoltage": "AC overvoltage on slave",
+          "switch_over_protection": "Switch-over protection",
+          "time_sync_problem": "Time sync problem"
+        }
       },
       "vebus_inverter_ignoreacin1_state": {
         "name": "State of ignore AC-in-1",
@@ -3123,6 +3421,9 @@
           "on": "On"
         }
       },
+      "vebus_inverter_number_of_phases": {
+        "name": "Number of phases"
+      },
       "vebus_inverter_output_apparent_power_phase": {
         "name": "Output apparent power {phase}"
       },
@@ -3138,19 +3439,25 @@
       "vebus_inverter_output_voltage_phase": {
         "name": "Output voltage {phase}"
       },
+      "vebus_inverter_output_voltage_setting": {
+        "name": "Inverter output voltage"
+      },
       "vebus_inverter_state": {
         "name": "State",
         "state": {
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -3164,8 +3471,12 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
+      },
+      "vebus_max_feed_in_power_phase": {
+        "name": "Max feed-in power {phase}"
       },
       "vebus_microgrid_direct_drive_p_ref": {
         "name": "Microgrid grid-following active power reference"
@@ -3209,6 +3520,13 @@
         }
       },
       "alternator_mode": {
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "battery_relay_relay": {
+        "name": "Relay {relay} state",
         "state": {
           "off": "Off",
           "on": "On"
@@ -3484,6 +3802,13 @@
           "on": "On"
         }
       },
+      "vebus_inverter_power_assist_enabled": {
+        "name": "PowerAssist",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
       "vebus_inverter_prefer_renewable_energy": {
         "name": "Prefer renewable energy",
         "state": {
@@ -3491,8 +3816,22 @@
           "on": "On"
         }
       },
+      "vebus_inverter_remote_generator_select": {
+        "name": "Remote generator selection",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
       "vebus_inverter_setting_alarm_grid_lost": {
         "name": "Grid lost alarm setting",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "vebus_inverter_ups_function": {
+        "name": "UPS function",
         "state": {
           "off": "Off",
           "on": "On"
