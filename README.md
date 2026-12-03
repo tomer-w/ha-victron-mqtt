@@ -1,8 +1,10 @@
 # Victron Venus MQTT Integration for Home Assistant
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Home_Assistant-Marketplace-green.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0)
 [![Validate](https://github.com/tomer-w/ha-victron-mqtt/actions/workflows/validate.yaml/badge.svg)](https://github.com/tomer-w/ha-victron-mqtt/actions/workflows/validate.yaml)
+<!-- ha-marketplace:exclude-end -->
 
 A Home Assistant integration that connects to Victron Energy devices using MQTT, providing real-time monitoring of your Victron system including inverters, solar chargers, EV chargers, generators, and battery systems. Over 400 entities in total!!
 
@@ -24,6 +26,7 @@ A Home Assistant integration that connects to Victron Energy devices using MQTT,
 - 🌐 Multi-phase system support
 - All current supported entities are auto-documented [here](https://tomer-w.github.io/victron_mqtt/)
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace Installation (Recommended, Home Assistant 2026.11 or newer)
@@ -89,6 +92,7 @@ If you prefer not to use the Marketplace (or HACS on older Home Assistant versio
 This script will fetch the specified version of the integration directly from the repository and replace the existing files.
 
 Note: Restart Home Assistant manually if you did not use the `--restart` flag.
+<!-- ha-marketplace:exclude-end -->
 
 ## Migrating to Home Assistant's built-in Victron GX integration
 
