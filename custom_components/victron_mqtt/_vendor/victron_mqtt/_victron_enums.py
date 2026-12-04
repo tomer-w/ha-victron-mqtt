@@ -650,27 +650,27 @@ class State(VictronEnum):
     """State Enum"""
 
     OFF = (0, "off", "Off", "The device is switched off.")
-    LOW_POWER = (1, "low_power", "Low power", "The device is operating in a reduced-power state.")
-    FAULT = (2, "fault", "Fault", "The device has stopped because of a fault.")
-    BULK = (3, "bulk", "Bulk", "The charger is delivering maximum available current during bulk charging.")
+    LOW_POWER = (1, "low_power", "AES mode", "The device is operating in a reduced-power state.")
+    FAULT = (2, "fault", "Fault condition", "The device has stopped because of a fault.")
+    BULK = (3, "bulk", "Bulk charging", "The charger is delivering maximum available current during bulk charging.")
     ABSORPTION = (
         4,
         "absorption",
-        "Absorption",
+        "Absorption charging",
         "The charger is holding the absorption voltage while charge current tapers.",
     )
-    FLOAT = (5, "float", "Float", "The charger is maintaining the battery at its float voltage.")
-    STORAGE = (6, "storage", "Storage", "The charger is maintaining the lower long-term storage voltage.")
-    EQUALIZE = (7, "equalize", "Equalize", "The charger is performing a controlled equalization charge.")
-    PASSTHROUGH = (8, "passthrough", "Passthrough", "AC input is being passed through to the AC output.")
+    FLOAT = (5, "float", "Float charging", "The charger is maintaining the battery at its float voltage.")
+    STORAGE = (6, "storage", "Storage mode", "The charger is maintaining the lower long-term storage voltage.")
+    EQUALIZE = (7, "equalize", "Equalisation charging", "The charger is performing a controlled equalization charge.")
+    PASSTHROUGH = (8, "passthrough", "Pass-thru", "AC input is being passed through to the AC output.")
     INVERTING = (9, "inverting", "Inverting", "The inverter is supplying AC power from the battery.")
     POWER_ASSIST = (
         10,
         "power_assist",
-        "Power Assist",
+        "Assisting",
         "The inverter is supplementing the AC input with battery power.",
     )
-    POWER_SUPPLY = (11, "power_supply", "Power supply", "The charger is operating as a regulated DC power supply.")
+    POWER_SUPPLY = (11, "power_supply", "Power supply mode", "The charger is operating as a regulated DC power supply.")
     REVERSE_CHARGING_BLOCKED = (
         242,
         "reverse_charging_blocked",
@@ -689,7 +689,7 @@ class State(VictronEnum):
         "Sustain",
         "Battery discharge is restricted while the system sustains a safe battery voltage.",
     )
-    STARTING_UP = (245, "starting_up", "Starting up", "The device is completing its startup sequence.")
+    STARTING_UP = (245, "starting_up", "Wake up", "The device is completing its startup sequence.")
     REPEATED_ABSORPTION = (
         246,
         "repeated_absorption",
@@ -705,7 +705,7 @@ class State(VictronEnum):
     BATTERY_SAFE = (
         248,
         "battery_safe",
-        "Battery Safe",
+        "Battery safe",
         "Charge current is limited to prevent excessive battery voltage rise.",
     )
     LOAD_DETECT = (
@@ -732,13 +732,13 @@ class State(VictronEnum):
     RECHARGING = (
         258,
         "recharging",
-        "Recharging",
+        "Recharge",
         "The system is recharging after state of charge fell below its threshold.",
     )
     SCHEDULED_RECHARGING = (
         259,
         "scheduled_recharging",
-        "Scheduled recharging",
+        "Scheduled",
         "The system is charging during an active scheduled-charge window.",
     )
     DYNAMIC_ESS = (
@@ -1100,133 +1100,133 @@ class DESSReactiveStrategy(VictronEnum):
     SCHEDULED_SELFCONSUME = (
         1,
         "scheduled_selfconsume",
-        "Scheduled self-consume",
+        "Self-consumption",
         "Dynamic ESS follows the scheduled target while prioritizing local self-consumption.",
     )
     SCHEDULED_CHARGE_ALLOW_GRID = (
         2,
         "scheduled_charge_allow_grid",
-        "Scheduled charge allow grid",
+        "Charging from grid to target SOC",
         "Dynamic ESS charges on schedule and may import the required power from the grid.",
     )
     SCHEDULED_CHARGE_ENHANCED = (
         3,
         "scheduled_charge_enhanced",
-        "Scheduled charge enhanced",
+        "Charging from solar to target SOC",
         "Dynamic ESS increases scheduled charging to recover the target state of charge.",
     )
     SELFCONSUME_ACCEPT_CHARGE = (
         4,
         "selfconsume_accept_charge",
-        "Self-consume accept charge",
+        "Self-consumption, storing solar surplus",
         "Dynamic ESS accepts additional charging while operating in self-consumption mode.",
     )
     IDLE_SCHEDULED_FEEDIN = (
         5,
         "idle_scheduled_feedin",
-        "Idle scheduled feed-in",
+        "Idle, feeding solar surplus into the grid",
         "Dynamic ESS remains idle while scheduled energy is exported to the grid.",
     )
     SCHEDULED_DISCHARGE = (
         6,
         "scheduled_discharge",
-        "Scheduled discharge",
+        "Discharging to target SOC",
         "Dynamic ESS discharges the battery to follow the active schedule.",
     )
     SELFCONSUME_ACCEPT_DISCHARGE = (
         7,
         "selfconsume_accept_discharge",
-        "Self-consume accept discharge",
+        "Self-consumption, supplying loads",
         "Dynamic ESS permits additional battery discharge for local self-consumption.",
     )
     IDLE_MAINTAIN_SURPLUS = (
         8,
         "idle_maintain_surplus",
-        "Idle maintain surplus",
+        "Idle, maintaining surplus",
         "Dynamic ESS remains idle to preserve an available energy surplus.",
     )
     IDLE_MAINTAIN_TARGETSOC = (
         9,
         "idle_maintain_targetsoc",
-        "Idle maintain target SoC",
+        "Idle, maintaining target SOC",
         "Dynamic ESS remains idle because the battery is at its target state of charge.",
     )
     SCHEDULED_CHARGE_SMOOTH_TRANSITION = (
         10,
         "scheduled_charge_smooth_transition",
-        "Scheduled charge smooth transition",
+        "Charging towards the next target SOC",
         "Dynamic ESS gradually transitions into scheduled charging.",
     )
     SCHEDULED_CHARGE_FEEDIN = (
         11,
         "scheduled_charge_feedin",
-        "Scheduled charge feed-in",
+        "Charging to target SOC, feeding in the rest",
         "Dynamic ESS charges on schedule while allowing permitted grid feed-in.",
     )
     SCHEDULED_CHARGE_NO_GRID = (
         12,
         "scheduled_charge_no_grid",
-        "Scheduled charge no grid",
+        "Charging to target SOC without grid",
         "Dynamic ESS charges on schedule without importing energy from the grid.",
     )
     SCHEDULED_MINIMUM_DISCHARGE = (
         13,
         "scheduled_minimum_discharge",
-        "Scheduled minimum discharge",
+        "Discharging at minimum rate",
         "Dynamic ESS applies the minimum discharge needed to follow the schedule.",
     )
     SELFCONSUME_NO_GRID = (
         14,
         "selfconsume_no_grid",
-        "Self-consume no grid",
+        "Charging from solar only",
         "Dynamic ESS serves local loads without importing energy from the grid.",
     )
     IDLE_NO_OPPORTUNITY = (
         15,
         "idle_no_opportunity",
-        "Idle no opportunity",
+        "Idle, no way to reach target SOC",
         "Dynamic ESS remains idle because no profitable charge or discharge opportunity exists.",
     )
     UNSCHEDULED_CHARGE_CATCHUP_TARGETSOC = (
         16,
         "unscheduled_charge_catchup_targetsoc",
-        "Unscheduled charge catch-up target SoC",
+        "Catching up to target SOC",
         "Dynamic ESS charges outside the schedule to catch up to the target state of charge.",
     )
     SELFCONSUME_INCREASED_DISCHARGE = (
         17,
         "selfconsume_increased_discharge",
-        "Self-consume increased discharge",
+        "Self-consumption, increased discharge",
         "Dynamic ESS increases battery discharge to cover local consumption.",
     )
     KEEP_BATTERY_CHARGED = (
         18,
         "keep_battery_charged",
-        "Keep battery charged",
+        "Keeping battery charged",
         "Dynamic ESS retains energy to keep the battery charged.",
     )
     SCHEDULED_DISCHARGE_SMOOTH_TRANSITION = (
         19,
         "scheduled_discharge_smooth_transition",
-        "Scheduled discharge smooth transition",
+        "Discharging towards the next target SOC",
         "Dynamic ESS gradually transitions into scheduled discharging.",
     )
     DESS_DISABLED = (
         92,
         "dess_disabled",
-        "DESS disabled",
+        "Dynamic ESS disabled",
         "No reactive strategy is active because Dynamic ESS is disabled.",
     )
     SELFCONSUME_UNEXPECTED_EXCEPTION = (
         93,
         "selfconsume_unexpected_exception",
-        "Self-consume unexpected exception",
+        "Self-consumption after an internal error",
         "Dynamic ESS fell back from self-consumption because of an unexpected internal exception.",
     )
     SELFCONSUME_FAULTY_CHARGERATE = (
         94,
         "selfconsume_faulty_chargerate",
-        "Self-consume faulty charge rate",
+        "Self-consumption, no charge rate available",
         "Dynamic ESS cannot use the calculated charge rate for self-consumption.",
     )
     UNKNOWN_OPERATING_MODE = (
@@ -1238,13 +1238,13 @@ class DESSReactiveStrategy(VictronEnum):
     ESS_LOW_SOC = (
         96,
         "ess_low_soc",
-        "ESS low SoC",
+        "Battery below minimum SOC",
         "Dynamic ESS is constrained because ESS reports a low battery state of charge.",
     )
     SELFCONSUME_UNMAPPED_STATE = (
         97,
         "selfconsume_unmapped_state",
-        "Self-consume unmapped state",
+        "Self-consumption, unexpected situation",
         "Dynamic ESS cannot map the current ESS state to self-consumption behavior.",
     )
     SELFCONSUME_UNPREDICTED = (
@@ -1253,7 +1253,12 @@ class DESSReactiveStrategy(VictronEnum):
         "Self-consume unpredicted",
         "Dynamic ESS is self-consuming because actual power flow differs from the schedule.",
     )
-    NO_WINDOW = (99, "no_window", "No window", "Dynamic ESS has no applicable schedule window.")
+    NO_WINDOW = (
+        99,
+        "no_window",
+        "Self-consumption, no schedule for now",
+        "Dynamic ESS has no applicable schedule window.",
+    )
 
 
 class DESSStrategy(VictronEnum):
@@ -1274,14 +1279,24 @@ class DESSErrorCode(VictronEnum):
     """DESS Error Code Enum"""
 
     NO_ERROR = (0, "no_error", "No error", "Dynamic ESS has no active configuration or scheduling error.")
-    NO_ESS = (1, "no_ess", "No ESS", "Dynamic ESS cannot operate because ESS is unavailable.")
-    ESS_MODE = (2, "ess_mode", "ESS mode", "Dynamic ESS cannot operate with the currently selected ESS mode.")
-    NO_SCHEDULE = (3, "no_schedule", "No matching schedule", "Dynamic ESS has no schedule matching the current time.")
+    NO_ESS = (1, "no_ess", "No ESS device found", "Dynamic ESS cannot operate because ESS is unavailable.")
+    ESS_MODE = (
+        2,
+        "ess_mode",
+        "ESS mode not supported",
+        "Dynamic ESS cannot operate with the currently selected ESS mode.",
+    )
+    NO_SCHEDULE = (
+        3,
+        "no_schedule",
+        "No schedule for the current time",
+        "Dynamic ESS has no schedule matching the current time.",
+    )
     SOC_LOW = (4, "soc_low", "SoC low", "Dynamic ESS is constrained because battery state of charge is too low.")
     BATTRY_CAPACITY_NOT_CONFIGURED = (
         5,
         "battry_capacity_not_configured",
-        "Battery capacity not configured",
+        "Battery capacity not set",
         "Dynamic ESS cannot calculate a schedule because battery capacity is not configured.",
     )
 
@@ -1489,7 +1504,7 @@ class DigitalInputState(VictronEnum):
     YES = (5, "yes", "Yes", "The configured digital-input translation reports this state: Yes.")
     OPEN = (6, "open", "Open", "The configured digital-input translation reports this state: Open.")
     CLOSED = (7, "closed", "Closed", "The configured digital-input translation reports this state: Closed.")
-    OK = (8, "ok", "Ok", "The configured digital-input translation reports this state: Ok.")
+    OK = (8, "ok", "OK", "The configured digital-input translation reports this state: Ok.")
     ALARM = (9, "alarm", "Alarm", "The configured digital-input translation reports this state: Alarm.")
     RUNNING = (10, "running", "Running", "The configured digital-input translation reports this state: Running.")
     STOPPED = (11, "stopped", "Stopped", "The configured digital-input translation reports this state: Stopped.")
@@ -1855,7 +1870,7 @@ class SwitchableOutputType(VictronEnum):
     BILGE_PUMP_CONTROL = (
         10,
         "bilge_pump_control",
-        "Bilge pump control",
+        "Bilge pump",
         "The switchable output uses this control interface: Bilge pump control.",
     )
     RGB_COLOR_WHEEL = (
