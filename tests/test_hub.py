@@ -21,7 +21,7 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     mock_restore_cache_with_extra_data,
 )
@@ -324,11 +324,13 @@ async def test_map_device_info() -> None:
 
     device_info = Hub._map_device_info(mock_device, installation_id)
 
-    assert device_info.get("identifiers") == {(DOMAIN, "12345_device_123")}
-    assert device_info.get("manufacturer") == "Victron Energy"
-    assert device_info.get("name") == "Battery Monitor"
-    assert device_info.get("model") == "BMV-712"
-    assert device_info.get("serial_number") == "HQ12345678"
+    assert device_info == dr.DeviceInfo(
+        identifiers={(DOMAIN, "12345_device_123")},
+        manufacturer="Victron Energy",
+        name="Battery Monitor",
+        model="BMV-712",
+        serial_number="HQ12345678",
+    )
 
 
 async def test_map_device_info_no_manufacturer() -> None:
@@ -345,13 +347,13 @@ async def test_map_device_info_no_manufacturer() -> None:
 
     device_info = Hub._map_device_info(mock_device, installation_id)
 
-    assert device_info.get("manufacturer") == "Victron Energy"
-    assert (
-        device_info.get("name") == "Unknown Device"
-    )  # device_id == "0" uses name only
+    assert device_info.manufacturer == "Victron Energy"
+    assert device_info.name == "Unknown Device"  # device_id == "0" uses name only
 
 
-async def test_device_via_device_links(hass: HomeAssistant, init_integration) -> None:
+async def test_device_via_device_links(
+    hass: HomeAssistant, init_integration, caplog: pytest.LogCaptureFixture
+) -> None:
     """Test a child device links to its missing parent via via_device_id."""
     victron_hub, mock_config_entry = init_integration
 
@@ -375,6 +377,8 @@ async def test_device_via_device_links(hass: HomeAssistant, init_integration) ->
     assert system_device.via_device_id is None
     assert battery_device is not None
     assert battery_device.via_device_id == system_device.id
+    # Dict-style use of DeviceInfo is deprecated since HA 2026.12
+    assert "device infos are dataclasses" not in caplog.text
 
 
 async def test_unregister_add_entities_callback(
