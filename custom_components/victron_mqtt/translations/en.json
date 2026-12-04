@@ -228,7 +228,7 @@
         }
       },
       "hub4_pv_power_limiter_active": {
-        "name": "PV power limiter active",
+        "name": "Feed-in limiting active",
         "state": {
           "off": "Off",
           "on": "On"
@@ -746,22 +746,22 @@
         "name": "AC input limit"
       },
       "system_ac_power_set_point": {
-        "name": "AC power setpoint"
+        "name": "Grid setpoint"
       },
       "system_ess_max_charge_current": {
-        "name": "ESS max charge current"
+        "name": "DVCC maximum charge current"
       },
       "system_ess_max_charge_power": {
-        "name": "ESS max charge power limit"
+        "name": "ESS maximum charge power"
       },
       "system_ess_max_charge_voltage": {
-        "name": "ESS max charge voltage"
+        "name": "DVCC maximum charge voltage"
       },
       "system_ess_max_feed_in_power": {
-        "name": "ESS max feed-in power"
+        "name": "ESS maximum feed-in"
       },
       "system_ess_max_inverter_power_limit": {
-        "name": "ESS max inverter power limit"
+        "name": "ESS maximum inverter power"
       },
       "system_ess_min_soc_limit": {
         "name": "ESS min SoC limit"
@@ -1057,38 +1057,38 @@
       "alternator_state": {
         "name": "State",
         "state": {
-          "absorption": "Absorption",
+          "absorption": "Absorption charging",
           "auto_equalize": "Auto equalize / recondition",
-          "battery_safe": "Battery Safe",
+          "battery_safe": "Battery safe",
           "blocked": "Blocked",
-          "bulk": "Bulk",
+          "bulk": "Bulk charging",
           "discharging": "Discharging",
           "dynamic_ess": "Dynamic ESS",
-          "equalize": "Equalize",
+          "equalize": "Equalisation charging",
           "external_control": "External control",
-          "fault": "Fault",
-          "float": "Float",
+          "fault": "Fault condition",
+          "float": "Float charging",
           "inverting": "Inverting",
           "load_detect": "Load detect",
-          "low_power": "Low power",
+          "low_power": "AES mode",
           "off": "Off",
-          "passthrough": "Passthrough",
-          "power_assist": "Power Assist",
-          "power_supply": "Power supply",
-          "recharging": "Recharging",
+          "passthrough": "Pass-thru",
+          "power_assist": "Assisting",
+          "power_supply": "Power supply mode",
+          "recharging": "Recharge",
           "repeated_absorption": "Repeated absorption",
           "reverse_charging": "Reverse charging",
           "reverse_charging_blocked": "Reverse charging blocked",
-          "scheduled_recharging": "Scheduled recharging",
-          "starting_up": "Starting up",
-          "storage": "Storage",
+          "scheduled_recharging": "Scheduled",
+          "starting_up": "Wake up",
+          "storage": "Storage mode",
           "sustain": "Sustain",
           "sustain_alt": "Sustain alt",
           "test": "Test"
         }
       },
       "auxiliary_battery_voltage": {
-        "name": "Auxiliary battery voltage"
+        "name": "Starter voltage"
       },
       "battery_alarm": {
         "name": "Alarm",
@@ -1106,7 +1106,7 @@
         "name": "Average discharge"
       },
       "battery_bms_cable": {
-        "name": "BMS cable",
+        "name": "Battery communication lost",
         "state": {
           "alarm": "Alarm",
           "no_alarm": "No alarm",
@@ -1144,7 +1144,7 @@
         "name": "Consumed amp-hours"
       },
       "battery_contactor": {
-        "name": "Contactor",
+        "name": "Bad contactor",
         "state": {
           "alarm": "Alarm",
           "no_alarm": "No alarm",
@@ -1242,7 +1242,7 @@
         }
       },
       "battery_high_voltage": {
-        "name": "High voltage",
+        "name": "High battery voltage",
         "state": {
           "alarm": "Alarm",
           "no_alarm": "No alarm",
@@ -1310,7 +1310,7 @@
         }
       },
       "battery_low_voltage": {
-        "name": "Low voltage",
+        "name": "Low battery voltage",
         "state": {
           "alarm": "Alarm",
           "no_alarm": "No alarm",
@@ -1330,13 +1330,13 @@
         "name": "Maximum cell voltage"
       },
       "battery_max_charge_current": {
-        "name": "Maximum allowed charge current"
+        "name": "Charge current limit (CCL)"
       },
       "battery_max_charge_voltage": {
-        "name": "Maximum allowed charging voltage"
+        "name": "Charge voltage limit (CVL)"
       },
       "battery_max_discharge_current": {
-        "name": "Maximum allowed discharge current"
+        "name": "Discharge current limit (DCL)"
       },
       "battery_max_temperature_cell_id": {
         "name": "Maximum temperature cell ID"
@@ -1362,7 +1362,7 @@
         }
       },
       "battery_mid_voltage_deviation": {
-        "name": "DC bus mid voltage deviation"
+        "name": "Mid-point deviation"
       },
       "battery_min_cell_temperature": {
         "name": "Minimum cell temperature"
@@ -1402,7 +1402,7 @@
         "name": "Power"
       },
       "battery_soc": {
-        "name": "Charge"
+        "name": "State of charge"
       },
       "battery_soh": {
         "name": "State of health"
@@ -1478,31 +1478,31 @@
       "charger_state": {
         "name": "State",
         "state": {
-          "absorption": "Absorption",
+          "absorption": "Absorption charging",
           "auto_equalize": "Auto equalize / recondition",
-          "battery_safe": "Battery Safe",
+          "battery_safe": "Battery safe",
           "blocked": "Blocked",
-          "bulk": "Bulk",
+          "bulk": "Bulk charging",
           "discharging": "Discharging",
           "dynamic_ess": "Dynamic ESS",
-          "equalize": "Equalize",
+          "equalize": "Equalisation charging",
           "external_control": "External control",
-          "fault": "Fault",
-          "float": "Float",
+          "fault": "Fault condition",
+          "float": "Float charging",
           "inverting": "Inverting",
           "load_detect": "Load detect",
-          "low_power": "Low power",
+          "low_power": "AES mode",
           "off": "Off",
-          "passthrough": "Passthrough",
-          "power_assist": "Power Assist",
-          "power_supply": "Power supply",
-          "recharging": "Recharging",
+          "passthrough": "Pass-thru",
+          "power_assist": "Assisting",
+          "power_supply": "Power supply mode",
+          "recharging": "Recharge",
           "repeated_absorption": "Repeated absorption",
           "reverse_charging": "Reverse charging",
           "reverse_charging_blocked": "Reverse charging blocked",
-          "scheduled_recharging": "Scheduled recharging",
-          "starting_up": "Starting up",
-          "storage": "Storage",
+          "scheduled_recharging": "Scheduled",
+          "starting_up": "Wake up",
+          "storage": "Storage mode",
           "sustain": "Sustain",
           "sustain_alt": "Sustain alt",
           "test": "Test"
@@ -1529,31 +1529,31 @@
       "dcdc_state": {
         "name": "State",
         "state": {
-          "absorption": "Absorption",
+          "absorption": "Absorption charging",
           "auto_equalize": "Auto equalize / recondition",
-          "battery_safe": "Battery Safe",
+          "battery_safe": "Battery safe",
           "blocked": "Blocked",
-          "bulk": "Bulk",
+          "bulk": "Bulk charging",
           "discharging": "Discharging",
           "dynamic_ess": "Dynamic ESS",
-          "equalize": "Equalize",
+          "equalize": "Equalisation charging",
           "external_control": "External control",
-          "fault": "Fault",
-          "float": "Float",
+          "fault": "Fault condition",
+          "float": "Float charging",
           "inverting": "Inverting",
           "load_detect": "Load detect",
-          "low_power": "Low power",
+          "low_power": "AES mode",
           "off": "Off",
-          "passthrough": "Passthrough",
-          "power_assist": "Power Assist",
-          "power_supply": "Power supply",
-          "recharging": "Recharging",
+          "passthrough": "Pass-thru",
+          "power_assist": "Assisting",
+          "power_supply": "Power supply mode",
+          "recharging": "Recharge",
           "repeated_absorption": "Repeated absorption",
           "reverse_charging": "Reverse charging",
           "reverse_charging_blocked": "Reverse charging blocked",
-          "scheduled_recharging": "Scheduled recharging",
-          "starting_up": "Starting up",
-          "storage": "Storage",
+          "scheduled_recharging": "Scheduled",
+          "starting_up": "Wake up",
+          "storage": "Storage mode",
           "sustain": "Sustain",
           "sustain_alt": "Sustain alt",
           "test": "Test"
@@ -1595,7 +1595,7 @@
         "unit_of_measurement": "rpm"
       },
       "dcgenset_engine_starts": {
-        "name": "Starts"
+        "name": "Number of starts"
       },
       "dcgenset_engine_winding_temperature": {
         "name": "Internal winding temperature"
@@ -1728,7 +1728,7 @@
           "low": "Low",
           "no": "No",
           "off": "Off",
-          "ok": "Ok",
+          "ok": "OK",
           "on": "On",
           "open": "Open",
           "running": "Running",
@@ -1982,7 +1982,7 @@
         }
       },
       "generator_service_counter": {
-        "name": "Service counter"
+        "name": "Runtime until service"
       },
       "generator_today_runtime": {
         "name": "Today runtime"
@@ -2106,41 +2106,41 @@
       "inverter_state": {
         "name": "State",
         "state": {
-          "absorption": "Absorption",
+          "absorption": "Absorption charging",
           "auto_equalize": "Auto equalize / recondition",
-          "battery_safe": "Battery Safe",
+          "battery_safe": "Battery safe",
           "blocked": "Blocked",
-          "bulk": "Bulk",
+          "bulk": "Bulk charging",
           "discharging": "Discharging",
           "dynamic_ess": "Dynamic ESS",
-          "equalize": "Equalize",
+          "equalize": "Equalisation charging",
           "external_control": "External control",
-          "fault": "Fault",
-          "float": "Float",
+          "fault": "Fault condition",
+          "float": "Float charging",
           "inverting": "Inverting",
           "load_detect": "Load detect",
-          "low_power": "Low power",
+          "low_power": "AES mode",
           "off": "Off",
-          "passthrough": "Passthrough",
-          "power_assist": "Power Assist",
-          "power_supply": "Power supply",
-          "recharging": "Recharging",
+          "passthrough": "Pass-thru",
+          "power_assist": "Assisting",
+          "power_supply": "Power supply mode",
+          "recharging": "Recharge",
           "repeated_absorption": "Repeated absorption",
           "reverse_charging": "Reverse charging",
           "reverse_charging_blocked": "Reverse charging blocked",
-          "scheduled_recharging": "Scheduled recharging",
-          "starting_up": "Starting up",
-          "storage": "Storage",
+          "scheduled_recharging": "Scheduled",
+          "starting_up": "Wake up",
+          "storage": "Storage mode",
           "sustain": "Sustain",
           "sustain_alt": "Sustain alt",
           "test": "Test"
         }
       },
       "inverter_total_pv_yield_system": {
-        "name": "Total PV yield system"
+        "name": "System yield"
       },
       "inverter_total_pv_yield_user": {
-        "name": "Total PV yield user"
+        "name": "Total yield"
       },
       "meteo_alarm_low_battery": {
         "name": "Low battery alarm",
@@ -2157,7 +2157,7 @@
         "name": "Cell temperature"
       },
       "meteo_installation_power": {
-        "name": "Installation power"
+        "name": "Estimated power"
       },
       "meteo_irradiance": {
         "name": "Irradiance"
@@ -2279,7 +2279,7 @@
         "unit_of_measurement": "phases"
       },
       "multi_pv_power_total": {
-        "name": "PV power total"
+        "name": "Total PV power"
       },
       "multi_shore_current_limit": {
         "name": "Shore current limit"
@@ -2296,38 +2296,38 @@
       "multi_state": {
         "name": "State",
         "state": {
-          "absorption": "Absorption",
+          "absorption": "Absorption charging",
           "auto_equalize": "Auto equalize / recondition",
-          "battery_safe": "Battery Safe",
+          "battery_safe": "Battery safe",
           "blocked": "Blocked",
-          "bulk": "Bulk",
+          "bulk": "Bulk charging",
           "discharging": "Discharging",
           "dynamic_ess": "Dynamic ESS",
-          "equalize": "Equalize",
+          "equalize": "Equalisation charging",
           "external_control": "External control",
-          "fault": "Fault",
-          "float": "Float",
+          "fault": "Fault condition",
+          "float": "Float charging",
           "inverting": "Inverting",
           "load_detect": "Load detect",
-          "low_power": "Low power",
+          "low_power": "AES mode",
           "off": "Off",
-          "passthrough": "Passthrough",
-          "power_assist": "Power Assist",
-          "power_supply": "Power supply",
-          "recharging": "Recharging",
+          "passthrough": "Pass-thru",
+          "power_assist": "Assisting",
+          "power_supply": "Power supply mode",
+          "recharging": "Recharge",
           "repeated_absorption": "Repeated absorption",
           "reverse_charging": "Reverse charging",
           "reverse_charging_blocked": "Reverse charging blocked",
-          "scheduled_recharging": "Scheduled recharging",
-          "starting_up": "Starting up",
-          "storage": "Storage",
+          "scheduled_recharging": "Scheduled",
+          "starting_up": "Wake up",
+          "storage": "Storage mode",
           "sustain": "Sustain",
           "sustain_alt": "Sustain alt",
           "test": "Test"
         }
       },
       "multi_total_pv_yield": {
-        "name": "Total PV yield user"
+        "name": "Total yield"
       },
       "multi_yield_today": {
         "name": "Yield today"
@@ -2348,19 +2348,19 @@
         "name": "Product ID"
       },
       "platform_device_unique_id": {
-        "name": "Unique ID"
+        "name": "VRM portal ID"
       },
       "platform_firmware_installed_build": {
-        "name": "Build"
+        "name": "Build date/time"
       },
       "platform_firmware_installed_image_type": {
         "name": "Image type"
       },
       "platform_firmware_online_available_build": {
-        "name": "Available build"
+        "name": "Update build date/time"
       },
       "platform_network_ethernet_link_local_ip_address": {
-        "name": "Link local IP address"
+        "name": "Link-local IP address"
       },
       "platform_network_has_bluetooth_support": {
         "name": "Has Bluetooth support"
@@ -2507,31 +2507,31 @@
       "solarcharger_state": {
         "name": "State",
         "state": {
-          "absorption": "Absorption",
+          "absorption": "Absorption charging",
           "auto_equalize": "Auto equalize / recondition",
-          "battery_safe": "Battery Safe",
+          "battery_safe": "Battery safe",
           "blocked": "Blocked",
-          "bulk": "Bulk",
+          "bulk": "Bulk charging",
           "discharging": "Discharging",
           "dynamic_ess": "Dynamic ESS",
-          "equalize": "Equalize",
+          "equalize": "Equalisation charging",
           "external_control": "External control",
-          "fault": "Fault",
-          "float": "Float",
+          "fault": "Fault condition",
+          "float": "Float charging",
           "inverting": "Inverting",
           "load_detect": "Load detect",
-          "low_power": "Low power",
+          "low_power": "AES mode",
           "off": "Off",
-          "passthrough": "Passthrough",
-          "power_assist": "Power Assist",
-          "power_supply": "Power supply",
-          "recharging": "Recharging",
+          "passthrough": "Pass-thru",
+          "power_assist": "Assisting",
+          "power_supply": "Power supply mode",
+          "recharging": "Recharge",
           "repeated_absorption": "Repeated absorption",
           "reverse_charging": "Reverse charging",
           "reverse_charging_blocked": "Reverse charging blocked",
-          "scheduled_recharging": "Scheduled recharging",
-          "starting_up": "Starting up",
-          "storage": "Storage",
+          "scheduled_recharging": "Scheduled",
+          "starting_up": "Wake up",
+          "storage": "Storage mode",
           "sustain": "Sustain",
           "sustain_alt": "Sustain alt",
           "test": "Test"
@@ -2550,7 +2550,7 @@
         "name": "Time in float today"
       },
       "solarcharger_total_pv_yield_system": {
-        "name": "Total PV yield system"
+        "name": "System yield"
       },
       "solarcharger_tracker_tracker_current": {
         "name": "PV tracker {tracker} current"
@@ -2647,7 +2647,7 @@
         "name": "AC loads on {phase}"
       },
       "system_ac_power_set_point": {
-        "name": "AC power setpoint"
+        "name": "Grid setpoint"
       },
       "system_consumption_current_phase": {
         "name": "Consumption current {phase}"
@@ -2746,11 +2746,11 @@
       "system_dynamicess_error": {
         "name": "Dynamic ESS error",
         "state": {
-          "battry_capacity_not_configured": "Battery capacity not configured",
-          "ess_mode": "ESS mode",
+          "battry_capacity_not_configured": "Battery capacity not set",
+          "ess_mode": "ESS mode not supported",
           "no_error": "No error",
-          "no_ess": "No ESS",
-          "no_schedule": "No matching schedule",
+          "no_ess": "No ESS device found",
+          "no_schedule": "No schedule for the current time",
           "soc_low": "SoC low"
         }
       },
@@ -2766,33 +2766,33 @@
       "system_dynamicess_reactive_strategy": {
         "name": "Dynamic ESS reactive strategy",
         "state": {
-          "dess_disabled": "DESS disabled",
-          "ess_low_soc": "ESS low SoC",
-          "idle_maintain_surplus": "Idle maintain surplus",
-          "idle_maintain_targetsoc": "Idle maintain target SoC",
-          "idle_no_opportunity": "Idle no opportunity",
-          "idle_scheduled_feedin": "Idle scheduled feed-in",
-          "keep_battery_charged": "Keep battery charged",
-          "no_window": "No window",
-          "scheduled_charge_allow_grid": "Scheduled charge allow grid",
-          "scheduled_charge_enhanced": "Scheduled charge enhanced",
-          "scheduled_charge_feedin": "Scheduled charge feed-in",
-          "scheduled_charge_no_grid": "Scheduled charge no grid",
-          "scheduled_charge_smooth_transition": "Scheduled charge smooth transition",
-          "scheduled_discharge": "Scheduled discharge",
-          "scheduled_discharge_smooth_transition": "Scheduled discharge smooth transition",
-          "scheduled_minimum_discharge": "Scheduled minimum discharge",
-          "scheduled_selfconsume": "Scheduled self-consume",
-          "selfconsume_accept_charge": "Self-consume accept charge",
-          "selfconsume_accept_discharge": "Self-consume accept discharge",
-          "selfconsume_faulty_chargerate": "Self-consume faulty charge rate",
-          "selfconsume_increased_discharge": "Self-consume increased discharge",
-          "selfconsume_no_grid": "Self-consume no grid",
-          "selfconsume_unexpected_exception": "Self-consume unexpected exception",
-          "selfconsume_unmapped_state": "Self-consume unmapped state",
+          "dess_disabled": "Dynamic ESS disabled",
+          "ess_low_soc": "Battery below minimum SOC",
+          "idle_maintain_surplus": "Idle, maintaining surplus",
+          "idle_maintain_targetsoc": "Idle, maintaining target SOC",
+          "idle_no_opportunity": "Idle, no way to reach target SOC",
+          "idle_scheduled_feedin": "Idle, feeding solar surplus into the grid",
+          "keep_battery_charged": "Keeping battery charged",
+          "no_window": "Self-consumption, no schedule for now",
+          "scheduled_charge_allow_grid": "Charging from grid to target SOC",
+          "scheduled_charge_enhanced": "Charging from solar to target SOC",
+          "scheduled_charge_feedin": "Charging to target SOC, feeding in the rest",
+          "scheduled_charge_no_grid": "Charging to target SOC without grid",
+          "scheduled_charge_smooth_transition": "Charging towards the next target SOC",
+          "scheduled_discharge": "Discharging to target SOC",
+          "scheduled_discharge_smooth_transition": "Discharging towards the next target SOC",
+          "scheduled_minimum_discharge": "Discharging at minimum rate",
+          "scheduled_selfconsume": "Self-consumption",
+          "selfconsume_accept_charge": "Self-consumption, storing solar surplus",
+          "selfconsume_accept_discharge": "Self-consumption, supplying loads",
+          "selfconsume_faulty_chargerate": "Self-consumption, no charge rate available",
+          "selfconsume_increased_discharge": "Self-consumption, increased discharge",
+          "selfconsume_no_grid": "Charging from solar only",
+          "selfconsume_unexpected_exception": "Self-consumption after an internal error",
+          "selfconsume_unmapped_state": "Self-consumption, unexpected situation",
           "selfconsume_unpredicted": "Self-consume unpredicted",
           "unknown_operating_mode": "Unknown operating mode",
-          "unscheduled_charge_catchup_targetsoc": "Unscheduled charge catch-up target SoC"
+          "unscheduled_charge_catchup_targetsoc": "Catching up to target SOC"
         }
       },
       "system_dynamicess_restrictions": {
@@ -2858,19 +2858,19 @@
         }
       },
       "system_ess_max_charge_current": {
-        "name": "ESS max charge current"
+        "name": "DVCC maximum charge current"
       },
       "system_ess_max_charge_power": {
-        "name": "ESS max charge power limit"
+        "name": "ESS maximum charge power"
       },
       "system_ess_max_charge_voltage": {
-        "name": "ESS max charge voltage"
+        "name": "DVCC maximum charge voltage"
       },
       "system_ess_max_feed_in_power": {
-        "name": "ESS max feed-in power"
+        "name": "ESS maximum feed-in"
       },
       "system_ess_max_inverter_power_limit": {
-        "name": "ESS max inverter power limit"
+        "name": "ESS maximum inverter power"
       },
       "system_ess_min_soc_limit": {
         "name": "ESS min SoC limit"
@@ -2978,31 +2978,31 @@
       "system_state": {
         "name": "System state",
         "state": {
-          "absorption": "Absorption",
+          "absorption": "Absorption charging",
           "auto_equalize": "Auto equalize / recondition",
-          "battery_safe": "Battery Safe",
+          "battery_safe": "Battery safe",
           "blocked": "Blocked",
-          "bulk": "Bulk",
+          "bulk": "Bulk charging",
           "discharging": "Discharging",
           "dynamic_ess": "Dynamic ESS",
-          "equalize": "Equalize",
+          "equalize": "Equalisation charging",
           "external_control": "External control",
-          "fault": "Fault",
-          "float": "Float",
+          "fault": "Fault condition",
+          "float": "Float charging",
           "inverting": "Inverting",
           "load_detect": "Load detect",
-          "low_power": "Low power",
+          "low_power": "AES mode",
           "off": "Off",
-          "passthrough": "Passthrough",
-          "power_assist": "Power Assist",
-          "power_supply": "Power supply",
-          "recharging": "Recharging",
+          "passthrough": "Pass-thru",
+          "power_assist": "Assisting",
+          "power_supply": "Power supply mode",
+          "recharging": "Recharge",
           "repeated_absorption": "Repeated absorption",
           "reverse_charging": "Reverse charging",
           "reverse_charging_blocked": "Reverse charging blocked",
-          "scheduled_recharging": "Scheduled recharging",
-          "starting_up": "Starting up",
-          "storage": "Storage",
+          "scheduled_recharging": "Scheduled",
+          "starting_up": "Wake up",
+          "storage": "Storage mode",
           "sustain": "Sustain",
           "sustain_alt": "Sustain alt",
           "test": "Test"
@@ -3320,7 +3320,7 @@
         }
       },
       "vebus_inverter_ignoreacin1_state": {
-        "name": "State of ignore AC-in-1",
+        "name": "AC input 1 ignored",
         "state": {
           "off": "Off",
           "on": "On"
@@ -3445,31 +3445,31 @@
       "vebus_inverter_state": {
         "name": "State",
         "state": {
-          "absorption": "Absorption",
+          "absorption": "Absorption charging",
           "auto_equalize": "Auto equalize / recondition",
-          "battery_safe": "Battery Safe",
+          "battery_safe": "Battery safe",
           "blocked": "Blocked",
-          "bulk": "Bulk",
+          "bulk": "Bulk charging",
           "discharging": "Discharging",
           "dynamic_ess": "Dynamic ESS",
-          "equalize": "Equalize",
+          "equalize": "Equalisation charging",
           "external_control": "External control",
-          "fault": "Fault",
-          "float": "Float",
+          "fault": "Fault condition",
+          "float": "Float charging",
           "inverting": "Inverting",
           "load_detect": "Load detect",
-          "low_power": "Low power",
+          "low_power": "AES mode",
           "off": "Off",
-          "passthrough": "Passthrough",
-          "power_assist": "Power Assist",
-          "power_supply": "Power supply",
-          "recharging": "Recharging",
+          "passthrough": "Pass-thru",
+          "power_assist": "Assisting",
+          "power_supply": "Power supply mode",
+          "recharging": "Recharge",
           "repeated_absorption": "Repeated absorption",
           "reverse_charging": "Reverse charging",
           "reverse_charging_blocked": "Reverse charging blocked",
-          "scheduled_recharging": "Scheduled recharging",
-          "starting_up": "Starting up",
-          "storage": "Storage",
+          "scheduled_recharging": "Scheduled",
+          "starting_up": "Wake up",
+          "storage": "Storage mode",
           "sustain": "Sustain",
           "sustain_alt": "Sustain alt",
           "test": "Test"
