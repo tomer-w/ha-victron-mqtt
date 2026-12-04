@@ -43,7 +43,7 @@ Already using HACS? When you upgrade to Home Assistant 2026.11 or newer, the Mar
 
 ### HACS Installation (Home Assistant 2026.10 or older)
 
-Releases after 2026.12.1 need Home Assistant 2026.11 or newer. On Home Assistant 2026.10 or older, install 2026.12.1 or an earlier release.
+Integration releases newer than 2026.12.1 need Home Assistant 2026.11.0 or newer. On Home Assistant 2026.10.x or older, install integration release 2026.12.1 or earlier.
 
 1. Make sure you have [HACS](https://hacs.xyz/docs/use/) installed.
 2. Open **HACS** from the Home Assistant sidebar.
@@ -52,6 +52,8 @@ Releases after 2026.12.1 need Home Assistant 2026.11 or newer. On Home Assistant
 5. Restart Home Assistant, then continue with [Configuration](#configuration).
 
 ### Manual Installation
+Integration releases newer than 2026.12.1 need Home Assistant 2026.11.0 or newer.
+
 1. Copy the `custom_components/victron-mqtt` folder to your Home Assistant's `custom_components` directory
 2. Restart Home Assistant
 
