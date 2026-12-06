@@ -2,5 +2,6 @@
   "name": "Victron MQTT Integration",
   "render_readme": true,
   "zip_release": true,
-  "filename": "victron_mqtt.zip"
+  "filename": "victron_mqtt.zip",
+  "homeassistant": "2026.11.0"
 }
