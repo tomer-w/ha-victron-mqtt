@@ -20,6 +20,7 @@ from paho.mqtt.properties import Properties
 from paho.mqtt.reasoncodes import ReasonCode
 
 from . import _firmware
+from ._checkpoint import Checkpoint
 from ._exceptions import (
     AuthenticationError,
     CannotConnectError,
@@ -121,6 +122,8 @@ class Hub:
         device_type_exclude_filter: list[DeviceType] | None = None,
         update_frequency_seconds: int | Literal["auto", "auto_unthrottled"] | None = None,
         ssl_context: ssl.SSLContext | None = None,
+        *,
+        checkpoint_path: str | None = None,
     ) -> None:
         """
         Initialize a Hub instance for communicating with a Venus OS MQTT broker.
@@ -169,6 +172,9 @@ class Hub:
             True, a default context without certificate verification is used.
             Only valid together with `use_ssl=True`; otherwise `ValueError`
             is raised.
+        checkpoint_path: str | None
+            Optional checkpoint file for the calculated system battery charge and
+            discharge energy. None (default) disables checkpoint I/O.
 
         Behavior
         --------
@@ -230,6 +236,7 @@ class Hub:
         self.password = password
         self.use_ssl = use_ssl
         self._ssl_context = ssl_context
+        self._checkpoint = Checkpoint(checkpoint_path) if checkpoint_path is not None else None
         self.port = port
         self._expected_installation_id = installation_id
         self._topic_prefix = topic_prefix
@@ -438,8 +445,10 @@ class Hub:
         self._periodic_full_publish_triggered_once = False
 
         _LOGGER.info("Starting paho mqtt")
-        self._client.loop_start()
         try:
+            if self._checkpoint is not None:
+                await self._checkpoint.start()
+            self._client.loop_start()
             _LOGGER.info("Connecting")
             self._client.connect_async(self.host, self.port)
             _LOGGER.info("Waiting for connection event")
@@ -781,6 +790,8 @@ class Hub:
                             continue
                         _LOGGER.info("Formula topic resolved: %s", topic)
                         metric = device._add_formula_metric(topic, self, depends_on_metric.key_values)
+                        if self._checkpoint is not None:
+                            self._checkpoint.track(metric)
                         depends_on: dict[str, Metric] = {}
                         for dependency_metric in dependencies:
                             dependency_metric.add_dependency(metric)
@@ -993,6 +1004,8 @@ class Hub:
                 self._client.disconnect()
             finally:
                 await asyncio.to_thread(self._client.loop_stop)
+                if self._checkpoint is not None:
+                    await self._checkpoint.stop()
         _LOGGER.info("Disconnected from MQTT broker")
         # Give a small delay to allow any pending MQTT messages to be processed
         await asyncio.sleep(0.1)

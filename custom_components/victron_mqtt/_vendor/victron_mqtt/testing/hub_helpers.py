@@ -32,6 +32,8 @@ async def create_mocked_hub(
     device_type_exclude_filter: list[DeviceType] | None = None,
     update_frequency_seconds: int | Literal["auto", "auto_unthrottled"] | None = None,
     disable_keepalive_loop: bool = True,
+    *,
+    checkpoint_path: str | None = None,
 ) -> Hub:
     """Create and return a mocked Hub object for testing.
 
@@ -49,6 +51,7 @@ async def create_mocked_hub(
             intervals chosen by the library.
         disable_keepalive_loop: If True (default), disables the keepalive loop to prevent
             background tasks during testing. Set to False if you need to test keepalive behavior.
+        checkpoint_path: Optional checkpoint path passed to the Hub.
 
     Returns:
         A Hub instance with a mocked MQTT client, ready for testing.
@@ -95,6 +98,7 @@ async def create_mocked_hub(
                 operation_mode=operation_mode,
                 device_type_exclude_filter=device_type_exclude_filter,
                 update_frequency_seconds=update_frequency_seconds,
+                checkpoint_path=checkpoint_path,
             )
             mocked_client = MagicMock()
             mock_client.return_value = mocked_client
