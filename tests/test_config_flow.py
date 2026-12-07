@@ -372,6 +372,47 @@ async def test_ssdp_flow_already_configured(hass: HomeAssistant) -> None:
 
 
 @pytest.mark.usefixtures("mock_victron_hub")
+async def test_options_flow_without_entities_keeps_fast_lane(
+    hass: HomeAssistant,
+) -> None:
+    """Before an entry has entities, the fast lane picker is hidden and the saved choice stays."""
+    mock_config_entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=MOCK_INSTALLATION_ID,
+        data={
+            CONF_HOST: MOCK_HOST,
+            CONF_PORT: DEFAULT_PORT,
+            CONF_INSTALLATION_ID: MOCK_INSTALLATION_ID,
+            CONF_SSL: False,
+            CONF_SIMPLE_NAMING: False,
+            CONF_UPDATE_FREQUENCY_SECONDS: DEFAULT_UPDATE_FREQUENCY_SECONDS,
+            CONF_FAST_ENTITIES: ["saved-registry-id"],
+        },
+    )
+    mock_config_entry.add_to_hass(hass)
+
+    result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
+    assert result["type"] is FlowResultType.FORM
+    assert CONF_FAST_ENTITIES not in {str(key) for key in result["data_schema"].schema}
+
+    with patch("homeassistant.config_entries.ConfigEntries.async_reload"):
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"],
+            user_input={
+                CONF_HOST: MOCK_HOST,
+                CONF_PORT: DEFAULT_PORT,
+                CONF_SSL: False,
+                CONF_SIMPLE_NAMING: False,
+                CONF_UPDATE_FREQUENCY_MODE: UPDATE_FREQUENCY_MODE_MANUAL,
+                CONF_UPDATE_FREQUENCY_SECONDS: 30,
+            },
+        )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert mock_config_entry.data[CONF_FAST_ENTITIES] == ["saved-registry-id"]
+
+
+@pytest.mark.usefixtures("mock_victron_hub")
 async def test_options_flow_success(hass: HomeAssistant) -> None:
     """Test options flow allows updating configuration."""
     mock_config_entry = MockConfigEntry(

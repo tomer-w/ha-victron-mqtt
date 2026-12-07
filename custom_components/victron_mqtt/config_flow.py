@@ -584,9 +584,15 @@ class VictronMQTTOptionsFlow(OptionsFlow):
             )
             # Store the fast lane selection by entity registry ID, so it survives
             # a rename of the entity ID.
-            user_input[CONF_FAST_ENTITIES] = self._fast_entities_to_registry_ids(
-                user_input.get(CONF_FAST_ENTITIES, [])
-            )
+            # Without the field (no entities yet) the saved selection stays.
+            if CONF_FAST_ENTITIES in user_input:
+                user_input[CONF_FAST_ENTITIES] = self._fast_entities_to_registry_ids(
+                    user_input[CONF_FAST_ENTITIES]
+                )
+            else:
+                user_input[CONF_FAST_ENTITIES] = self.config_entry.data.get(
+                    CONF_FAST_ENTITIES, []
+                )
             # Update the config entry with new data.
             self.hass.config_entries.async_update_entry(
                 self.config_entry, data=user_input
@@ -621,22 +627,22 @@ class VictronMQTTOptionsFlow(OptionsFlow):
         options flow only, and only with the entities of this config entry.
         """
         own = self._own_registry_entries()
-        selector_config = EntitySelectorConfig(integration=DOMAIN, multiple=True)
+        fields: dict[Any, Any] = {}
+        # Only this entry's entities can be picked. Before it has any, the field is
+        # left out rather than falling back to every entity of the integration.
         if own:
-            selector_config = EntitySelectorConfig(
-                integration=DOMAIN, multiple=True, include_entities=list(own)
+            fields[vol.Optional(CONF_FAST_ENTITIES, default=[])] = EntitySelector(
+                EntitySelectorConfig(
+                    integration=DOMAIN, multiple=True, include_entities=list(own)
+                )
             )
-        schema = STEP_USER_DATA_SCHEMA.extend(
-            {
-                vol.Optional(CONF_FAST_ENTITIES, default=[]): EntitySelector(
-                    selector_config
-                ),
-                vol.Optional(
-                    CONF_FAST_UPDATE_FREQUENCY_SECONDS,
-                    default=DEFAULT_FAST_UPDATE_FREQUENCY_SECONDS,
-                ): vol.All(int, vol.Range(min=0)),
-            }
-        )
+        fields[
+            vol.Optional(
+                CONF_FAST_UPDATE_FREQUENCY_SECONDS,
+                default=DEFAULT_FAST_UPDATE_FREQUENCY_SECONDS,
+            )
+        ] = vol.All(int, vol.Range(min=0))
+        schema = STEP_USER_DATA_SCHEMA.extend(fields)
         # Show the stored registry IDs as the current entity IDs.
         by_id = {entry.id: entity_id for entity_id, entry in own.items()}
         suggested = {
