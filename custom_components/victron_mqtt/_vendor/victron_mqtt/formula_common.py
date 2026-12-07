@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 class LRSLastReading(FormulaTransientState):
     """Data class to hold the last reading for Left Riemann Sum calculations."""
 
-    timestamp: float
+    timestamp: float | None
     value: float | None
     accumulated_value: float
 
@@ -51,9 +51,9 @@ def calculate_rolling_riemann_sum(
     # Only consider positive readings
     current_power = max(0, current_reading)
 
-    if last_reading is None:
-        # First reading, no energy accumulated yet
-        return LRSLastReading(current_time, current_reading, 0.0)
+    if last_reading is None or last_reading.timestamp is None:
+        # A checkpoint supplies only the total, never an interval to integrate.
+        return LRSLastReading(current_time, current_reading, last_reading.accumulated_value if last_reading else 0.0)
 
     # Calculate time difference
     dt = current_time - last_reading.timestamp
