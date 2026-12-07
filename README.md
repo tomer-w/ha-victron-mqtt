@@ -26,6 +26,12 @@ A Home Assistant integration that connects to Victron Energy devices using MQTT,
 - 🌐 Multi-phase system support
 - All current supported entities are auto-documented [here](https://tomer-w.github.io/victron_mqtt/)
 
+### Calculated energy across restarts
+
+The integration calculates DC battery charge energy, DC battery discharge energy, and DC PV energy from power readings. After a clean Home Assistant restart, these sensors resume from their saved totals. They do not estimate energy used or generated while Home Assistant was offline. An unexpected shutdown can lose energy accumulated since the last save.
+
+**On upgrade:** If your installation previously restored these totals from Home Assistant's last sensor state, the displayed totals may reset to zero once. The old values are not imported into the new checkpoint. The entity IDs stay the same, but the reset can affect energy statistics. Counters reported directly by Victron hardware are unchanged.
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 

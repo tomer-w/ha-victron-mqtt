@@ -1,6 +1,7 @@
 """Test the Victron GX MQTT Hub class."""
 
 import asyncio
+from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, PropertyMock, patch
 
 import pytest
@@ -924,27 +925,29 @@ async def test_device_tracker_update(
     assert float(state.attributes["longitude"]) == 2.3522
 
 
-@patch(
-    "custom_components.victron_mqtt._vendor.victron_mqtt.formula_common.time.monotonic"
+@pytest.mark.parametrize(
+    ("source", "watts", "entity"),
+    [
+        ("Battery", 3600, "dc_battery_charge_energy"),
+        ("Battery", -3600, "dc_battery_discharge_energy"),
+        ("Pv", 3600, "pv_energy"),
+    ],
 )
-async def test_sensor_with_baseline(
-    mock_time: MagicMock,
+async def test_calculated_energy_restart(
     hass: HomeAssistant,
-    init_integration,
+    mock_config_entry: MockConfigEntry,
+    tmp_path: Path,
+    source: str,
+    watts: int,
+    entity: str,
 ) -> None:
-    """Test that baseline IS restored for FormulaMetric sensors with TOTAL state_class.
-
-    FormulaMetric energy sensors start from 0 on each HA restart. The baseline
-    mechanism restores the previous accumulated value so the sensor continues
-    from where it left off, preventing spikes in the Energy Dashboard.
-    """
-    victron_hub, mock_config_entry = init_integration
-    # Mock time.monotonic() to return a fixed time
-    mock_time.return_value = 0
-
-    entity_id = "sensor.victron_venus_pv_energy"
-
-    # Mock the restore cache with a previous native value of 1000.0
+    """Only the checkpoint carries the calculated total across a restart."""
+    hass.config.config_dir = str(tmp_path)
+    mock_config_entry.add_to_hass(hass)
+    entry_id = mock_config_entry.entry_id
+    checkpoint = tmp_path / DOMAIN / f"{entry_id}.json"
+    entity_id = f"sensor.victron_venus_{entity}"
+    topic = f"N/123/system/0/Dc/{source}/Power"
     mock_restore_cache_with_extra_data(
         hass,
         [
@@ -955,93 +958,32 @@ async def test_sensor_with_baseline(
         ],
     )
 
-    # Inject a PV power metric which triggers creation of a FormulaMetric (pv_energy)
-    # The FormulaMetric has CUMULATIVE nature which maps to TOTAL state_class (not TOTAL_INCREASING)
-    await inject_message(
-        victron_hub, "N/123/system/0/Dc/Pv/Power", '{"value": 1000}', mock_time
-    )
-    await finalize_injection(victron_hub, disconnect=False, mock_time=mock_time)
-    mock_time.return_value = 15
-    await inject_message(
-        victron_hub, "N/123/system/0/Dc/Pv/Power", '{"value": 4000}', mock_time
-    )
+    # First startup after upgrade, then a fresh hub after an hour offline.
+    for start, expected in ((0, 0.0), (3600, 0.015)):
+        hub = await create_mocked_hub(checkpoint_path=str(checkpoint))
+        with patch(
+            "custom_components.victron_mqtt.hub.VictronVenusHub", return_value=hub
+        ) as constructor:
+            assert await hass.config_entries.async_setup(entry_id)
+        assert constructor.call_args.kwargs["checkpoint_path"] == str(checkpoint)
+        with patch(
+            "custom_components.victron_mqtt._vendor.victron_mqtt.formula_common.time"
+        ) as clock:
+            clock.monotonic.return_value = start
+            await inject_message(hub, topic, f'{{"value": {watts}}}')
+            await finalize_injection(hub, disconnect=False)
+            await hass.async_block_till_done()
+            state = hass.states.get(entity_id)
+            assert state is not None
+            assert float(state.state) == expected
 
-    # Find the energy entity (FormulaMetric)
-    entities = _metric_entities(hass, mock_config_entry)
-
-    energy_entities = [e for e in entities if "energy" in e.entity_id]
-    assert len(energy_entities) > 0
-
-    # Since state_class is TOTAL and this is a FormulaMetric, baseline IS restored
-    # The value = baseline (1000.0) + formula accumulated energy (0.004)
-    state = hass.states.get(energy_entities[0].entity_id)
-    assert state is not None
-    assert float(state.state) == 1000.004
-    assert len(entities) == 2
-    energy_entity_id = "sensor.victron_venus_pv_energy"
-    power_entity_id = "sensor.victron_venus_pv_power"
-
-    energy_entity = next(
-        entity for entity in entities if entity.entity_id == energy_entity_id
-    )
-    energy_state = hass.states.get(energy_entity.entity_id)
-    assert energy_state is not None
-    assert energy_state.state == "1000.004"
-
-    power_entity = next(
-        entity for entity in entities if entity.entity_id == power_entity_id
-    )
-    power_state = hass.states.get(power_entity.entity_id)
-    assert power_state is not None
-    assert power_state.state == "4000.0"
-
-
-@patch(
-    "custom_components.victron_mqtt._vendor.victron_mqtt.formula_common.time.monotonic"
-)
-async def test_sensor_baseline_invalid_value(
-    mock_time: MagicMock,
-    hass: HomeAssistant,
-    init_integration,
-) -> None:
-    """Test that baseline restore handles invalid (non-numeric) last_state gracefully."""
-    victron_hub, mock_config_entry = init_integration
-    mock_time.return_value = 0
-
-    entity_id = "sensor.victron_venus_pv_energy"
-
-    # Mock the restore cache with an invalid (non-numeric) native value
-    mock_restore_cache_with_extra_data(
-        hass,
-        [
-            (
-                State(entity_id, "not_a_number"),
-                {"native_value": "not_a_number", "native_unit_of_measurement": "kWh"},
-            )
-        ],
-    )
-
-    await inject_message(
-        victron_hub, "N/123/system/0/Dc/Pv/Power", '{"value": 1000}', mock_time
-    )
-    await finalize_injection(victron_hub, disconnect=False, mock_time=mock_time)
-    mock_time.return_value = 15
-    await inject_message(
-        victron_hub, "N/123/system/0/Dc/Pv/Power", '{"value": 4000}', mock_time
-    )
-
-    entity_registry = er.async_get(hass)
-    entities = er.async_entries_for_config_entry(
-        entity_registry, mock_config_entry.entry_id
-    )
-    energy_entities = [e for e in entities if "energy" in e.entity_id]
-    assert len(energy_entities) > 0
-
-    # Should fall through to ValueError branch; value is metric's own value
-    state = hass.states.get(energy_entities[0].entity_id)
-    assert state is not None
-    # Baseline restore failed, so value is just the metric's computed value
-    assert isinstance(float(state.state), float)
+            clock.monotonic.return_value = start + 15
+            await inject_message(hub, topic, f'{{"value": {2 * watts}}}')
+            await hass.async_block_till_done()
+            state = hass.states.get(entity_id)
+            assert state is not None
+            assert float(state.state) == expected + 0.015
+        assert await hass.config_entries.async_unload(entry_id)
 
 
 async def test_button_press(
