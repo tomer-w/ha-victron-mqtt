@@ -3865,7 +3865,8 @@
     "error": {
       "cannot_connect": "Failed to connect to host",
       "invalid_auth": "Authentication issue",
-      "unknown": "Unknown failure"
+      "unknown": "Unknown failure",
+      "fast_entity_not_found": "The entity list changed while this form was open. Please select the fast lane entities again."
     },
     "step": {
       "init": {

@@ -3050,7 +3050,8 @@
     "error": {
       "cannot_connect": "Verbindung zum Host ist fehlgeschlagen",
       "invalid_auth": "Authentifizierungsfehler",
-      "unknown": "Unbekannter Fehler"
+      "unknown": "Unbekannter Fehler",
+      "fast_entity_not_found": "Die Liste der Entitäten hat sich geändert, während dieses Formular offen war. Bitte die schnellen Entitäten erneut auswählen."
     },
     "step": {
       "init": {

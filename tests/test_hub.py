@@ -613,6 +613,46 @@ async def test_fast_lane_from_options_flow_survives_rename(
     assert suggested[CONF_FAST_ENTITIES] == ["sensor.renamed_fast_lane"]
 
 
+async def test_fast_lane_rename_while_form_is_open_is_rejected(
+    hass: HomeAssistant,
+    init_integration,
+) -> None:
+    """A selection that went stale while the form was open is rejected, not dropped."""
+    victron_hub, mock_config_entry = init_integration
+    await _inject_battery_values(victron_hub)
+    await hass.async_block_till_done()
+    fast = {e.translation_key: e for e in _metric_entities(hass, mock_config_entry)}[
+        "battery_current"
+    ]
+    data_before = dict(mock_config_entry.data)
+
+    result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
+    er.async_get(hass).async_update_entity(
+        fast.entity_id, new_entity_id="sensor.renamed_while_open"
+    )
+    with patch(
+        "custom_components.victron_mqtt.config_flow.validate_input", AsyncMock()
+    ) as mock_validate:
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"],
+            user_input={
+                CONF_HOST: mock_config_entry.data[CONF_HOST],
+                CONF_PORT: mock_config_entry.data[CONF_PORT],
+                CONF_SSL: False,
+                CONF_SIMPLE_NAMING: mock_config_entry.data[CONF_SIMPLE_NAMING],
+                CONF_ROOT_TOPIC_PREFIX: "N/",
+                CONF_UPDATE_FREQUENCY_SECONDS: 30,
+                CONF_FAST_ENTITIES: [fast.entity_id],
+                CONF_FAST_UPDATE_FREQUENCY_SECONDS: 2,
+            },
+        )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {CONF_FAST_ENTITIES: "fast_entity_not_found"}
+    assert mock_validate.call_count == 0
+    assert dict(mock_config_entry.data) == data_before
+
+
 async def test_fast_lane_only_shortens_the_interval(
     hass: HomeAssistant,
     init_integration,

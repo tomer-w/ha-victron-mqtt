@@ -564,6 +564,16 @@ class VictronMQTTOptionsFlow(OptionsFlow):
             _LOGGER.info(
                 "User input received: %s", async_redact_data(user_input, TO_REDACT)
             )
+            # The picker's choices were fixed when the form was shown; an entity renamed
+            # or removed since then would otherwise be dropped from the selection silently.
+            if CONF_FAST_ENTITIES in user_input and not set(
+                user_input[CONF_FAST_ENTITIES]
+            ) <= set(self._own_registry_entries()):
+                return self.async_show_form(
+                    step_id="init",
+                    data_schema=self._get_options_schema(),
+                    errors={CONF_FAST_ENTITIES: "fast_entity_not_found"},
+                )
             try:
                 await validate_input(user_input)
             except AuthenticationError:
