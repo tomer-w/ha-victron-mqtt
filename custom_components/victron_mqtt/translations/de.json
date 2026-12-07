@@ -1098,7 +1098,7 @@
       "init": {
         "data": {
           "excluded_devices": "Ignorierte Geräte",
-          "fast_entities": "Schnelle Entitäten",
+          "fast_entities": "Schnelle Entitäten (Fast Lane)",
           "fast_update_frequency": "Schneller Aktualisierungstakt (Sekunden)",
           "host": "Victron-Venus-Hostname oder IP",
           "operation_mode": "Betriebsmodus",
