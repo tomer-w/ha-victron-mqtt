@@ -20,6 +20,7 @@ from homeassistant.const import (
     Platform,
 )
 from homeassistant.core import HomeAssistant, State
+from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import (
@@ -529,54 +530,122 @@ async def test_sensor(
     assert state.attributes["unit_of_measurement"] == "A"
 
 
-async def test_fast_lane_applies_only_to_selected_entities(
-    hass: HomeAssistant,
-    init_integration,
-) -> None:
-    """Selected entities get the fast lane interval, all others keep the regular one."""
-    victron_hub, mock_config_entry = init_integration
-
+async def _inject_battery_values(victron_hub) -> None:
     await inject_message(victron_hub, "N/123/battery/0/Dc/0/Current", '{"value": 10.5}')
     await inject_message(victron_hub, "N/123/battery/0/Dc/0/Voltage", '{"value": 52.1}')
     await finalize_injection(victron_hub)
+
+
+async def _reload_with_fresh_hub(hass: HomeAssistant, entry: MockConfigEntry) -> None:
+    """Reload the entry with a new mocked hub at a regular 30 s interval."""
+    victron_hub = await create_mocked_hub(update_frequency_seconds=30)
+    with patch("custom_components.victron_mqtt.hub.VictronVenusHub") as mock_hub_class:
+        mock_hub_class.return_value = victron_hub
+        await hass.config_entries.async_reload(entry.entry_id)
+        await hass.async_block_till_done()
+        await _inject_battery_values(victron_hub)
+        await hass.async_block_till_done()
+
+
+def _interval(hass: HomeAssistant, entity_id: str) -> int | None:
+    entity = hass.data["entity_components"]["sensor"].get_entity(entity_id)
+    assert entity is not None
+    return entity._metric.update_interval_seconds
+
+
+async def test_fast_lane_from_options_flow_survives_rename(
+    hass: HomeAssistant,
+    init_integration,
+) -> None:
+    """A fast lane picked in the options flow applies after reload and survives a rename."""
+    victron_hub, mock_config_entry = init_integration
+    await _inject_battery_values(victron_hub)
     await hass.async_block_till_done()
 
     entities = {e.translation_key: e for e in _metric_entities(hass, mock_config_entry)}
-    fast_id = entities["battery_current"].entity_id
-    slow_id = entities["battery_voltage"].entity_id
-    component = hass.data["entity_components"]["sensor"]
-    fast_entity = component.get_entity(fast_id)
-    slow_entity = component.get_entity(slow_id)
+    fast = entities["battery_current"]
+    slow = entities["battery_voltage"]
 
-    # Regular interval as the hub would resolve it from a manual 30 s setting.
-    fast_entity._metric.update_interval_seconds = 30
-    slow_entity._metric.update_interval_seconds = 30
+    result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
+    with (
+        patch("custom_components.victron_mqtt.config_flow.validate_input", AsyncMock()),
+        patch("custom_components.victron_mqtt.hub.VictronVenusHub") as mock_hub_class,
+    ):
+        mock_hub_class.return_value = await create_mocked_hub(
+            update_frequency_seconds=30
+        )
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"],
+            user_input={
+                CONF_HOST: mock_config_entry.data[CONF_HOST],
+                CONF_PORT: mock_config_entry.data[CONF_PORT],
+                CONF_SSL: False,
+                CONF_SIMPLE_NAMING: mock_config_entry.data[CONF_SIMPLE_NAMING],
+                CONF_ROOT_TOPIC_PREFIX: "N/",
+                CONF_UPDATE_FREQUENCY_SECONDS: 30,
+                CONF_FAST_ENTITIES: [fast.entity_id],
+                CONF_FAST_UPDATE_FREQUENCY_SECONDS: 2,
+            },
+        )
+        await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    # Stored by registry ID, not by the (renamable) entity ID.
+    assert mock_config_entry.data[CONF_FAST_ENTITIES] == [fast.id]
 
-    # Without a fast lane selection nothing changes.
-    fast_entity._apply_fast_lane()
-    assert fast_entity._metric.update_interval_seconds == 30
+    await _reload_with_fresh_hub(hass, mock_config_entry)
+    assert _interval(hass, fast.entity_id) == 2
+    assert _interval(hass, slow.entity_id) == 30
 
-    hass.config_entries.async_update_entry(
-        mock_config_entry,
-        data={
-            **mock_config_entry.data,
-            CONF_FAST_ENTITIES: [fast_id],
-            CONF_FAST_UPDATE_FREQUENCY_SECONDS: 2,
-        },
+    # Rename the selected entity: it keeps the fast lane, and the form shows the new ID.
+    er.async_get(hass).async_update_entity(
+        fast.entity_id, new_entity_id="sensor.renamed_fast_lane"
     )
-    fast_entity._apply_fast_lane()
-    slow_entity._apply_fast_lane()
+    await _reload_with_fresh_hub(hass, mock_config_entry)
+    assert _interval(hass, "sensor.renamed_fast_lane") == 2
+    assert _interval(hass, slow.entity_id) == 30
 
-    assert fast_entity._metric.update_interval_seconds == 2
-    assert slow_entity._metric.update_interval_seconds == 30
+    result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
+    suggested = {
+        str(key): key.description["suggested_value"]
+        for key in result["data_schema"].schema
+        if key.description and "suggested_value" in key.description
+    }
+    assert suggested[CONF_FAST_ENTITIES] == ["sensor.renamed_fast_lane"]
 
-    # The fast lane never slows a metric down.
-    fast_entity._metric.update_interval_seconds = 1
-    fast_entity._apply_fast_lane()
-    assert fast_entity._metric.update_interval_seconds == 1
-    fast_entity._metric.update_interval_seconds = None
-    fast_entity._apply_fast_lane()
-    assert fast_entity._metric.update_interval_seconds is None
+
+async def test_fast_lane_only_shortens_the_interval(
+    hass: HomeAssistant,
+    init_integration,
+) -> None:
+    """The fast lane never slows a metric down or throttles an unthrottled one."""
+    victron_hub, mock_config_entry = init_integration
+    await _inject_battery_values(victron_hub)
+    await hass.async_block_till_done()
+
+    entities = {e.translation_key: e for e in _metric_entities(hass, mock_config_entry)}
+    fast = entities["battery_current"]
+    entity = hass.data["entity_components"]["sensor"].get_entity(fast.entity_id)
+    # Keep the running entity: the update listener would otherwise reload the entry.
+    with patch("homeassistant.config_entries.ConfigEntries.async_reload"):
+        hass.config_entries.async_update_entry(
+            mock_config_entry,
+            data={
+                **mock_config_entry.data,
+                CONF_FAST_ENTITIES: [fast.id],
+                CONF_FAST_UPDATE_FREQUENCY_SECONDS: 2,
+            },
+        )
+        await hass.async_block_till_done()
+
+    entity._metric.update_interval_seconds = 30
+    entity._apply_fast_lane()
+    assert entity._metric.update_interval_seconds == 2
+    entity._metric.update_interval_seconds = 1
+    entity._apply_fast_lane()
+    assert entity._metric.update_interval_seconds == 1
+    entity._metric.update_interval_seconds = None
+    entity._apply_fast_lane()
+    assert entity._metric.update_interval_seconds is None
 
 
 async def test_sensor_without_unit_does_not_crash(

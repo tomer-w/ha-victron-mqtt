@@ -190,8 +190,11 @@ class VictronBaseEntity(Entity):
         that already update faster keep their own interval.
         """
         entry = self.platform.config_entry if self.platform else None
-        if entry is None or self.entity_id not in entry.data.get(
-            CONF_FAST_ENTITIES, []
+        # The selection is stored by entity registry ID, so a renamed entity keeps it.
+        if (
+            entry is None
+            or self.registry_entry is None
+            or self.registry_entry.id not in entry.data.get(CONF_FAST_ENTITIES, [])
         ):
             return
         fast: int = entry.data.get(
