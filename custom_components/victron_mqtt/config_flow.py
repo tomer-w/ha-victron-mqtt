@@ -566,14 +566,21 @@ class VictronMQTTOptionsFlow(OptionsFlow):
             )
             # The picker's choices were fixed when the form was shown; an entity renamed
             # or removed since then would otherwise be dropped from the selection silently.
-            if CONF_FAST_ENTITIES in user_input and not set(
-                user_input[CONF_FAST_ENTITIES]
-            ) <= set(self._own_registry_entries()):
-                return self.async_show_form(
-                    step_id="init",
-                    data_schema=self._get_options_schema(),
-                    errors={CONF_FAST_ENTITIES: "fast_entity_not_found"},
-                )
+            # Translate to registry IDs here, before any await can change the registry.
+            fast_registry_ids: list[str] = self.config_entry.data.get(
+                CONF_FAST_ENTITIES, []
+            )
+            if CONF_FAST_ENTITIES in user_input:
+                own = self._own_registry_entries()
+                if not set(user_input[CONF_FAST_ENTITIES]) <= set(own):
+                    return self.async_show_form(
+                        step_id="init",
+                        data_schema=self._get_options_schema(),
+                        errors={CONF_FAST_ENTITIES: "fast_entity_not_found"},
+                    )
+                fast_registry_ids = [
+                    own[entity_id].id for entity_id in user_input[CONF_FAST_ENTITIES]
+                ]
             try:
                 await validate_input(user_input)
             except AuthenticationError:
@@ -593,16 +600,9 @@ class VictronMQTTOptionsFlow(OptionsFlow):
                 async_redact_data(user_input, TO_REDACT),
             )
             # Store the fast lane selection by entity registry ID, so it survives
-            # a rename of the entity ID.
-            # Without the field (no entities yet) the saved selection stays.
-            if CONF_FAST_ENTITIES in user_input:
-                user_input[CONF_FAST_ENTITIES] = self._fast_entities_to_registry_ids(
-                    user_input[CONF_FAST_ENTITIES]
-                )
-            else:
-                user_input[CONF_FAST_ENTITIES] = self.config_entry.data.get(
-                    CONF_FAST_ENTITIES, []
-                )
+            # a rename of the entity ID. Without the field (no entities yet) the saved
+            # selection stays.
+            user_input[CONF_FAST_ENTITIES] = fast_registry_ids
             # Update the config entry with new data.
             self.hass.config_entries.async_update_entry(
                 self.config_entry, data=user_input
@@ -624,11 +624,6 @@ class VictronMQTTOptionsFlow(OptionsFlow):
                 registry, self.config_entry.entry_id
             )
         }
-
-    def _fast_entities_to_registry_ids(self, entity_ids: list[str]) -> list[str]:
-        """Translate selected entity IDs to registry IDs, ignoring foreign entities."""
-        own = self._own_registry_entries()
-        return [own[entity_id].id for entity_id in entity_ids if entity_id in own]
 
     def _get_options_schema(self) -> vol.Schema:
         """Get the options schema with current values as defaults.
