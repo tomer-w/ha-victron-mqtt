@@ -135,6 +135,7 @@ class Hub:
             operation_mode=operation_mode,
             device_type_exclude_filter=excluded_device_types,
             update_frequency_seconds=_resolve_update_frequency(config),
+            checkpoint_path=hass.config.path(DOMAIN, f"{entry.entry_id}.json"),
         )
         self._hub.on_new_metric = self._on_new_metric
         self._hub.on_firmware_update = self._on_firmware_update
