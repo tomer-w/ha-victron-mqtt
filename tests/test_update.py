@@ -5,9 +5,13 @@ from collections.abc import Callable
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from homeassistant.components.update import UpdateDeviceClass, UpdateEntityFeature
+from homeassistant.components.update import (
+    UpdateDeviceClass,
+    UpdateEntityFeature,
+    UpdateEntityStateAttribute,
+)
 from homeassistant.core import HomeAssistant, State
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     mock_restore_cache,
 )
@@ -121,9 +125,9 @@ async def test_restored_skip_survives_firmware_initialization(
                 entity.entity_id,
                 "off",
                 {
-                    "installed_version": "v3.60",
-                    "latest_version": "v3.70",
-                    "skipped_version": "v3.70",
+                    UpdateEntityStateAttribute.INSTALLED_VERSION: "v3.60",
+                    UpdateEntityStateAttribute.LATEST_VERSION: "v3.70",
+                    UpdateEntityStateAttribute.SKIPPED_VERSION: "v3.70",
                 },
             )
         ],
@@ -134,7 +138,7 @@ async def test_restored_skip_survives_firmware_initialization(
     assert entity.latest_version is None
     state_attributes = entity.state_attributes
     assert state_attributes is not None
-    assert state_attributes["skipped_version"] == "v3.70"
+    assert state_attributes[UpdateEntityStateAttribute.SKIPPED_VERSION] == "v3.70"
 
     with patch.object(entity, "async_write_ha_state"):
         entity._on_firmware_update(
@@ -144,7 +148,7 @@ async def test_restored_skip_survives_firmware_initialization(
     assert entity.state == "off"
     state_attributes = entity.state_attributes
     assert state_attributes is not None
-    assert state_attributes["skipped_version"] == "v3.70"
+    assert state_attributes[UpdateEntityStateAttribute.SKIPPED_VERSION] == "v3.70"
 
 
 @pytest.mark.parametrize(
@@ -267,7 +271,7 @@ async def test_install_exposes_progress_after_state_was_read() -> None:
     # Home Assistant reads state attributes before an install is requested.
     state_attributes = entity.state_attributes
     assert state_attributes is not None
-    assert state_attributes["in_progress"] is False
+    assert state_attributes[UpdateEntityStateAttribute.IN_PROGRESS] is False
     with (
         patch.object(hub, "install_firmware_update", side_effect=install),
         patch.object(

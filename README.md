@@ -26,6 +26,12 @@ A Home Assistant integration that connects to Victron Energy devices using MQTT,
 - 🌐 Multi-phase system support
 - All current supported entities are auto-documented [here](https://tomer-w.github.io/victron_mqtt/)
 
+### Calculated energy across restarts
+
+The integration calculates DC battery charge energy, DC battery discharge energy, and DC PV energy from power readings. After a clean Home Assistant restart, these sensors resume from their saved totals. They do not estimate energy used or generated while Home Assistant was offline. An unexpected shutdown can lose energy accumulated since the last save.
+
+**On upgrade:** If your installation previously restored these totals from Home Assistant's last sensor state, the displayed totals may reset to zero once. The old values are not imported into the new checkpoint. The entity IDs stay the same, but the reset can affect energy statistics. Counters reported directly by Victron hardware are unchanged.
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
@@ -43,6 +49,8 @@ Already using HACS? When you upgrade to Home Assistant 2026.11 or newer, the Mar
 
 ### HACS Installation (Home Assistant 2026.10 or older)
 
+Integration releases newer than 2026.12.1 need Home Assistant 2026.11.0 or newer. On Home Assistant 2026.10.x or older, install integration release 2026.12.1 or earlier.
+
 1. Make sure you have [HACS](https://hacs.xyz/docs/use/) installed.
 2. Open **HACS** from the Home Assistant sidebar.
 3. Search for "Victron MQTT" and open the integration's repository page.
@@ -50,6 +58,8 @@ Already using HACS? When you upgrade to Home Assistant 2026.11 or newer, the Mar
 5. Restart Home Assistant, then continue with [Configuration](#configuration).
 
 ### Manual Installation
+Integration releases newer than 2026.12.1 need Home Assistant 2026.11.0 or newer.
+
 1. Copy the `custom_components/victron-mqtt` folder to your Home Assistant's `custom_components` directory
 2. Restart Home Assistant
 

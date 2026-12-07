@@ -103,6 +103,8 @@ overgeneral-exceptions = [
 testpaths = ["tests"]
 norecursedirs = [".git", "testing_config"]
 asyncio_mode = "auto"
+# pytest-homeassistant: let Home Assistant alias httpx before respx imports it
+addopts = "-p no:respx"
 
 [tool.coverage.run]
 source = ["custom_components"]
