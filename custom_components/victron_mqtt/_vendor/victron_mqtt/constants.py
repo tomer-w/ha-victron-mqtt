@@ -45,6 +45,7 @@ class MetricType(Enum):
     ENERGY = "energy"
     VOLTAGE = "voltage"
     CURRENT = "current"
+    RESISTANCE = "resistance"
     TEMPERATURE = "temperature"
     HUMIDITY = "humidity"
     PRESSURE = "pressure"

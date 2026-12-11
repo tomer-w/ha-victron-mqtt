@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from .formula_metric import FormulaMetric
 
 _LOGGER = logging.getLogger(__name__)
-_INTERVAL_SECONDS = 60
+_INTERVAL_SECONDS = 60 * 5  # 5 minutes between flushes. This is the maximum interval we will go back in case of crash
 _VERSION = 1
 # Every cumulative formula integrates power with LRSLastReading state.
 _TOTALS = {MetricNature.TOTAL, MetricNature.TOTAL_INCREASING}
@@ -77,7 +77,7 @@ class Checkpoint:
             raise ValueError("expected a mapping of energy totals")
         result: dict[str, float] = {}
         for key, value in cast("dict[str, object]", totals).items():
-            if isinstance(value, bool) or not isinstance(value, (float, int)) or not 0 <= value <= sys.float_info.max:
+            if isinstance(value, bool) or not isinstance(value, float | int) or not 0 <= value <= sys.float_info.max:
                 _LOGGER.warning("Ignoring invalid energy total for %s in %s", key, self._path)
                 self._repair = True
                 continue

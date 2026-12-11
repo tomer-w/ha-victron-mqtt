@@ -12881,6 +12881,35 @@
       "description": "Current operating mode of the solar charger."
     },
     {
+      "topic": "N/{installation_id}/solarcharger/{device_id}/Pv/IsolationResistance",
+      "message_type": "MetricKind.SENSOR",
+      "short_id": "solarcharger_pv_isolation_resistance",
+      "name": "PV isolation resistance",
+      "unit_of_measurement": "\u03a9",
+      "metric_type": "MetricType.RESISTANCE",
+      "metric_nature": "MetricNature.MEASUREMENT",
+      "value_type": "ValueType.INT",
+      "precision": null,
+      "enum": null,
+      "min_max_range": "RangeType.STATIC",
+      "min": null,
+      "max": null,
+      "step": null,
+      "is_adjustable_suffix": null,
+      "output_type": null,
+      "labels": null,
+      "nullable": false,
+      "key_values": {},
+      "experimental": false,
+      "depends_on": [],
+      "generic_name": "PV isolation resistance",
+      "is_formula": false,
+      "main_topic": false,
+      "hidden": false,
+      "sub_device_key": null,
+      "description": "Isolation resistance measured by the solar charger on its PV input."
+    },
+    {
       "topic": "N/{installation_id}/solarcharger/{device_id}/Pv/V",
       "message_type": "MetricKind.SENSOR",
       "short_id": "solarcharger_voltage",
@@ -19742,10 +19771,64 @@
           "description": "The device reports no active error."
         },
         {
+          "id": "battery_temperature_too_high",
+          "name": "Battery temperature too high",
+          "value": 1,
+          "description": "The battery is too hot to charge."
+        },
+        {
           "id": "battery_voltage_too_high",
           "name": "Battery voltage too high",
           "value": 2,
           "description": "The device reports this active error condition: Battery voltage too high."
+        },
+        {
+          "id": "temperature_sense_high",
+          "name": "Temperature sense input high",
+          "value": 3,
+          "description": "The remote battery temperature sensor input is too high."
+        },
+        {
+          "id": "temperature_sense_low",
+          "name": "Temperature sense input low",
+          "value": 4,
+          "description": "The remote battery temperature sensor input is too low."
+        },
+        {
+          "id": "temperature_sensor_disconnected",
+          "name": "Temperature sensor disconnected",
+          "value": 5,
+          "description": "The charger lost its remote battery temperature sensor."
+        },
+        {
+          "id": "voltage_sense_positive_low",
+          "name": "Positive voltage sense input low",
+          "value": 6,
+          "description": "The positive battery voltage sense input is too low."
+        },
+        {
+          "id": "voltage_sense_negative_high",
+          "name": "Negative voltage sense input high",
+          "value": 7,
+          "description": "The negative battery voltage sense input is too high."
+        },
+        {
+          "id": "voltage_sense_disconnected",
+          "name": "Voltage sense disconnected",
+          "value": 8,
+          "description": "The charger lost its remote battery voltage sense connection."
+        },
+        {
+          "id": "battery_ripple_voltage",
+          "name": "High battery ripple voltage",
+          "value": 11,
+          "description": "The voltage at the battery terminals has excessive ripple."
+        },
+        {
+          "id": "battery_temperature_too_low",
+          "name": "Battery temperature too low",
+          "value": 14,
+          "description": "The battery is too cold to charge."
         },
         {
           "id": "charger_temperature_too_high",
@@ -19778,16 +19861,46 @@
           "description": "The device reports this active error condition: Current sensor issue."
         },
         {
+          "id": "internal_temperature_sensor_short",
+          "name": "Internal temperature sensor short",
+          "value": 22,
+          "description": "The internal temperature sensor input is shorted."
+        },
+        {
+          "id": "internal_temperature_sensor_disconnected",
+          "name": "Internal temperature sensor disconnected",
+          "value": 23,
+          "description": "The charger lost the connection to its internal temperature sensor."
+        },
+        {
+          "id": "charger_fan_failure",
+          "name": "Charger fan failure",
+          "value": 24,
+          "description": "The Skylla charger did not detect current flowing to its fan."
+        },
+        {
           "id": "terminals_overheated",
           "name": "Terminals overheated",
           "value": 26,
           "description": "The device reports this active error condition: Terminals overheated."
         },
         {
+          "id": "charger_short_circuit",
+          "name": "Charger short circuit",
+          "value": 27,
+          "description": "The charger detected a short circuit on its battery side."
+        },
+        {
           "id": "converter_issue",
           "name": "Converter issue",
           "value": 28,
           "description": "The device reports this active error condition: Converter issue."
+        },
+        {
+          "id": "overcharge_protection",
+          "name": "Overcharge protection",
+          "value": 29,
+          "description": "The charger activated its battery overcharge protection."
         },
         {
           "id": "input_voltage_too_high",
@@ -19802,6 +19915,12 @@
           "description": "The device reports this active error condition: Input current too high (solar panel)."
         },
         {
+          "id": "pv_over_power",
+          "name": "Excessive PV power",
+          "value": 35,
+          "description": "The device detected excessive PV input power."
+        },
+        {
           "id": "input_shutdown_battery_voltage_too_high",
           "name": "Input shutdown (battery voltage too high)",
           "value": 38,
@@ -19812,6 +19931,90 @@
           "name": "Input shutdown (reverse current)",
           "value": 39,
           "description": "The device reports this active error condition: Input shutdown (reverse current)."
+        },
+        {
+          "id": "pv_shutdown_failed",
+          "name": "PV input shutdown failed",
+          "value": 40,
+          "description": "The device could not switch off the PV input."
+        },
+        {
+          "id": "pv_isolation_failure",
+          "name": "PV isolation failure",
+          "value": 41,
+          "description": "The isolation resistance of the PV array is too low."
+        },
+        {
+          "id": "pv_ground_leakage",
+          "name": "Excessive PV ground leakage",
+          "value": 42,
+          "description": "Leakage current from the PV array to ground is too high."
+        },
+        {
+          "id": "ground_fault",
+          "name": "Ground fault detected",
+          "value": 43,
+          "description": "The inverter detected excessive voltage between neutral and ground."
+        },
+        {
+          "id": "inverter_overload",
+          "name": "Inverter overload",
+          "value": 50,
+          "description": "The load exceeded the inverter's output capacity."
+        },
+        {
+          "id": "inverter_temperature_too_high",
+          "name": "Inverter temperature too high",
+          "value": 51,
+          "description": "The inverter shut down due to high temperature."
+        },
+        {
+          "id": "inverter_peak_current",
+          "name": "Inverter peak current",
+          "value": 52,
+          "description": "The inverter exceeded its peak output current limit."
+        },
+        {
+          "id": "inverter_dc_level",
+          "name": "Inverter output voltage (DC level)",
+          "value": 53,
+          "description": "The internal DC voltage prevents the inverter from maintaining its output."
+        },
+        {
+          "id": "inverter_ac_level",
+          "name": "Inverter output voltage (AC level)",
+          "value": 54,
+          "description": "The inverter could not maintain the required AC output voltage."
+        },
+        {
+          "id": "inverter_dc_self_test",
+          "name": "Inverter DC self-test failed",
+          "value": 55,
+          "description": "The inverter detected a DC fault during its output self-test."
+        },
+        {
+          "id": "inverter_ac_self_test",
+          "name": "Inverter AC self-test failed",
+          "value": 56,
+          "description": "The inverter detected an AC fault during its output self-test."
+        },
+        {
+          "id": "inverter_ac_on_output",
+          "name": "AC voltage on inverter output",
+          "value": 57,
+          "description": "The inverter detected AC voltage on its output before startup."
+        },
+        {
+          "id": "inverter_bridge_self_test",
+          "name": "Inverter bridge self-test failed",
+          "value": 58,
+          "description": "The inverter detected a bridge fault during its self-test."
+        },
+        {
+          "id": "ac_input_relay_test",
+          "name": "AC input 1 relay test failed",
+          "value": 59,
+          "description": "The first AC input relay failed its disconnect test."
         },
         {
           "id": "lost_communication_with_device",
@@ -19838,6 +20041,114 @@
           "description": "The device reports this active error condition: Network misconfigured."
         },
         {
+          "id": "network_system_settings_mismatch",
+          "name": "Network system settings mismatch",
+          "value": 69,
+          "description": "Networked RS units have incompatible phase or frequency settings."
+        },
+        {
+          "id": "network_incompatible_devices",
+          "name": "Incompatible network devices",
+          "value": 70,
+          "description": "The Inverter RS is paired with an unsupported device type."
+        },
+        {
+          "id": "network_incompatible_firmware",
+          "name": "Incompatible network firmware",
+          "value": 71,
+          "description": "Networked RS units are running incompatible firmware versions."
+        },
+        {
+          "id": "phase_rotation",
+          "name": "Incorrect phase rotation",
+          "value": 72,
+          "description": "The phase sequence at the grid connection is incorrect."
+        },
+        {
+          "id": "multiple_ac_inputs",
+          "name": "Multiple AC inputs",
+          "value": 73,
+          "description": "A phase has more than one active grid connection."
+        },
+        {
+          "id": "too_many_parallel_units",
+          "name": "Too many units in parallel",
+          "value": 74,
+          "description": "The number of parallel units exceeds the AC input relay's transfer capability."
+        },
+        {
+          "id": "unsupported_grid_configuration",
+          "name": "Unsupported grid configuration",
+          "value": 75,
+          "description": "The selected grid code does not support this Multi RS three-phase configuration."
+        },
+        {
+          "id": "network_incomplete",
+          "name": "Network incomplete",
+          "value": 76,
+          "description": "Too few RS units are present for the configured network."
+        },
+        {
+          "id": "settings_sync_disabled",
+          "name": "Settings synchronization disabled",
+          "value": 77,
+          "description": "Only some RS units have system settings synchronization enabled."
+        },
+        {
+          "id": "pv_shutdown_slow_overvoltage_manual",
+          "name": "PV shutdown: slow overvoltage (manual reset)",
+          "value": 80,
+          "description": "Slow overvoltage triggered the PV shutdown protection with manual reset."
+        },
+        {
+          "id": "pv_shutdown_fast_overvoltage_manual",
+          "name": "PV shutdown: fast overvoltage (manual reset)",
+          "value": 81,
+          "description": "Fast overvoltage triggered the PV shutdown protection with manual reset."
+        },
+        {
+          "id": "pv_shutdown_high_overvoltage_manual",
+          "name": "PV shutdown: high overvoltage (manual reset)",
+          "value": 82,
+          "description": "High overvoltage triggered the PV shutdown protection with manual reset."
+        },
+        {
+          "id": "pv_shutdown_off_current_manual",
+          "name": "PV shutdown: current while off (manual reset)",
+          "value": 83,
+          "description": "Current measured while off triggered the PV shutdown protection with manual reset."
+        },
+        {
+          "id": "pv_shutdown_slow_overvoltage",
+          "name": "PV shutdown: slow overvoltage",
+          "value": 84,
+          "description": "Slow overvoltage triggered the PV input shutdown protection."
+        },
+        {
+          "id": "pv_shutdown_fast_overvoltage",
+          "name": "PV shutdown: fast overvoltage",
+          "value": 85,
+          "description": "Fast overvoltage triggered the PV input shutdown protection."
+        },
+        {
+          "id": "pv_shutdown_high_overvoltage",
+          "name": "PV shutdown: high overvoltage",
+          "value": 86,
+          "description": "High overvoltage triggered the PV input shutdown protection."
+        },
+        {
+          "id": "pv_shutdown_off_current",
+          "name": "PV shutdown: current while off",
+          "value": 87,
+          "description": "Current measured while off triggered the PV input shutdown protection."
+        },
+        {
+          "id": "cpu_temperature_too_high",
+          "name": "CPU temperature too high",
+          "value": 114,
+          "description": "The device's processor temperature exceeded its limit."
+        },
+        {
           "id": "factory_calibration_data_lost",
           "name": "Factory calibration data lost",
           "value": 116,
@@ -19854,6 +20165,54 @@
           "name": "User settings invalid",
           "value": 119,
           "description": "The device reports this active error condition: User settings invalid."
+        },
+        {
+          "id": "tester_failure",
+          "name": "Tester failure",
+          "value": 121,
+          "description": "The device reports a failed factory test."
+        },
+        {
+          "id": "internal_dc_voltage",
+          "name": "Internal DC voltage error",
+          "value": 200,
+          "description": "The device detected an internal voltage fault during DC converter startup."
+        },
+        {
+          "id": "internal_dc_voltage_measurement",
+          "name": "Internal DC voltage measurement error",
+          "value": 201,
+          "description": "An internal high voltage measurement is outside its expected range."
+        },
+        {
+          "id": "internal_gfci_sensor",
+          "name": "Internal ground fault sensor error",
+          "value": 202,
+          "description": "The residual current sensor failed its self-test."
+        },
+        {
+          "id": "internal_supply_3v3",
+          "name": "Internal 3.3 V supply error",
+          "value": 203,
+          "description": "The internal 3.3 V supply voltage is too low."
+        },
+        {
+          "id": "internal_supply_5v",
+          "name": "Internal 5 V supply error",
+          "value": 205,
+          "description": "The internal 5 V supply voltage is too low."
+        },
+        {
+          "id": "internal_supply_12v",
+          "name": "Internal 12 V supply error",
+          "value": 212,
+          "description": "The internal 12 V supply voltage is too low."
+        },
+        {
+          "id": "internal_supply_15v",
+          "name": "Internal 15 V supply error",
+          "value": 215,
+          "description": "The internal 15 V supply voltage is too low."
         }
       ]
     },

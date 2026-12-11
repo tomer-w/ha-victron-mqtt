@@ -163,6 +163,13 @@ class TopicDescriptor:
                 self.precision = 1
             if self.metric_nature is None:
                 self.metric_nature = MetricNature.MEASUREMENT
+        if self.metric_type == MetricType.RESISTANCE:
+            if self.unit_of_measurement is None:
+                self.unit_of_measurement = "Ω"
+            if self.value_type is None:
+                self.value_type = ValueType.FLOAT
+            if self.metric_nature is None:
+                self.metric_nature = MetricNature.MEASUREMENT
         # Energy default
         if self.metric_type == MetricType.ENERGY:
             if self.unit_of_measurement is None:
