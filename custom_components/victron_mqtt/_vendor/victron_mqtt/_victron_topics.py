@@ -4215,6 +4215,15 @@ topics: list[TopicDescriptor] = [
         enum=MppOperationMode,
     ),
     TopicDescriptor(
+        topic="N/{installation_id}/solarcharger/{device_id}/Pv/IsolationResistance",
+        message_type=MetricKind.SENSOR,
+        short_id="solarcharger_pv_isolation_resistance",
+        name="PV isolation resistance",
+        description="Isolation resistance measured by the solar charger on its PV input.",
+        metric_type=MetricType.RESISTANCE,
+        value_type=ValueType.INT,
+    ),
+    TopicDescriptor(
         topic="N/{installation_id}/solarcharger/{device_id}/Pv/V",
         message_type=MetricKind.SENSOR,
         short_id="solarcharger_voltage",

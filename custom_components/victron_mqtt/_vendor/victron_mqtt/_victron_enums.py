@@ -1343,12 +1343,67 @@ class DESSRestrictions(VictronEnum):
 class ErrorCode(VictronEnum):
     """Generic Error Code Enum"""
 
+    # https://www.victronenergy.com/live/mppt-error-codes (applicability varies by product)
     NO_ERROR = (0, "no_error", "No error", "The device reports no active error.")
+    BATTERY_TEMPERATURE_TOO_HIGH = (
+        1,
+        "battery_temperature_too_high",
+        "Battery temperature too high",
+        "The battery is too hot to charge.",
+    )
     BATTERY_VOLTAGE_TOO_HIGH = (
         2,
         "battery_voltage_too_high",
         "Battery voltage too high",
         "The device reports this active error condition: Battery voltage too high.",
+    )
+    TEMPERATURE_SENSE_HIGH = (
+        3,
+        "temperature_sense_high",
+        "Temperature sense input high",
+        "The remote battery temperature sensor input is too high.",
+    )
+    TEMPERATURE_SENSE_LOW = (
+        4,
+        "temperature_sense_low",
+        "Temperature sense input low",
+        "The remote battery temperature sensor input is too low.",
+    )
+    TEMPERATURE_SENSOR_DISCONNECTED = (
+        5,
+        "temperature_sensor_disconnected",
+        "Temperature sensor disconnected",
+        "The charger lost its remote battery temperature sensor.",
+    )
+    VOLTAGE_SENSE_POSITIVE_LOW = (
+        6,
+        "voltage_sense_positive_low",
+        "Positive voltage sense input low",
+        "The positive battery voltage sense input is too low.",
+    )
+    VOLTAGE_SENSE_NEGATIVE_HIGH = (
+        7,
+        "voltage_sense_negative_high",
+        "Negative voltage sense input high",
+        "The negative battery voltage sense input is too high.",
+    )
+    VOLTAGE_SENSE_DISCONNECTED = (
+        8,
+        "voltage_sense_disconnected",
+        "Voltage sense disconnected",
+        "The charger lost its remote battery voltage sense connection.",
+    )
+    BATTERY_RIPPLE_VOLTAGE = (
+        11,
+        "battery_ripple_voltage",
+        "High battery ripple voltage",
+        "The voltage at the battery terminals has excessive ripple.",
+    )
+    BATTERY_TEMPERATURE_TOO_LOW = (
+        14,
+        "battery_temperature_too_low",
+        "Battery temperature too low",
+        "The battery is too cold to charge.",
     )
     CHARGER_TEMPERATURE_TOO_HIGH = (
         17,
@@ -1380,17 +1435,47 @@ class ErrorCode(VictronEnum):
         "Current sensor issue",
         "The device reports this active error condition: Current sensor issue.",
     )
+    INTERNAL_TEMPERATURE_SENSOR_SHORT = (
+        22,
+        "internal_temperature_sensor_short",
+        "Internal temperature sensor short",
+        "The internal temperature sensor input is shorted.",
+    )
+    INTERNAL_TEMPERATURE_SENSOR_DISCONNECTED = (
+        23,
+        "internal_temperature_sensor_disconnected",
+        "Internal temperature sensor disconnected",
+        "The charger lost the connection to its internal temperature sensor.",
+    )
+    CHARGER_FAN_FAILURE = (
+        24,
+        "charger_fan_failure",
+        "Charger fan failure",
+        "The Skylla charger did not detect current flowing to its fan.",
+    )
     TERMINALS_OVERHEATED = (
         26,
         "terminals_overheated",
         "Terminals overheated",
         "The device reports this active error condition: Terminals overheated.",
     )
+    CHARGER_SHORT_CIRCUIT = (
+        27,
+        "charger_short_circuit",
+        "Charger short circuit",
+        "The charger detected a short circuit on its battery side.",
+    )
     CONVERTER_ISSUE = (
         28,
         "converter_issue",
         "Converter issue",
         "The device reports this active error condition: Converter issue.",
+    )
+    OVERCHARGE_PROTECTION = (
+        29,
+        "overcharge_protection",
+        "Overcharge protection",
+        "The charger activated its battery overcharge protection.",
     )
     INPUT_VOLTAGE_TOO_HIGH = (
         33,
@@ -1404,6 +1489,7 @@ class ErrorCode(VictronEnum):
         "Input current too high (solar panel)",
         "The device reports this active error condition: Input current too high (solar panel).",
     )
+    PV_OVER_POWER = (35, "pv_over_power", "Excessive PV power", "The device detected excessive PV input power.")
     INPUT_SHUTDOWN_BATTERY_VOLTAGE_TOO_HIGH = (
         38,
         "input_shutdown_battery_voltage_too_high",
@@ -1415,6 +1501,90 @@ class ErrorCode(VictronEnum):
         "input_shutdown_reverse_current",
         "Input shutdown (reverse current)",
         "The device reports this active error condition: Input shutdown (reverse current).",
+    )
+    PV_SHUTDOWN_FAILED = (
+        40,
+        "pv_shutdown_failed",
+        "PV input shutdown failed",
+        "The device could not switch off the PV input.",
+    )
+    PV_ISOLATION_FAILURE = (
+        41,
+        "pv_isolation_failure",
+        "PV isolation failure",
+        "The isolation resistance of the PV array is too low.",
+    )
+    PV_GROUND_LEAKAGE = (
+        42,
+        "pv_ground_leakage",
+        "Excessive PV ground leakage",
+        "Leakage current from the PV array to ground is too high.",
+    )
+    GROUND_FAULT = (
+        43,
+        "ground_fault",
+        "Ground fault detected",
+        "The inverter detected excessive voltage between neutral and ground.",
+    )
+    INVERTER_OVERLOAD = (
+        50,
+        "inverter_overload",
+        "Inverter overload",
+        "The load exceeded the inverter's output capacity.",
+    )
+    INVERTER_TEMPERATURE_TOO_HIGH = (
+        51,
+        "inverter_temperature_too_high",
+        "Inverter temperature too high",
+        "The inverter shut down due to high temperature.",
+    )
+    INVERTER_PEAK_CURRENT = (
+        52,
+        "inverter_peak_current",
+        "Inverter peak current",
+        "The inverter exceeded its peak output current limit.",
+    )
+    INVERTER_DC_LEVEL = (
+        53,
+        "inverter_dc_level",
+        "Inverter output voltage (DC level)",
+        "The internal DC voltage prevents the inverter from maintaining its output.",
+    )
+    INVERTER_AC_LEVEL = (
+        54,
+        "inverter_ac_level",
+        "Inverter output voltage (AC level)",
+        "The inverter could not maintain the required AC output voltage.",
+    )
+    INVERTER_DC_SELF_TEST = (
+        55,
+        "inverter_dc_self_test",
+        "Inverter DC self-test failed",
+        "The inverter detected a DC fault during its output self-test.",
+    )
+    INVERTER_AC_SELF_TEST = (
+        56,
+        "inverter_ac_self_test",
+        "Inverter AC self-test failed",
+        "The inverter detected an AC fault during its output self-test.",
+    )
+    INVERTER_AC_ON_OUTPUT = (
+        57,
+        "inverter_ac_on_output",
+        "AC voltage on inverter output",
+        "The inverter detected AC voltage on its output before startup.",
+    )
+    INVERTER_BRIDGE_SELF_TEST = (
+        58,
+        "inverter_bridge_self_test",
+        "Inverter bridge self-test failed",
+        "The inverter detected a bridge fault during its self-test.",
+    )
+    AC_INPUT_RELAY_TEST = (
+        59,
+        "ac_input_relay_test",
+        "AC input 1 relay test failed",
+        "The first AC input relay failed its disconnect test.",
     )
     LOST_COMMUNICATION_WITH_DEVICE = (
         65,
@@ -1440,6 +1610,114 @@ class ErrorCode(VictronEnum):
         "Network misconfigured",
         "The device reports this active error condition: Network misconfigured.",
     )
+    NETWORK_SYSTEM_SETTINGS_MISMATCH = (
+        69,
+        "network_system_settings_mismatch",
+        "Network system settings mismatch",
+        "Networked RS units have incompatible phase or frequency settings.",
+    )
+    NETWORK_INCOMPATIBLE_DEVICES = (
+        70,
+        "network_incompatible_devices",
+        "Incompatible network devices",
+        "The Inverter RS is paired with an unsupported device type.",
+    )
+    NETWORK_INCOMPATIBLE_FIRMWARE = (
+        71,
+        "network_incompatible_firmware",
+        "Incompatible network firmware",
+        "Networked RS units are running incompatible firmware versions.",
+    )
+    PHASE_ROTATION = (
+        72,
+        "phase_rotation",
+        "Incorrect phase rotation",
+        "The phase sequence at the grid connection is incorrect.",
+    )
+    MULTIPLE_AC_INPUTS = (
+        73,
+        "multiple_ac_inputs",
+        "Multiple AC inputs",
+        "A phase has more than one active grid connection.",
+    )
+    TOO_MANY_PARALLEL_UNITS = (
+        74,
+        "too_many_parallel_units",
+        "Too many units in parallel",
+        "The number of parallel units exceeds the AC input relay's transfer capability.",
+    )
+    UNSUPPORTED_GRID_CONFIGURATION = (
+        75,
+        "unsupported_grid_configuration",
+        "Unsupported grid configuration",
+        "The selected grid code does not support this Multi RS three-phase configuration.",
+    )
+    NETWORK_INCOMPLETE = (
+        76,
+        "network_incomplete",
+        "Network incomplete",
+        "Too few RS units are present for the configured network.",
+    )
+    SETTINGS_SYNC_DISABLED = (
+        77,
+        "settings_sync_disabled",
+        "Settings synchronization disabled",
+        "Only some RS units have system settings synchronization enabled.",
+    )
+    PV_SHUTDOWN_SLOW_OVERVOLTAGE_MANUAL = (
+        80,
+        "pv_shutdown_slow_overvoltage_manual",
+        "PV shutdown: slow overvoltage (manual reset)",
+        "Slow overvoltage triggered the PV shutdown protection with manual reset.",
+    )
+    PV_SHUTDOWN_FAST_OVERVOLTAGE_MANUAL = (
+        81,
+        "pv_shutdown_fast_overvoltage_manual",
+        "PV shutdown: fast overvoltage (manual reset)",
+        "Fast overvoltage triggered the PV shutdown protection with manual reset.",
+    )
+    PV_SHUTDOWN_HIGH_OVERVOLTAGE_MANUAL = (
+        82,
+        "pv_shutdown_high_overvoltage_manual",
+        "PV shutdown: high overvoltage (manual reset)",
+        "High overvoltage triggered the PV shutdown protection with manual reset.",
+    )
+    PV_SHUTDOWN_OFF_CURRENT_MANUAL = (
+        83,
+        "pv_shutdown_off_current_manual",
+        "PV shutdown: current while off (manual reset)",
+        "Current measured while off triggered the PV shutdown protection with manual reset.",
+    )
+    PV_SHUTDOWN_SLOW_OVERVOLTAGE = (
+        84,
+        "pv_shutdown_slow_overvoltage",
+        "PV shutdown: slow overvoltage",
+        "Slow overvoltage triggered the PV input shutdown protection.",
+    )
+    PV_SHUTDOWN_FAST_OVERVOLTAGE = (
+        85,
+        "pv_shutdown_fast_overvoltage",
+        "PV shutdown: fast overvoltage",
+        "Fast overvoltage triggered the PV input shutdown protection.",
+    )
+    PV_SHUTDOWN_HIGH_OVERVOLTAGE = (
+        86,
+        "pv_shutdown_high_overvoltage",
+        "PV shutdown: high overvoltage",
+        "High overvoltage triggered the PV input shutdown protection.",
+    )
+    PV_SHUTDOWN_OFF_CURRENT = (
+        87,
+        "pv_shutdown_off_current",
+        "PV shutdown: current while off",
+        "Current measured while off triggered the PV input shutdown protection.",
+    )
+    CPU_TEMPERATURE_TOO_HIGH = (
+        114,
+        "cpu_temperature_too_high",
+        "CPU temperature too high",
+        "The device's processor temperature exceeded its limit.",
+    )
     FACTORY_CALIBRATION_DATA_LOST = (
         116,
         "factory_calibration_data_lost",
@@ -1457,6 +1735,49 @@ class ErrorCode(VictronEnum):
         "user_settings_invalid",
         "User settings invalid",
         "The device reports this active error condition: User settings invalid.",
+    )
+    TESTER_FAILURE = (121, "tester_failure", "Tester failure", "The device reports a failed factory test.")
+    INTERNAL_DC_VOLTAGE = (
+        200,
+        "internal_dc_voltage",
+        "Internal DC voltage error",
+        "The device detected an internal voltage fault during DC converter startup.",
+    )
+    INTERNAL_DC_VOLTAGE_MEASUREMENT = (
+        201,
+        "internal_dc_voltage_measurement",
+        "Internal DC voltage measurement error",
+        "An internal high voltage measurement is outside its expected range.",
+    )
+    INTERNAL_GFCI_SENSOR = (
+        202,
+        "internal_gfci_sensor",
+        "Internal ground fault sensor error",
+        "The residual current sensor failed its self-test.",
+    )
+    INTERNAL_SUPPLY_3V3 = (
+        203,
+        "internal_supply_3v3",
+        "Internal 3.3 V supply error",
+        "The internal 3.3 V supply voltage is too low.",
+    )
+    INTERNAL_SUPPLY_5V = (
+        205,
+        "internal_supply_5v",
+        "Internal 5 V supply error",
+        "The internal 5 V supply voltage is too low.",
+    )
+    INTERNAL_SUPPLY_12V = (
+        212,
+        "internal_supply_12v",
+        "Internal 12 V supply error",
+        "The internal 12 V supply voltage is too low.",
+    )
+    INTERNAL_SUPPLY_15V = (
+        215,
+        "internal_supply_15v",
+        "Internal 15 V supply error",
+        "The internal 15 V supply voltage is too low.",
     )
 
 
