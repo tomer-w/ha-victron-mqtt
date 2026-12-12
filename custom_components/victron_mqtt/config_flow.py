@@ -552,7 +552,8 @@ class VictronMQTTOptionsFlow(OptionsFlow):
     ) -> ConfigFlowResult:
         """Handle options flow."""
         _LOGGER.info(
-            "Initializing options flow. current config: %s", self.config_entry.data
+            "Initializing options flow. current config: %s",
+            async_redact_data(self.config_entry.data, TO_REDACT),
         )
         if user_input is not None:
             _LOGGER.info(

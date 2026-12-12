@@ -1,5 +1,6 @@
 """Test the victron GX config flow."""
 
+import logging
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -423,6 +424,36 @@ async def test_options_flow_success(hass: HomeAssistant) -> None:
             CONF_EXCLUDED_DEVICES: [],
         }
         assert len(mock_reload.mock_calls) == 1
+
+
+@pytest.mark.usefixtures("mock_victron_hub")
+async def test_options_flow_does_not_log_credentials(
+    hass: HomeAssistant, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Test opening the options flow does not log the stored credentials."""
+    mock_config_entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=MOCK_INSTALLATION_ID,
+        data={
+            CONF_HOST: MOCK_HOST,
+            CONF_PORT: DEFAULT_PORT,
+            CONF_USERNAME: "stored-user",
+            CONF_PASSWORD: "stored-secret",
+            CONF_INSTALLATION_ID: MOCK_INSTALLATION_ID,
+            CONF_SSL: False,
+        },
+    )
+    mock_config_entry.add_to_hass(hass)
+
+    with caplog.at_level(logging.DEBUG, logger="custom_components.victron_mqtt"):
+        result = await hass.config_entries.options.async_init(
+            mock_config_entry.entry_id
+        )
+
+    assert result["type"] is FlowResultType.FORM
+    assert "Initializing options flow" in caplog.text
+    assert "stored-secret" not in caplog.text
+    assert "stored-user" not in caplog.text
 
 
 async def test_options_flow_cannot_connect(
