@@ -71,6 +71,7 @@ class Metric:
         self._available = False
         self._short_id: str = short_id
         self._name: str = name
+        self._unit_of_measurement: str | None = descriptor.unit_of_measurement
         self._key_values: dict[str, str] = key_values
         self._on_update: CallbackOnUpdate | None = None
         self._depend_on_me: list[FormulaMetric] = []
@@ -112,6 +113,9 @@ class Metric:
         assert self._descriptor.description is not None, f"description must be set for topic: {self._descriptor.topic}"
         name_temp = ParsedTopic.replace_ids(self._descriptor.name, self._key_values)
         self._name = self._replace_ids(name_temp, device_id, all_metrics)
+        # Units referencing another metric are resolved once, at discovery.
+        if self._unit_of_measurement is not None and "{" in self._unit_of_measurement:
+            self._unit_of_measurement = self._replace_ids(self._unit_of_measurement, device_id, all_metrics)
 
     def _replace_ids(self, orig_str: str, device_id: str, all_metrics: dict[str, Metric]) -> str:
         def replace_match(match: re.Match[str]) -> str:
@@ -119,7 +123,8 @@ class Metric:
             key, suffix = moniker.split(":", 1)
             assert key, f"Invalid moniker format: {moniker} in topic: {orig_str}"
             assert suffix, f"Invalid moniker format: {moniker} in topic: {orig_str}"
-            metric = all_metrics.get(f"{device_id}_{suffix}")
+            # The suffix is relative to this device, or the full unique id of a metric on another device.
+            metric = all_metrics.get(f"{device_id}_{suffix}") or all_metrics.get(suffix)
             if metric:
                 result = str(metric.value)
                 self.key_values[key] = result
@@ -207,7 +212,7 @@ class Metric:
     @property
     def unit_of_measurement(self) -> str | None:
         """Returns the unit of measurement of the metric."""
-        return self._descriptor.unit_of_measurement
+        return self._unit_of_measurement
 
     @property
     def metric_type(self) -> MetricType:

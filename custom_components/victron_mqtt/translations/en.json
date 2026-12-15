@@ -2499,6 +2499,16 @@
           "update_file_not_found": "Update file not found"
         }
       },
+      "pulsemeter_aggregate": {
+        "name": "Aggregate volume"
+      },
+      "pulsemeter_count": {
+        "name": "Pulse count",
+        "unit_of_measurement": "pulses"
+      },
+      "pulsemeter_multiplier": {
+        "name": "Multiplier"
+      },
       "pvinverter_current_phase": {
         "name": "Current {phase}"
       },
