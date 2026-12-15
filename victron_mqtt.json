@@ -10184,6 +10184,97 @@
       "description": "Enables/disables Wi-Fi access point on the GX device."
     },
     {
+      "topic": "N/{installation_id}/pulsemeter/{device_id}/Aggregate",
+      "message_type": "MetricKind.SENSOR",
+      "short_id": "pulsemeter_aggregate",
+      "name": "Aggregate volume",
+      "unit_of_measurement": "{volume_unit:system_0_system_volume_unit}",
+      "metric_type": "MetricType.CUMULATIVE_VOLUME",
+      "metric_nature": "MetricNature.NO_STATISTICS",
+      "value_type": "ValueType.FLOAT",
+      "precision": null,
+      "enum": null,
+      "min_max_range": "RangeType.STATIC",
+      "min": null,
+      "max": null,
+      "step": null,
+      "is_adjustable_suffix": null,
+      "output_type": null,
+      "labels": null,
+      "nullable": false,
+      "key_values": {},
+      "experimental": false,
+      "depends_on": [
+        "system_0_system_volume_unit"
+      ],
+      "generic_name": "Aggregate volume",
+      "is_formula": false,
+      "main_topic": false,
+      "hidden": false,
+      "sub_device_key": null,
+      "description": "Total volume measured by the pulse meter (pulse count times multiplier)."
+    },
+    {
+      "topic": "N/{installation_id}/pulsemeter/{device_id}/Count",
+      "message_type": "MetricKind.SENSOR",
+      "short_id": "pulsemeter_count",
+      "name": "Pulse count",
+      "unit_of_measurement": "pulses",
+      "metric_type": "MetricType.NONE",
+      "metric_nature": "MetricNature.TOTAL_INCREASING",
+      "value_type": "ValueType.INT",
+      "precision": null,
+      "enum": null,
+      "min_max_range": "RangeType.STATIC",
+      "min": null,
+      "max": null,
+      "step": null,
+      "is_adjustable_suffix": null,
+      "output_type": null,
+      "labels": null,
+      "nullable": false,
+      "key_values": {},
+      "experimental": false,
+      "depends_on": [],
+      "generic_name": "Pulse count",
+      "is_formula": false,
+      "main_topic": false,
+      "hidden": false,
+      "sub_device_key": null,
+      "description": "Number of pulses counted by the pulse meter."
+    },
+    {
+      "topic": "N/{installation_id}/pulsemeter/{device_id}/Settings/Multiplier",
+      "message_type": "MetricKind.SENSOR",
+      "short_id": "pulsemeter_multiplier",
+      "name": "Multiplier",
+      "unit_of_measurement": "{volume_unit:system_0_system_volume_unit}/pulse",
+      "metric_type": "MetricType.DYNAMIC",
+      "metric_nature": "MetricNature.NO_STATISTICS",
+      "value_type": "ValueType.FLOAT",
+      "precision": null,
+      "enum": null,
+      "min_max_range": "RangeType.STATIC",
+      "min": null,
+      "max": null,
+      "step": null,
+      "is_adjustable_suffix": null,
+      "output_type": null,
+      "labels": null,
+      "nullable": false,
+      "key_values": {},
+      "experimental": false,
+      "depends_on": [
+        "system_0_system_volume_unit"
+      ],
+      "generic_name": "Multiplier",
+      "is_formula": false,
+      "main_topic": false,
+      "hidden": false,
+      "sub_device_key": null,
+      "description": "Volume represented by a single pulse."
+    },
+    {
       "topic": "N/{installation_id}/pvinverter/{device_id}/Ac/Energy/Forward",
       "message_type": "MetricKind.SENSOR",
       "short_id": "pvinverter_yield_total",
@@ -12038,6 +12129,35 @@
       "hidden": false,
       "sub_device_key": null,
       "description": "Current DVCC state, including whether control is forced by the system or BMS."
+    },
+    {
+      "topic": "N/{installation_id}/settings/{device_id}/Settings/System/VolumeUnit",
+      "message_type": "MetricKind.SENSOR",
+      "short_id": "system_volume_unit",
+      "name": "Volume unit",
+      "unit_of_measurement": null,
+      "metric_type": "MetricType.ENUM",
+      "metric_nature": "MetricNature.NONE",
+      "value_type": "ValueType.ENUM",
+      "precision": null,
+      "enum": "VolumeUnit",
+      "min_max_range": "RangeType.STATIC",
+      "min": null,
+      "max": null,
+      "step": null,
+      "is_adjustable_suffix": null,
+      "output_type": null,
+      "labels": null,
+      "nullable": false,
+      "key_values": {},
+      "experimental": false,
+      "depends_on": [],
+      "generic_name": "Volume unit",
+      "is_formula": false,
+      "main_topic": false,
+      "hidden": true,
+      "sub_device_key": null,
+      "description": "Unit the GX uses to display volumes."
     },
     {
       "topic": "N/{installation_id}/settings/{device_id}/Settings/SystemSetup/AcInput1",
@@ -19289,6 +19409,12 @@
           "description": "Maps the SystemSetup MQTT and D-Bus service namespace to the system device type."
         },
         {
+          "id": "system_settings",
+          "name": "<Not used>",
+          "value": "System",
+          "description": "Maps the System settings namespace to the system device type."
+        },
+        {
           "id": "services",
           "name": "<Not used>",
           "value": "Services",
@@ -19305,6 +19431,12 @@
           "name": "Digital input",
           "value": "digitalinput",
           "description": "Identifies the Digital input MQTT and D-Bus service type."
+        },
+        {
+          "id": "pulsemeter",
+          "name": "Pulse meter",
+          "value": "pulsemeter",
+          "description": "Identifies the Pulse meter MQTT and D-Bus service type."
         },
         {
           "id": "dc_system",
@@ -21846,6 +21978,35 @@
           "name": "Orion XS 12V/24V-50A",
           "value": 41969,
           "description": "Identifies the Orion XS 12V/24V-50A model from its published Victron product ID."
+        }
+      ]
+    },
+    {
+      "name": "VolumeUnit",
+      "EnumValues": [
+        {
+          "id": "cubic_metre",
+          "name": "m\u00b3",
+          "value": 0,
+          "description": "Volumes are shown in cubic metres."
+        },
+        {
+          "id": "litre",
+          "name": "L",
+          "value": 1,
+          "description": "Volumes are shown in litres."
+        },
+        {
+          "id": "imperial_gallon",
+          "name": "imp gal",
+          "value": 2,
+          "description": "Volumes are shown in imperial gallons."
+        },
+        {
+          "id": "us_gallon",
+          "name": "gal",
+          "value": 3,
+          "description": "Volumes are shown in US gallons."
         }
       ]
     },

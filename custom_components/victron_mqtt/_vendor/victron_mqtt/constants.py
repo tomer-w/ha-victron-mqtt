@@ -33,6 +33,8 @@ class MetricNature(Enum):
     MEASUREMENT = "measurement"
     TOTAL = "total"
     TOTAL_INCREASING = "total_increasing"
+    # Explicitly excluded from long-term statistics (unlike NONE, which consumers may map to a default).
+    NO_STATISTICS = "no_statistics"
 
 
 class MetricType(Enum):
@@ -59,6 +61,7 @@ class MetricType(Enum):
     ELECTRIC_STORAGE_CAPACITY = "electric_storage_capacity"
     ELECTRIC_STORAGE_PERCENTAGE = "electric_storage_percentage"
     LIQUID_VOLUME = "liquid_volume"
+    CUMULATIVE_VOLUME = "cumulative_volume"
     LOCATION = "location"
     LATITUDE = "latitude"
     LONGITUDE = "longitude"

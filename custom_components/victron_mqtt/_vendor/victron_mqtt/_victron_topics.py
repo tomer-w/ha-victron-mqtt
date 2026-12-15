@@ -54,6 +54,7 @@ from ._victron_enums import (
     VebusACInputType,
     VebusChargeState,
     VebusError,
+    VolumeUnit,
     VrmPortalMode,
 )
 from .constants import MetricKind, MetricNature, MetricType, RangeType, ValueType
@@ -3292,6 +3293,42 @@ topics: list[TopicDescriptor] = [
         value_type=ValueType.ENUM,
         enum=GenericOnOff,
     ),
+    # Pulse meter topics (digital input configured as a pulse meter)
+    # Volume readings are raw GX values shown in the GX volume unit, which is read once at discovery.
+    TopicDescriptor(
+        topic="N/{installation_id}/pulsemeter/{device_id}/Aggregate",
+        depends_on=["system_0_system_volume_unit"],
+        message_type=MetricKind.SENSOR,
+        short_id="pulsemeter_aggregate",
+        name="Aggregate volume",
+        description="Total volume measured by the pulse meter (pulse count times multiplier).",
+        unit_of_measurement="{volume_unit:system_0_system_volume_unit}",
+        metric_type=MetricType.CUMULATIVE_VOLUME,
+        metric_nature=MetricNature.NO_STATISTICS,
+        value_type=ValueType.FLOAT,
+    ),
+    TopicDescriptor(
+        topic="N/{installation_id}/pulsemeter/{device_id}/Count",
+        message_type=MetricKind.SENSOR,
+        short_id="pulsemeter_count",
+        name="Pulse count",
+        description="Number of pulses counted by the pulse meter.",
+        unit_of_measurement="pulses",
+        metric_nature=MetricNature.TOTAL_INCREASING,
+        value_type=ValueType.INT,
+    ),
+    TopicDescriptor(
+        topic="N/{installation_id}/pulsemeter/{device_id}/Settings/Multiplier",
+        depends_on=["system_0_system_volume_unit"],
+        message_type=MetricKind.SENSOR,
+        short_id="pulsemeter_multiplier",
+        name="Multiplier",
+        description="Volume represented by a single pulse.",
+        unit_of_measurement="{volume_unit:system_0_system_volume_unit}/pulse",
+        metric_type=MetricType.DYNAMIC,
+        metric_nature=MetricNature.NO_STATISTICS,
+        value_type=ValueType.FLOAT,
+    ),
     # PV Inverter topics
     TopicDescriptor(
         topic="N/{installation_id}/pvinverter/{device_id}/Ac/Energy/Forward",
@@ -3942,6 +3979,17 @@ topics: list[TopicDescriptor] = [
         description="Current DVCC state, including whether control is forced by the system or BMS.",
         value_type=ValueType.ENUM,
         enum=DVCCMode,
+    ),
+    # Installation-wide volume unit; it supplies the pulse meter units when they are discovered.
+    TopicDescriptor(
+        topic="N/{installation_id}/settings/{device_id}/Settings/System/VolumeUnit",
+        message_type=MetricKind.SENSOR,
+        short_id="system_volume_unit",
+        name="Volume unit",
+        description="Unit the GX uses to display volumes.",
+        value_type=ValueType.ENUM,
+        enum=VolumeUnit,
+        hidden=True,
     ),
     # System Setup topics
     TopicDescriptor(

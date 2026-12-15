@@ -65,6 +65,7 @@ from ._victron_enums import (
     VebusChargeState,
     VebusError,
     VictronProductId,
+    VolumeUnit,
     VrmPortalMode,
 )
 from ._victron_products import ProductCapabilities, get_product_capabilities
@@ -173,6 +174,7 @@ __all__ = [
     "VictronDeviceEnum",
     "VictronEnum",
     "VictronProductId",
+    "VolumeUnit",
     "VrmPortalMode",
     "WritableMetric",
     "get_product_capabilities",

@@ -85,6 +85,13 @@ class DeviceType(VictronDeviceEnum):
         "Maps the SystemSetup MQTT and D-Bus service namespace to the system device type.",
         "system",
     )  # Should be mapped to SYSTEM
+    SYSTEM_SETTINGS = (
+        "System",
+        "system_settings",
+        "<Not used>",
+        "Maps the System settings namespace to the system device type.",
+        "system",
+    )  # Should be mapped to SYSTEM
     SERVICES = (
         "Services",
         "services",
@@ -104,6 +111,7 @@ class DeviceType(VictronDeviceEnum):
         "Digital input",
         "Identifies the Digital input MQTT and D-Bus service type.",
     )
+    PULSEMETER = ("pulsemeter", "pulsemeter", "Pulse meter", "Identifies the Pulse meter MQTT and D-Bus service type.")
     DC_SYSTEM = ("dcsystem", "dc_system", "DC system", "Identifies the DC system MQTT and D-Bus service type.")
     RELAY = (
         "Relay",
@@ -1829,6 +1837,18 @@ class DigitalInputState(VictronEnum):
     ALARM = (9, "alarm", "Alarm", "The configured digital-input translation reports this state: Alarm.")
     RUNNING = (10, "running", "Running", "The configured digital-input translation reports this state: Running.")
     STOPPED = (11, "stopped", "Stopped", "The configured digital-input translation reports this state: Stopped.")
+
+
+class VolumeUnit(VictronEnum):
+    """GX display unit for volumes (Settings/System/VolumeUnit, gui-v2 SystemSettings.qml).
+
+    The string is the unit symbol presented for pulse-meter readings.
+    """
+
+    CUBIC_METRE = (0, "cubic_metre", "m³", "Volumes are shown in cubic metres.")
+    LITRE = (1, "litre", "L", "Volumes are shown in litres.")
+    IMPERIAL_GALLON = (2, "imperial_gallon", "imp gal", "Volumes are shown in imperial gallons.")
+    US_GALLON = (3, "us_gallon", "gal", "Volumes are shown in US gallons.")
 
 
 class ESSState(VictronEnum):
