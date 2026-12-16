@@ -1842,7 +1842,8 @@ class DigitalInputState(VictronEnum):
 class VolumeUnit(VictronEnum):
     """GX display unit for volumes (Settings/System/VolumeUnit, gui-v2 SystemSettings.qml).
 
-    The string is the unit symbol presented for pulse-meter readings.
+    The string is the unit symbol presented for pulse-meter readings, except that imperial
+    gallon readings are converted to and presented in litres.
     """
 
     CUBIC_METRE = (0, "cubic_metre", "m³", "Volumes are shown in cubic metres.")

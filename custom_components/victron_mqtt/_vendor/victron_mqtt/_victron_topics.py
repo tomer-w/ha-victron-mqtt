@@ -3295,6 +3295,7 @@ topics: list[TopicDescriptor] = [
     ),
     # Pulse meter topics (digital input configured as a pulse meter)
     # Volume readings are raw GX values shown in the GX volume unit, which is read once at discovery.
+    # Imperial gallons are the exception: those readings are converted to litres.
     TopicDescriptor(
         topic="N/{installation_id}/pulsemeter/{device_id}/Aggregate",
         depends_on=["system_0_system_volume_unit"],
