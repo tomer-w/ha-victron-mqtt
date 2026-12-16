@@ -11,6 +11,7 @@ import time
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
+from ._victron_enums import VolumeUnit
 from .constants import (
     AUTO_UPDATE_INTERVAL_DEFAULT,
     AUTO_UPDATE_INTERVALS,
@@ -33,6 +34,8 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 
 CallbackOnUpdate = Callable[["Metric", MetricValue], None]
+
+LITRES_PER_IMPERIAL_GALLON = 4.54609
 
 
 class Metric:
@@ -72,6 +75,7 @@ class Metric:
         self._short_id: str = short_id
         self._name: str = name
         self._unit_of_measurement: str | None = descriptor.unit_of_measurement
+        self._value_scale: float | None = None
         self._key_values: dict[str, str] = key_values
         self._on_update: CallbackOnUpdate | None = None
         self._depend_on_me: list[FormulaMetric] = []
@@ -115,7 +119,22 @@ class Metric:
         self._name = self._replace_ids(name_temp, device_id, all_metrics)
         # Units referencing another metric are resolved once, at discovery.
         if self._unit_of_measurement is not None and "{" in self._unit_of_measurement:
-            self._unit_of_measurement = self._replace_ids(self._unit_of_measurement, device_id, all_metrics)
+            unit = self._replace_ids(self._unit_of_measurement, device_id, all_metrics)
+            # Volumes the GX shows in imperial gallons are presented in litres instead.
+            imperial_gallon = VolumeUnit.IMPERIAL_GALLON.string
+            if unit.startswith(imperial_gallon):
+                unit = VolumeUnit.LITRE.string + unit.removeprefix(imperial_gallon)
+                self._value_scale = LITRES_PER_IMPERIAL_GALLON
+                self._value = self._scale_value(self._value)
+            self._unit_of_measurement = unit
+
+    def _scale_value(self, value: MetricValue) -> MetricValue:
+        """Convert a raw value to the unit chosen at discovery."""
+        if self._value_scale is None or not isinstance(value, float):
+            return value
+        scaled = value * self._value_scale
+        precision = self._descriptor.precision
+        return scaled if precision is None else round(scaled, precision)
 
     def _replace_ids(self, orig_str: str, device_id: str, all_metrics: dict[str, Metric]) -> str:
         def replace_match(match: re.Match[str]) -> str:
@@ -333,6 +352,8 @@ class Metric:
         now = time.monotonic()
         was_available = self._available
         if update_last_seen:
+            # New readings are raw; re-sends reuse the already converted stored value.
+            value = self._scale_value(value)
             self._last_seen = now
             self._available = True
         elif available is not None:
