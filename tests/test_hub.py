@@ -548,6 +548,30 @@ async def test_sensor_without_unit_does_not_crash(
     assert state.attributes.get("unit_of_measurement") is None
 
 
+async def test_pulse_meter_sensors(hass: HomeAssistant, init_integration) -> None:
+    hub, config_entry = init_integration
+    await inject_message(
+        hub, "N/123/settings/0/Settings/System/VolumeUnit", '{"value": 1}'
+    )
+    await inject_message(hub, "N/123/pulsemeter/4/Aggregate", '{"value": 283.0}')
+    await inject_message(hub, "N/123/pulsemeter/4/Count", '{"value": 283}')
+    await finalize_injection(hub)
+    await hass.async_block_till_done()
+
+    states = {
+        entity.translation_key: hass.states.get(entity.entity_id)
+        for entity in _metric_entities(hass, config_entry)
+    }
+    aggregate = states["pulsemeter_aggregate"]
+    assert aggregate is not None
+    assert aggregate.attributes["device_class"] == "volume"
+    assert aggregate.attributes["unit_of_measurement"] == "L"
+    assert "state_class" not in aggregate.attributes
+    count = states["pulsemeter_count"]
+    assert count is not None
+    assert count.attributes["state_class"] == SensorStateClass.TOTAL_INCREASING
+
+
 async def test_sensor_uses_registry_unit(
     hass: HomeAssistant,
     init_integration,
