@@ -94,6 +94,12 @@ class VictronDeviceTracker(VictronBaseEntity, TrackerEntity):
             self._altitude = value.altitude
             self._course = value.course
             self._speed = value.speed
+        else:
+            self._attr_latitude = None
+            self._attr_longitude = None
+            self._altitude = None
+            self._course = None
+            self._speed = None
 
     @property
     def extra_state_attributes(self) -> dict[str, StateType]:
