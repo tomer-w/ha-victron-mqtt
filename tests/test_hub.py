@@ -14,6 +14,7 @@ from homeassistant.const import (
     CONF_PORT,
     CONF_SSL,
     CONF_USERNAME,
+    STATE_NOT_HOME,
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
     EntityCategory,
@@ -901,11 +902,36 @@ async def test_device_tracker(
     assert float(state.attributes["longitude"]) == 4.9041
 
 
+async def test_device_tracker_initial_no_fix(
+    hass: HomeAssistant,
+    init_integration,
+) -> None:
+    """A GPS discovered without a fix has no position or motion data."""
+    victron_hub, mock_config_entry = init_integration
+    await inject_message(
+        victron_hub, "N/123/gps/0/Position/Latitude", '{"value": 52.1}'
+    )
+    await inject_message(
+        victron_hub, "N/123/gps/0/Position/Longitude", '{"value": 4.3}'
+    )
+    await inject_message(victron_hub, "N/123/gps/0/Fix", '{"value": 0}')
+    await finalize_injection(victron_hub, disconnect=False)
+    await hass.async_block_till_done()
+
+    (tracker,) = _metric_entities(hass, mock_config_entry)
+    state = hass.states.get(tracker.entity_id)
+    assert state is not None
+    assert state.state == STATE_UNKNOWN
+    assert {"latitude", "longitude", "altitude", "course", "speed"}.isdisjoint(
+        state.attributes
+    )
+
+
 async def test_device_tracker_update(
     hass: HomeAssistant,
     init_integration,
 ) -> None:
-    """Test device tracker state updates via MQTT (_on_update_cb)."""
+    """Test position updates, loss of GPS fix and recovery via MQTT."""
     victron_hub, mock_config_entry = init_integration
 
     await inject_message(
@@ -947,6 +973,43 @@ async def test_device_tracker_update(
     assert state is not None
     assert float(state.attributes["latitude"]) == 48.8566
     assert float(state.attributes["longitude"]) == 2.3522
+    assert state.attributes["altitude"] == 10.0
+    assert state.attributes["course"] == 0.0
+    assert state.attributes["speed"] == 0.0
+
+    await inject_message(victron_hub, "N/123/gps/0/Fix", '{"value": 0}')
+    await hass.async_block_till_done()
+
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert state.state == STATE_UNKNOWN
+    assert {"latitude", "longitude", "altitude", "course", "speed"}.isdisjoint(
+        state.attributes
+    )
+
+    await inject_message(
+        victron_hub, "N/123/gps/0/Position/Latitude", '{"value": 51.5}'
+    )
+    await inject_message(
+        victron_hub, "N/123/gps/0/Position/Longitude", '{"value": -0.1}'
+    )
+    await inject_message(victron_hub, "N/123/gps/0/Altitude", '{"value": 12.0}')
+    await inject_message(victron_hub, "N/123/gps/0/Course", '{"value": 90.0}')
+    await inject_message(victron_hub, "N/123/gps/0/Speed", '{"value": 3.5}')
+    await hass.async_block_till_done()
+    assert hass.states.is_state(entity_id, STATE_UNKNOWN)
+
+    await inject_message(victron_hub, "N/123/gps/0/Fix", '{"value": 1}')
+    await hass.async_block_till_done()
+
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert state.state == STATE_NOT_HOME
+    assert state.attributes["latitude"] == 51.5
+    assert state.attributes["longitude"] == -0.1
+    assert state.attributes["altitude"] == 12.0
+    assert state.attributes["course"] == 90.0
+    assert state.attributes["speed"] == 3.5
 
 
 @pytest.mark.parametrize(
