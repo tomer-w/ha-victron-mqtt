@@ -900,6 +900,7 @@ async def test_device_tracker(
     assert state is not None
     assert float(state.attributes["latitude"]) == 52.3676
     assert float(state.attributes["longitude"]) == 4.9041
+    assert "utc_time" not in state.attributes
 
 
 async def test_device_tracker_initial_no_fix(
@@ -944,6 +945,7 @@ async def test_device_tracker_update(
     await inject_message(victron_hub, "N/123/gps/0/Altitude", '{"value": 10.0}')
     await inject_message(victron_hub, "N/123/gps/0/Course", '{"value": 0.0}')
     await inject_message(victron_hub, "N/123/gps/0/Speed", '{"value": 0.0}')
+    await inject_message(victron_hub, "N/123/gps/0/UtcTime", '{"value": 86399999}')
     await finalize_injection(victron_hub, disconnect=False)
     await hass.async_block_till_done()
 
@@ -959,6 +961,23 @@ async def test_device_tracker_update(
     assert state is not None
     assert float(state.attributes["latitude"]) == 52.3676
     assert float(state.attributes["longitude"]) == 4.9041
+    assert state.attributes["utc_time"] == 86_399_999
+
+    # The clock can roll over at midnight without a position change.
+    await inject_message(victron_hub, "N/123/gps/0/UtcTime", '{"value": 0}')
+    await hass.async_block_till_done()
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert state.attributes["utc_time"] == 0
+    assert state.attributes["latitude"] == 52.3676
+    assert state.attributes["longitude"] == 4.9041
+
+    await inject_message(victron_hub, "N/123/gps/0/UtcTime", '{"value": null}')
+    await hass.async_block_till_done()
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert "utc_time" not in state.attributes
+    assert state.attributes["latitude"] == 52.3676
 
     # Update via MQTT - triggers _on_update_cb with new coordinates
     await inject_message(
@@ -967,6 +986,7 @@ async def test_device_tracker_update(
     await inject_message(
         victron_hub, "N/123/gps/0/Position/Longitude", '{"value": 2.3522}'
     )
+    await inject_message(victron_hub, "N/123/gps/0/UtcTime", '{"value": 1234}')
     await hass.async_block_till_done()
 
     state = hass.states.get(entity_id)
@@ -976,6 +996,7 @@ async def test_device_tracker_update(
     assert state.attributes["altitude"] == 10.0
     assert state.attributes["course"] == 0.0
     assert state.attributes["speed"] == 0.0
+    assert state.attributes["utc_time"] == 1234
 
     await inject_message(victron_hub, "N/123/gps/0/Fix", '{"value": 0}')
     await hass.async_block_till_done()
@@ -983,6 +1004,7 @@ async def test_device_tracker_update(
     state = hass.states.get(entity_id)
     assert state is not None
     assert state.state == STATE_UNKNOWN
+    assert "utc_time" not in state.attributes
     assert {"latitude", "longitude", "altitude", "course", "speed"}.isdisjoint(
         state.attributes
     )

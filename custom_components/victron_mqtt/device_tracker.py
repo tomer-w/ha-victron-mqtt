@@ -29,6 +29,7 @@ PARALLEL_UPDATES = 0
 ATTR_ALTITUDE = "altitude"
 ATTR_COURSE = "course"
 ATTR_SPEED = "speed"
+ATTR_UTC_TIME = "utc_time"
 
 
 async def async_setup_entry(
@@ -94,16 +95,18 @@ class VictronDeviceTracker(VictronBaseEntity, TrackerEntity):
             self._altitude = value.altitude
             self._course = value.course
             self._speed = value.speed
+            self._utc_time = value.utc_time
         else:
             self._attr_latitude = None
             self._attr_longitude = None
             self._altitude = None
             self._course = None
             self._speed = None
+            self._utc_time = None
 
     @property
     def extra_state_attributes(self) -> dict[str, StateType]:
-        """Return extra state attributes for altitude, course, and speed."""
+        """Return optional GPS navigation data and receiver time."""
         attrs: dict[str, StateType] = {}
         if self._altitude is not None:
             attrs[ATTR_ALTITUDE] = self._altitude
@@ -111,4 +114,6 @@ class VictronDeviceTracker(VictronBaseEntity, TrackerEntity):
             attrs[ATTR_COURSE] = self._course
         if self._speed is not None:
             attrs[ATTR_SPEED] = self._speed
+        if self._utc_time is not None:
+            attrs[ATTR_UTC_TIME] = self._utc_time
         return attrs
