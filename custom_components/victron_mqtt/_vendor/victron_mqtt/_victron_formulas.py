@@ -183,6 +183,7 @@ def gps_location(
     alt_metric = None
     course_metric = None
     speed_metric = None
+    utc_time_metric = None
     for metric in depends_on.values():
         mt = metric.metric_type
         if mt == MetricType.LATITUDE:
@@ -195,6 +196,8 @@ def gps_location(
             course_metric = metric
         elif mt == MetricType.SPEED:
             speed_metric = metric
+        elif mt == MetricType.TIME:
+            utc_time_metric = metric
         elif metric.metric_kind == MetricKind.BINARY_SENSOR:
             fix_metric = metric
 
@@ -212,11 +215,13 @@ def gps_location(
     altitude = alt_metric.value if alt_metric else None
     course = course_metric.value if course_metric else None
     speed = speed_metric.value if speed_metric else None
+    utc_time = utc_time_metric.value if utc_time_metric else None
     assert isinstance(latitude, float | int)
     assert isinstance(longitude, float | int)
     assert altitude is None or isinstance(altitude, float | int)
     assert course is None or isinstance(course, float | int)
     assert speed is None or isinstance(speed, float | int)
+    assert utc_time is None or isinstance(utc_time, int)
 
     return GpsLocation(
         latitude=latitude,
@@ -224,6 +229,7 @@ def gps_location(
         altitude=altitude,
         course=course,
         speed=speed,
+        utc_time=utc_time,
     ), None
 
 

@@ -6598,6 +6598,35 @@
       "description": "Measured speed for the GPS receiver."
     },
     {
+      "topic": "N/{installation_id}/gps/{device_id}/UtcTime",
+      "message_type": "MetricKind.SENSOR",
+      "short_id": "gps_utc_time",
+      "name": "GPS UTC time",
+      "unit_of_measurement": "ms",
+      "metric_type": "MetricType.TIME",
+      "metric_nature": "MetricNature.MEASUREMENT",
+      "value_type": "ValueType.INT",
+      "precision": null,
+      "enum": null,
+      "min_max_range": "RangeType.STATIC",
+      "min": 0,
+      "max": null,
+      "step": null,
+      "is_adjustable_suffix": null,
+      "output_type": null,
+      "labels": null,
+      "nullable": true,
+      "key_values": {},
+      "experimental": false,
+      "depends_on": [],
+      "generic_name": "GPS UTC time",
+      "is_formula": false,
+      "main_topic": false,
+      "hidden": true,
+      "sub_device_key": null,
+      "description": "Receiver time in milliseconds since UTC midnight."
+    },
+    {
       "topic": "$$func/gps/gps_location",
       "message_type": "MetricKind.DEVICE_TRACKER",
       "short_id": "gps_location",
@@ -6632,6 +6661,10 @@
         },
         {
           "short_id": "gps_speed",
+          "required": false
+        },
+        {
+          "short_id": "gps_utc_time",
           "required": false
         }
       ],

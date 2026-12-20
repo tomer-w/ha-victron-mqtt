@@ -23,6 +23,7 @@ class GpsLocation:
     altitude: float | None = None
     course: float | None = None
     speed: float | None = None
+    utc_time: int | None = None  # Receiver milliseconds since UTC midnight.
 
     def __str__(self) -> str:
         return f"({self.latitude}, {self.longitude})"
@@ -283,7 +284,7 @@ class TopicDescriptor:
                 self.metric_nature = MetricNature.MEASUREMENT
             if self.min is None:
                 self.min = 0
-            if self.max is None:
+            if self.max is None and self.unit_of_measurement != "ms":
                 self.max = 86400  # 24 hours in seconds
             if self.precision is None:
                 self.precision = 0
