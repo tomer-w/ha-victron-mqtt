@@ -2213,6 +2213,17 @@ topics: list[TopicDescriptor] = [
         hidden=True,
     ),
     TopicDescriptor(
+        topic="N/{installation_id}/gps/{device_id}/UtcTime",
+        message_type=MetricKind.SENSOR,
+        short_id="gps_utc_time",
+        name="GPS UTC time",
+        description="Receiver time in milliseconds since UTC midnight.",
+        metric_type=MetricType.TIME,
+        unit_of_measurement="ms",
+        nullable=True,
+        hidden=True,
+    ),
+    TopicDescriptor(
         topic="$$func/gps/gps_location",
         depends_on=[
             "gps_latitude",
@@ -2221,6 +2232,7 @@ topics: list[TopicDescriptor] = [
             TopicDependency("gps_altitude", required=False),
             TopicDependency("gps_course", required=False),
             TopicDependency("gps_speed", required=False),
+            TopicDependency("gps_utc_time", required=False),
         ],
         message_type=MetricKind.DEVICE_TRACKER,
         short_id="gps_location",
