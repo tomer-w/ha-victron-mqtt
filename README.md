@@ -26,6 +26,14 @@ A Home Assistant integration that connects to Victron Energy devices using MQTT,
 - 🌐 Multi-phase system support
 - All current supported entities are auto-documented [here](https://tomer-w.github.io/victron_mqtt/)
 
+<!-- ha-marketplace:exclude-start -->
+### ⚓ Are you swinging or dragging?
+
+[Smart Anchor Alarm](https://github.com/tomer-w/anchor-alarm) uses the GPS already connected to your Victron GX. Mark where you dropped anchor and watch your boat trace an arc on a live map in Home Assistant. Get an alert if your boat strays outside the zone you set or your GPS goes quiet.
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tomer-w&repository=anchor-alarm&category=integration)
+<!-- ha-marketplace:exclude-end -->
+
 ### Calculated energy across restarts
 
 The integration calculates DC battery charge energy, DC battery discharge energy, and DC PV energy from power readings. After a clean Home Assistant restart, these sensors resume from their saved totals. They do not estimate energy used or generated while Home Assistant was offline. An unexpected shutdown can lose energy accumulated since the last save.
