@@ -600,6 +600,9 @@ class Hub:
         _properties: Properties | None = None,
     ) -> None:
         """Handle disconnection callback."""
+        # A partial snapshot must not supply readings to the next connection.
+        self._metrics_placeholders.clear()
+        self._fallback_placeholders.clear()
         self._schedule_threadsafe(self._cancel_subscription_setup)
         if reason_code != 0:
             _LOGGER.warning(
@@ -741,9 +744,11 @@ class Hub:
                 # Check if depedency met, if not, the topic will get ignored
                 if not self._is_regular_dependency_met(metric_placeholder):
                     continue
-                metric = metric_placeholder.device._create_metric_from_placeholder(
+                metric = metric_placeholder.device._resolve_metric_placeholder(
                     metric_placeholder, fallback_placeholders_list, self
                 )
+                if metric is None:
+                    continue
                 self._all_metrics[metric.unique_id] = metric
                 new_metrics.append((metric_placeholder.device, metric))
         self._metrics_placeholders.clear()

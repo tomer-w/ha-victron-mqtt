@@ -48,6 +48,7 @@ class WritableFormulaMetric(WritableMetric, FormulaMetric):
         log_debug("Metric is WritableFormulaMetric so no keepalive for now: %s", self.unique_id)
 
     def set(self, value: MetricValue) -> None:
+        self._check_writable()
         # Determine log level based on the substring
         is_info_level = self._hub._topic_log_info and self._hub._topic_log_info in self._descriptor.topic
         log_debug = _LOGGER.info if is_info_level else _LOGGER.debug

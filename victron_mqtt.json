@@ -10711,7 +10711,8 @@
       "main_topic": false,
       "hidden": false,
       "sub_device_key": null,
-      "description": "Configured ESS min SoC limit for the GX system. Same as the setting in the GUI."
+      "description": "Configured ESS min SoC limit for the GX system. Same as the setting in the GUI.",
+      "vebus_only": true
     },
     {
       "topic": "N/{installation_id}/settings/{device_id}/Settings/CGwacs/BatteryLife/Schedule/Charge/{slot}/Day",
@@ -10887,7 +10888,8 @@
       "main_topic": false,
       "hidden": false,
       "sub_device_key": null,
-      "description": "Current dynamic SoC limit maintained by ESS BatteryLife."
+      "description": "Current dynamic SoC limit maintained by ESS BatteryLife.",
+      "vebus_only": true
     },
     {
       "topic": "N/{installation_id}/settings/{device_id}/Settings/CGwacs/BatteryLife/State",
@@ -10916,7 +10918,8 @@
       "main_topic": false,
       "hidden": true,
       "sub_device_key": null,
-      "description": "Selected ESS BatteryLife state (full) for the GX system."
+      "description": "Selected ESS BatteryLife state (full) for the GX system.",
+      "vebus_only": true
     },
     {
       "topic": "$$func/system/ess_batterylife_state",
@@ -10947,7 +10950,8 @@
       "main_topic": false,
       "hidden": false,
       "sub_device_key": null,
-      "description": "Current internal BatteryLife state used by ESS."
+      "description": "Current internal BatteryLife state used by ESS.",
+      "vebus_only": true
     },
     {
       "topic": "$$func/system/ess_user_mode:ess_user_mode_set",
@@ -10982,7 +10986,8 @@
       "main_topic": false,
       "hidden": false,
       "sub_device_key": null,
-      "description": "Derived user-facing ESS operating mode, such as optimized operation, keeping batteries charged, or external control."
+      "description": "Derived user-facing ESS operating mode, such as optimized operation, keeping batteries charged, or external control.",
+      "vebus_only": true
     },
     {
       "topic": "N/{installation_id}/settings/{device_id}/Settings/CGwacs/BatteryUse",
@@ -11040,7 +11045,8 @@
       "main_topic": false,
       "hidden": false,
       "sub_device_key": null,
-      "description": "Selected ESS mode (Hub4) for the GX system."
+      "description": "Selected ESS mode (Hub4) for the GX system.",
+      "vebus_only": true
     },
     {
       "topic": "N/{installation_id}/settings/{device_id}/Settings/CGwacs/MaxChargePower",
@@ -14229,7 +14235,8 @@
       "main_topic": false,
       "hidden": false,
       "sub_device_key": null,
-      "description": "Reports active SoC limit for the system."
+      "description": "Reports active SoC limit for the system.",
+      "vebus_only": true
     },
     {
       "topic": "N/{installation_id}/system/{device_id}/Control/ScheduledSoc",
@@ -21473,6 +21480,47 @@
           "name": "RGBW color wheel",
           "value": 13,
           "description": "The switchable output uses this control interface: RGBW color wheel."
+        }
+      ]
+    },
+    {
+      "name": "SystemType",
+      "EnumValues": [
+        {
+          "id": "ac_system",
+          "name": "AC system",
+          "value": "AC System",
+          "description": "Venus OS selected an AC system without a primary VE.Bus service."
+        },
+        {
+          "id": "ess",
+          "name": "ESS",
+          "value": "ESS",
+          "description": "The primary VE.Bus service has the ESS assistant."
+        },
+        {
+          "id": "hub_1",
+          "name": "Hub-1",
+          "value": "Hub-1",
+          "description": "Venus OS selected a VE.Bus system with DC-coupled solar charging."
+        },
+        {
+          "id": "hub_2",
+          "name": "Hub-2",
+          "value": "Hub-2",
+          "description": "Venus OS detected solar inverters on the VE.Bus AC output."
+        },
+        {
+          "id": "hub_3",
+          "name": "Hub-3",
+          "value": "Hub-3",
+          "description": "Venus OS detected solar inverters on the grid or generator input."
+        },
+        {
+          "id": "hub_4",
+          "name": "Hub-4",
+          "value": "Hub-4",
+          "description": "The primary VE.Bus service has the legacy Hub-4 assistant."
         }
       ]
     },

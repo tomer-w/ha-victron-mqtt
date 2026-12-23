@@ -108,6 +108,7 @@ class TopicDescriptor:
         None  # When set, topics with this field create a separate sub-device per unique placeholder value (e.g., "output" creates sub-devices per output ID)
     )
     description: str | None = None
+    vebus_only: bool = False  # Inactive when Venus OS selects AC System instead of VE.Bus.
 
     def __repr__(self) -> str:
         """Return a string representation of the topic."""
