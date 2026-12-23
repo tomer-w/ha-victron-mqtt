@@ -213,6 +213,10 @@ class WritableMetric(Metric):
             return self._labels
         return super().enum_values
 
+    def _check_writable(self) -> None:
+        if reason := self._device._inactive_reason(self._descriptor):
+            raise ValueError(f"Cannot write {self.short_id}: {reason}")
+
     def set(self, value: MetricValue) -> None:
         """Set the value of this metric by publishing to the write topic.
 
@@ -220,13 +224,15 @@ class WritableMetric(Metric):
         ------
         ValueError
             If a numeric value is outside the metric's min/max range, or if a
-            dropdown value is not one of the available labels.
+            dropdown value is not one of the available labels, or if the setting
+            does not apply to the current system.
         NotConnectedError
             If MQTT is disconnected when submitting the write.
         PublishError
             If the MQTT client rejects the write for another reason.
         """
         assert self._write_topic is not None
+        self._check_writable()
         if isinstance(value, float | int) and not isinstance(value, bool):
             if self._min_value is not None and value < self._min_value:
                 raise ValueError(f"Value {value} is below the minimum {self._min_value} for {self.unique_id}")

@@ -62,6 +62,9 @@ class FormulaMetric(Metric):
         return self._value
 
     def _handle_formula(self, log_debug: Callable[..., None]) -> None:
+        if self._device._inactive_reason(self._descriptor):
+            self._handle_message(None, log_debug, update_last_seen=False, available=False)
+            return
         if any(
             not metric.available and metric.generic_short_id in self._required_dependency_short_ids
             for metric in self._depends_on.values()

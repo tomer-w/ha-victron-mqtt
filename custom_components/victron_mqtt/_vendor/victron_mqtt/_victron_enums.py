@@ -1032,6 +1032,22 @@ class MppOperationMode(VictronEnum):
     NOT_AVAILABLE = (255, "not_available", "Not available", "The device does not provide an MPPT operating mode.")
 
 
+class SystemType(VictronEnum):
+    """Primary system selected by Venus OS (dbus-systemcalc-py/delegates/hubtype.py)."""
+
+    AC_SYSTEM = (
+        "AC System",
+        "ac_system",
+        "AC system",
+        "Venus OS selected an AC system without a primary VE.Bus service.",
+    )
+    ESS = ("ESS", "ess", "ESS", "The primary VE.Bus service has the ESS assistant.")
+    HUB_1 = ("Hub-1", "hub_1", "Hub-1", "Venus OS selected a VE.Bus system with DC-coupled solar charging.")
+    HUB_2 = ("Hub-2", "hub_2", "Hub-2", "Venus OS detected solar inverters on the VE.Bus AC output.")
+    HUB_3 = ("Hub-3", "hub_3", "Hub-3", "Venus OS detected solar inverters on the grid or generator input.")
+    HUB_4 = ("Hub-4", "hub_4", "Hub-4", "The primary VE.Bus service has the legacy Hub-4 assistant.")
+
+
 class ESSMode(VictronEnum):
     """ESS Mode Enum"""
 
