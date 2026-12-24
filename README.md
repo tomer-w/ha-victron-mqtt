@@ -28,6 +28,22 @@ A Home Assistant integration that connects to Victron Energy devices using MQTT,
 - All current supported entities are auto-documented [here](https://tomer-w.github.io/victron_mqtt/)
 
 <!-- ha-marketplace:exclude-start -->
+### ⚓ Promotion: Smart Anchor Alarm (separate Home Assistant integration)
+
+**Are you swinging or dragging?** [Smart Anchor Alarm](https://github.com/tomer-w/ha-anchor-alarm) uses the GPS already connected to your Victron GX. In Home Assistant, mark where you dropped anchor. The live track and heatmap show whether you're tracing the same arc or drifting away.
+
+Get an alert if your boat shows signs of dragging, leaves your watch zone or loses GPS. With wind data, your zone can follow the wind as it shifts.
+
+**What if the boat next door drags?** Add an optional AIS feed through a compatible integration like [ha-nmea2000](https://github.com/tomer-w/ha-nmea2000) to see nearby boats' 12-hour tracks and estimated swing circles. Get a warning if one stays too close or drags toward you.
+
+[![Anchor Watch off Bequia: four simulated AIS boats with dashed swing circles and track heatmaps around the green watch zone, with the Neighbours (AIS) card below](https://raw.githubusercontent.com/tomer-w/ha-anchor-alarm/aa37cc07490b89e90a28adb8170c8c457c52af27/docs/images/ais-dashboard.png)](https://raw.githubusercontent.com/tomer-w/ha-anchor-alarm/aa37cc07490b89e90a28adb8170c8c457c52af27/docs/images/ais-dashboard.png)
+
+*Simulated AIS traffic off Bequia. Select the image for a full-size view.*
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tomer-w&repository=ha-anchor-alarm&category=integration)
+<!-- ha-marketplace:exclude-end -->
+
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace Installation (Recommended, Home Assistant 2026.11 or newer)
