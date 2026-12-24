@@ -17,6 +17,7 @@ A Home Assistant integration that connects to Victron Energy devices using MQTT,
   - Grid metrics (voltage, current, power, energy)
   - Inverter metrics (input/output power, frequency)
   - EV Charger metrics
+- Calculated DC battery charge, discharge, and PV energy totals resume from saved values after a clean Home Assistant restart.
 - 🕹️ Two-way control over your Victron installation:  
    - inverter mode (On, Off, Charger Only, Inverter Only)  
    - EV Charger (On, Off, current limit)  
@@ -25,12 +26,6 @@ A Home Assistant integration that connects to Victron Energy devices using MQTT,
 - 🔒 Optional SSL and authentication support
 - 🌐 Multi-phase system support
 - All current supported entities are auto-documented [here](https://tomer-w.github.io/victron_mqtt/)
-
-### Calculated energy across restarts
-
-The integration calculates DC battery charge energy, DC battery discharge energy, and DC PV energy from power readings. After a clean Home Assistant restart, these sensors resume from their saved totals. They do not estimate energy used or generated while Home Assistant was offline. An unexpected shutdown can lose energy accumulated since the last save.
-
-**On upgrade:** If your installation previously restored these totals from Home Assistant's last sensor state, the displayed totals may reset to zero once. The old values are not imported into the new checkpoint. The entity IDs stay the same, but the reset can affect energy statistics. Counters reported directly by Victron hardware are unchanged.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -262,6 +257,18 @@ Some users prefer to reduce the direct load on their Victron server and use brid
 If you want to help the community and add more entities, please take a look at the [module](https://github.com/tomer-w/victron_mqtt) which drives this integration. It is very simple to extend this integration. I wrote a [document](https://github.com/tomer-w/victron_mqtt/blob/main/CONTRIBUTING.md) about it.
 
 ## Troubleshooting
+
+### Long battery or PV labels on the Energy dashboard
+
+Since Home Assistant 2026.11, the built-in Energy dashboard may include the Victron device name and number in battery charge, discharge, and PV yield labels. To shorten them, edit the **Energy source**, not the Victron entity.
+
+1. Go to [**Settings > Dashboards > Energy**](https://my.home-assistant.io/redirect/config_energy) and select **Electricity**.
+2. Edit the existing source under **Home battery storage** or **Solar panels**. Leave the selected sensors unchanged.
+3. Set **Display name** and select **Save**. Use distinct names if you have multiple batteries or arrays.
+
+In the **Totals** table, a battery named `House` appears as `House charged` and `House discharged`. A solar source named `Roof PV` appears as `Roof PV`. These names apply to individual sources, not combined totals.
+
+Clear **Display name** and save to restore the automatic label. Neither action renames the device or entity, changes its ID, or resets its history or statistics.
 
 ### Common Issues
 
