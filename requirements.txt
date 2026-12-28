@@ -2,6 +2,6 @@ pytest
 pytest-asyncio
 pytest-homeassistant>=2026.11.0
 # pytest-homeassistant 2026.12.3 still patches habluetooth.util.recover_adapter, removed in v10.
-habluetooth<10
+habluetooth<11
 syrupy
 homeassistant
