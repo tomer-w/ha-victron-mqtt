@@ -17,6 +17,11 @@ updates:
     open-pull-requests-limit: 10
     allow:
       - dependency-type: "direct"
+    ignore:
+      # The HA test plugin patches recover_adapter, removed in habluetooth 10.
+      # Remove once a pytest-homeassistant release supports habluetooth 10.
+      - dependency-name: "habluetooth"
+        versions: [">=10"]
     commit-message:
       prefix: "deps"
     # This allows widening the version range if required
