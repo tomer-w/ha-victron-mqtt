@@ -20,7 +20,7 @@ from ._unwrappers import (
     wrap_string,
 )
 from ._victron_enums import SwitchableOutputType, SystemType
-from .constants import MetricKind, OperationMode, RangeType, VictronEnum
+from .constants import WRITABLE_METRIC_KINDS, MetricKind, OperationMode, RangeType, VictronEnum
 from .data_classes import MetricValue, ParsedTopic, TopicDescriptor
 from .formula_metric import FormulaMetric
 from .metric import Metric
@@ -34,16 +34,6 @@ if TYPE_CHECKING:
     from .hub import Hub
 
 _LOGGER = logging.getLogger(__name__)
-
-_WRITABLE_METRIC_KINDS = (
-    MetricKind.SWITCH,
-    MetricKind.NUMBER,
-    MetricKind.SELECT,
-    MetricKind.BUTTON,
-    MetricKind.TIME,
-    MetricKind.TEXT,
-    MetricKind.DYNAMIC,
-)
 
 
 class Device:
@@ -260,7 +250,7 @@ class Device:
                 new_topic_desc.message_type = MetricKind.SENSOR
 
         # Handle READ_ONLY mode: resolve writable types to read-only equivalents
-        if hub._operation_mode == OperationMode.READ_ONLY and new_topic_desc.message_type in _WRITABLE_METRIC_KINDS:
+        if hub._operation_mode == OperationMode.READ_ONLY and new_topic_desc.message_type in WRITABLE_METRIC_KINDS:
             if new_topic_desc.message_type == MetricKind.DYNAMIC:
                 # DYNAMIC resolves based on output_type:
                 # DROPDOWN → SENSOR (read-only SELECT), DIMMABLE → SENSOR (read-only NUMBER), else → BINARY_SENSOR
@@ -302,7 +292,7 @@ class Device:
         assert metric_placeholder.parsed_topic.device_type is not None, "device_type must be set for metric"
 
         metric: Metric
-        if new_topic_desc.message_type in _WRITABLE_METRIC_KINDS:
+        if new_topic_desc.message_type in WRITABLE_METRIC_KINDS:
             metric = WritableMetric(
                 device=self,
                 name=name,
@@ -335,7 +325,7 @@ class Device:
         metric: FormulaMetric
         # DYNAMIC resolution is only supported for MQTT-backed metrics.
         is_writable = (
-            topic_desc.message_type in _WRITABLE_METRIC_KINDS and topic_desc.message_type != MetricKind.DYNAMIC
+            topic_desc.message_type in WRITABLE_METRIC_KINDS and topic_desc.message_type != MetricKind.DYNAMIC
         )
         if is_writable and hub._operation_mode == OperationMode.READ_ONLY:
             topic_desc = copy.deepcopy(topic_desc)
