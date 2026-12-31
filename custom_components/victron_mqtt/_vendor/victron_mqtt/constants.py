@@ -26,6 +26,17 @@ class MetricKind(Enum):
     DYNAMIC = "dynamic"
 
 
+WRITABLE_METRIC_KINDS: Final = (
+    MetricKind.SWITCH,
+    MetricKind.NUMBER,
+    MetricKind.SELECT,
+    MetricKind.BUTTON,
+    MetricKind.TIME,
+    MetricKind.TEXT,
+    MetricKind.DYNAMIC,
+)
+
+
 class MetricNature(Enum):
     """Nature of the metric."""
 
